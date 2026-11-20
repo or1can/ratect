@@ -1,0 +1,160 @@
+---
+name: check-design
+description: Check that an issue's design record still holds before implementation starts — one light pass, not a critique. Use before writing any code for a ticket.
+---
+
+A design record is written at triage, and code is written later, after
+other issues have closed and the code the record describes has moved. This
+skill asks, once, whether the record still holds given what is known now,
+so a ticket isn't built to a decision something else has since undone. It
+is not a second `settle-design`: re-running that before writing code is
+how #911's settled design was critiqued all over again.
+
+It is the second of the three tools in
+[decisions/0028](../../../decisions/0028-design-and-implementation-review.md),
+and runs before implementation starts (#924's D14). Its value is mostly
+what it refuses to do. It does **not**:
+
+- critique the design, run a reviewer, or loop: it makes one pass;
+- grill, categorise, consult `.out-of-scope/`, or write a brief (#924's
+  D23): those are triage's;
+- change a recorded decision: a doubt goes back to `settle-design`,
+  through the maintainer;
+- apply a label, or start the implementation when its result isn't
+  "holds".
+
+Every read and write of a design record goes through
+`uv run tools/design-record.py`; its `--help` says which comment is the
+record, what a record holds, and what `check-design` may write to it.
+
+The maintainer is **present** in an interactive session: ask, and wait
+for the answer. They are **absent** in a non-interactive session or a
+subagent, where nothing asked gets answered.
+
+## Steps
+
+1. **Read the record and the brief.** Run
+   `uv run tools/design-record.py get <number>`, and `get` again for each
+   issue its `pointers` name, and for any other record one of them names
+   as settling part of the ticket, such as one linked by URL: a
+   mechanism's decisions live only in the record that owns it. Read the
+   ticket with `gh issue view <number> --comments`, and find its
+   acceptance criteria: the agent brief's, or the issue body's own
+   section where no brief was posted.
+
+   Take as the **window's start** the earliest creation date of the
+   issues whose records you read (`gh issue view <n> --json createdAt`).
+   No record is written before its issue exists, so a sibling closed since
+   any of them was written closes after that date. Not `updated_at`, which
+   moves on every append, a gap another ticket's `ready` added included,
+   and so would hide the siblings this check is for.
+
+   A record that can't be checked ends the check: skip to step 5,
+   appending nothing, with a doubt recommending `needs-triage` that names
+   the record in place of a decision. That is any record step 1 reads,
+   a pointer's included, for which `get` exits 1 (its rules refuse it:
+   several records, or legacy ones not yet merged, which `settle-design`
+   merges), or which has nothing for `settle-design` to have settled:
+   `source` `none`, or a record holding no decision, no pointer, and no
+   statement that the ticket changes no mechanism, such as a comment
+   posted when `ready` appended a gap to an empty record (every ticket
+   goes through `settle-design` at triage, #924's D9). When any `get`
+   exits 2, that record couldn't be read: say so and stop, with no
+   result, and don't start the implementation until it can be. Work with
+   no issue at all has no record to check (#924's D11): say so and stop;
+   implementation goes ahead.
+
+   *Done when* you hold every record that governs the ticket, the
+   window's start, and the acceptance criteria.
+
+2. **Already done?** Search the tracker for siblings closed since the
+   window's start, once for the ticket's own number, once for each issue
+   a pointer names (siblings cite their parent), and once for each
+   domain concept its mechanisms and criteria name, not only their files:
+   `gh issue list --state closed --limit 1000 --json number,title,stateReason,closedAt --search "<term>"`.
+   Keep those whose `closedAt` falls on or after it. One that, read in
+   full, delivered the change this ticket asks for makes the result
+   "already done".
+
+   *Done when* each search, and what it found, is listed.
+
+3. **Premise still true?** Check that each file, function, type, flag and
+   command the brief or the record takes as existing now still exists
+   (`git grep`, `ls`); one the ticket is to add, or rename something to,
+   is no premise. A name found under another name is **moved**: it holds,
+   and the report gives the new name. For a bug, rerun its reproduction,
+   if the ticket gives one, and say whether it still fails; one that no
+   longer fails is "already done" where step 2 found the issue that fixed
+   it, and otherwise a doubt recommending `needs-triage`, naming the
+   reproduction. A premise that is gone is a doubt on the decision that
+   rests on it. One no decision rests on, a name only the brief gives,
+   is the brief's: the result is then a doubt recommending
+   `needs-triage`, naming the criterion, so triage writes a brief that
+   holds (#924's G11). None of these is a design gap.
+
+   *Done when* each named thing is marked present, moved or gone, and the
+   bug as reproducing or not.
+
+4. **Does the record still hold?** Read the current code of each module
+   the record names, its `//!` doc comment first, and each sibling from
+   step 2 that touches a mechanism the record covers, even one that
+   didn't deliver this change. For each decision, ask whether it still
+   holds given those: a sibling that changed the mechanism, code that no
+   longer works the way the decision assumes. Ask whether any case the
+   ticket will meet is one the record is silent on. And check each
+   acceptance criterion against the decisions it cites and those it
+   touches: the record outranks the brief, so a criterion that disagrees
+   with a decision is a design flaw, and a doubt on that decision
+   (`agents/issue-tracker.md`).
+
+   This is a reading, not a review: bring evidence that is new since the
+   record was written. An argument against a decision with no new evidence
+   is a dispute, which the record's rejected alternatives usually already
+   answer; don't raise it here.
+
+   - A **design gap**, a case the record is silent on whose answer changes
+     no decision, is appended without asking:
+     `uv run tools/design-record.py append <number> gap --by check-design`,
+     with the case and how it is settled on stdin.
+   - A **doubted decision** is appended with
+     `uv run tools/design-record.py append <number> doubt DN --by check-design`,
+     with the new evidence on stdin. A gap whose answer would change a
+     decision is a doubt on that decision.
+
+   Write each to the record that owns the mechanism, which may be a
+   pointer's. If `append` exits 1, run `get` again before anything else:
+   some of its refusals come after the write may have landed. If the
+   entry is there, it is recorded. If not, and the refusal says the record
+   moved since it was read, run `append` once more; otherwise, as for a
+   legacy record whose decisions aren't numbered `**DN.`, step 5 reports
+   that gap or doubt as unrecorded, with the refusal.
+
+   *Done when* every decision is marked holds or doubted, with its
+   evidence, and every gap is appended.
+
+5. **Recommend, then wait.** The result is one of three, each with the
+   label it recommends (#924's D23):
+   - **Holds**: nothing doubted and the change not already delivered.
+     The issue keeps its label, and implementation starts.
+   - **Doubt**: recommend `needs-triage`, naming each doubted decision and
+     why, or the record step 1 couldn't check, or the criterion or
+     reproduction step 3 found no longer holding, so that triage runs
+     `settle-design` again on it (#924's D14), or writes a new brief.
+     Implementation doesn't start.
+   - **Already done**: recommend `wontfix` (already implemented), naming
+     the issue that delivered it. Implementation doesn't start.
+
+   Report the result, and whichever of these ran: each search from
+   step 2, the premise checks from step 3, and each gap or doubt from
+   step 4, with its record. For a doubt or "already done", with the
+   maintainer present, they apply the label: wait for them. With the
+   maintainer absent, post the same report, whatever the result, as a
+   comment on the issue (`gh issue comment <number>`), and don't relabel:
+   a doubt or "already done" then ends the work there, unimplemented. Never put a line that is exactly
+   `## Design record` or `## settle-design record` in the comment outside
+   a code fence: `get` would take the comment for a record, and from then
+   on refuse the issue's record or, where it is the body's or there is
+   none, read the comment in its place.
+
+   *Done when* the result is reported, and posted where the maintainer is
+   absent.

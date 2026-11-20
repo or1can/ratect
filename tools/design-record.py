@@ -39,7 +39,7 @@ GitHub's JSON.
 It is meant to be the only way the three review tools of ADR 0028 read or
 write a design record. ratect#924's design record (D5-D12 and D21) settles
 what follows, and ratect#926 settles the parts that record left open. The
-skills move to it as ratect#927, #928 and #930 land; a
+skills moved to it in ratect#927, #928 and #930; a
 `## settle-design record`, the form `settle-design` posted before
 ratect#927, is read as a legacy record.
 
@@ -71,8 +71,8 @@ Otherwise the record is empty (`source` `none`), which is also what a
 change with no ticket is reviewed against; there, anything that would
 change a decision goes to the maintainer as "reopen?". Appending to an
 empty record posts a design record comment holding only what was appended,
-so that a design gap check-design or ready finds isn't lost; settle-design
-later `rewrite`s it into a whole record.
+so that a design gap ready finds isn't lost; settle-design later
+`rewrite`s it into a whole record.
 
 A record can say that another issue's record governs one of its
 mechanisms ("The lock: governed by #31's record"). Each line that says so

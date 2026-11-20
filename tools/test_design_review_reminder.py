@@ -13,14 +13,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Tests for `.claude/hooks/settle-design-reminder.py`.
+"""Tests for `.claude/hooks/design-review-reminder.py`.
 
 Run as `CONTRIBUTING.md`'s "The `tools/` scripts" section says.
 
 The hook lives beside Claude Code's settings rather than under `tools/`, but
 its tests run here so the Tools Tests CI job covers it. A prompt that starts
 by invoking the plugin's triage or implement skills, by either of their
-names, gets the reminder for that moment; any other prompt, including one
+names, gets the reminder for that moment: `settle-design` at triage,
+`check-design` at implementation; any other prompt, including one
 that only mentions a skill, gets nothing.
 """
 
@@ -31,8 +32,8 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-HOOK = Path(__file__).resolve().parent.parent / ".claude" / "hooks" / "settle-design-reminder.py"
-_spec = importlib.util.spec_from_file_location("settle_design_reminder", HOOK)
+HOOK = Path(__file__).resolve().parent.parent / ".claude" / "hooks" / "design-review-reminder.py"
+_spec = importlib.util.spec_from_file_location("design_review_reminder", HOOK)
 assert _spec is not None and _spec.loader is not None
 hook = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(hook)
@@ -89,13 +90,11 @@ class Reminder(unittest.TestCase):
     def test_the_triage_reminder_names_the_skill(self):
         self.assertIn("run the settle-design skill", hook.AT_TRIAGE)
 
-    def test_the_implementation_reminder_reads_the_record_instead_of_running_the_skill(self):
-        # settle-design runs at triage only (ratect#927's design record, D1):
-        # until check-design exists, implementation reads the record, and a
-        # ticket with none goes back to triage.
-        self.assertNotIn("run the settle-design skill", hook.AT_IMPLEMENTATION)
-        self.assertIn("uv run tools/design-record.py get", hook.AT_IMPLEMENTATION)
-        self.assertIn("needs-triage", hook.AT_IMPLEMENTATION)
+    def test_the_implementation_reminder_names_check_design(self):
+        # #924's D18: implementation starts with check-design, the light
+        # readiness pass, not with settle-design, which runs at triage only.
+        self.assertIn("run the check-design skill", hook.AT_IMPLEMENTATION)
+        self.assertNotIn("settle-design", hook.AT_IMPLEMENTATION)
 
 
 if __name__ == "__main__":
