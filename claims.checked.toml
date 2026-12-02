@@ -1154,6 +1154,1110 @@ subjects = { "CONTEXT.md" = "f74756a356e23afd", "agents/domain.md" = "befc2eb135
 
 [[mark]]
 file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "0073ce12450fd2c0-42cb6807ad74b3e2"
+copies = 1
+note = "past, read at 4827abf: `src/main.rs` was the only source file and was thin glue over `ratect-core`. I read only the first 60 lines of the tree's `src/main.rs`, not the whole file. The ROADMAP link and the CI claims on the line were not checked. Session confirmed with git show: src/main.rs written:4827abf:OK | before:e93c55c:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "0073ce12450fd2c0"
+subjects = { "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/engine.rs" = "9605e3afb6fcb847" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "07d5616bb8a3b516-bcb711f1b6fb0267"
+copies = 1
+note = "past, at a36c4bc: tests/cli.rs:699-701 has #[test] #[ignore] fn run_as_current_user_maps_the_container_onto_the_host_user (session, git show)."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "07d5616bb8a3b516"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "1c4151e98d6c49b8-6a6449bcae5f059b"
+copies = 1
+note = "past, at 0b03330/1b337d6: docker/connection.rs is crate-relative, ratect-core/src/docker/connection.rs, present there, its doc saying it has no reference to ContainerRuntime; docker.rs was 3256 lines at a8337f8d^ before the split, and docker.rs re-exports DockerConnectionOptions. Read by the agent; split size and doc settled by the session with git show."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "1c4151e98d6c49b8"
+subjects = { "ratect-core/src/docker.rs" = "18f229ca2b75ca4a" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "3232e1cb9fba7a0c-8fa9292431a66cde"
+copies = 1
+note = "past, read at the written tree e93c55c: the fixture existed there, with two sibling dependencies plus a nested one, as the line describes. It no longer exists at the root because fixtures moved under crate directories. The claim holds as a historical record. Session confirmed with git show: tests/fixtures/sidecar.yml written:e93c55c:OK | before:eef0ff4:MISSING"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "3232e1cb9fba7a0c"
+subjects = { "docs/task-lifecycle.md" = "997c855099b026a7" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "330bc0f5444f255e-42cb6807ad74b3e2"
+copies = 1
+note = "past, read at 403c8ad: `src/main.rs` existed there and held `base_path_for` with its tests. The other claims on the line were not checked, since only the `src/main.rs` reference is the finding. I read only lines 50-110 of the tree's `src/main.rs`, not the whole file. Session confirmed with git show: src/main.rs written:403c8ad:OK | before:202b1f0:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "330bc0f5444f255e"
+subjects = { "ratect-core/src/config.rs" = "1adef80de57f99d5" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "37f53bb7efe61d3e-d5d8360d1a358f2a"
+copies = 1
+note = "Past claim, read by the session at f5ce0c7 where the line was written. docs/cli-reference.md is there and its Exit codes list says running with no task name (not --list-tasks) exits 0 with a warning. src/main.rs run() at that tree: the config check now bails before branching (line 63), and the untouched `None` arm only logs a warning and returns Ok, so exit 0 with a config present. \"Intentionally\" reads as this fix's scope: the diff leaves that arm alone and the commit message says so. The cited doc calls the exit 0 \"a rough edge, not intentional design\", so the line describes the fix's intent, not the design's. Shipped entry, left as it shipped."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "37f53bb7efe61d3e"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "3979ab83e024d520-3b153a65cdaae7c7"
+copies = 1
+note = "past, read at 59e91c9 (written): tests/fixtures/exit-code.yml exists there and holds the succeeds/fails/stops-prerequisite-chain tasks the entry describes. It is absent from the before tree 5c1d34f, so this commit added it. All claims true. Session confirmed with git show: tests/fixtures/exit-code.yml written:59e91c9:OK | before:5c1d34f:MISSING"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "3979ab83e024d520"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "55b1dd6510ded6c1-603bb85a2d1e6f31"
+copies = 1
+note = "All four claims are past, read at the written tree e1a2e67 and the before tree 6d4c86f. The 0.1.0 Fixed entry holds: before the fix the main-container branch had no else and fell through to Ok; the fix adds the error, the unit test, the fixture and the CLI test; start_dependency already errored. The fixture path no longer exists at the root, which is why the finding was raised. Session confirmed with git show: tests/fixtures/no-image.yml written:e1a2e67:OK | before:6d4c86f:MISSING"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "55b1dd6510ded6c1"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "5909b22b702c0da0-bcb711f1b6fb0267"
+copies = 1
+note = "past, at a1a30e9: root tests/cli.rs held piped_stdin_reaches_a_non_tty_task_container (line 917). The 'plain OS pipes' detail was not read, only the file and test name. Session confirmed with git show: tests/cli.rs written:a1a30e9:OK | before:1dfd406:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "5909b22b702c0da0"
+subjects = { "ratect-core/src/docker.rs" = "18f229ca2b75ca4a" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "64ecf4ef32aecac5-a67c85db862506ad"
+copies = 1
+note = "past, at 766a4a6 and just before it (b08dbc6): the file existed and already documented include containment (line 94). All claims true. Session confirmed with git show: docs/config-reference.md written:766a4a6:OK | before:b08dbc6:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "64ecf4ef32aecac5"
+subjects = { "ratect-core/src/config.rs" = "1adef80de57f99d5" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "676607b7f6c11bcc-bcb711f1b6fb0267"
+copies = 1
+note = "past, at d75870b: the test, the portable-pty dev-dependency and the fixture all exist there. Verified by grep and glob only. The unchecked remainder of the line is the pty and scripted-input description. Session confirmed with git show: tests/cli.rs written:d75870b:OK | before:5a470ec:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "676607b7f6c11bcc"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "69eb8388f49f2956-bcb711f1b6fb0267"
+copies = 1
+note = "past, at 935f9f7: root tests/cli.rs held failing_buildkit_build_output_reaches_the_error (line 1053). I did not open the whole test file, only grepped the fn name. Session confirmed with git show: tests/cli.rs written:935f9f7:OK | before:edc5aa1:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "69eb8388f49f2956"
+subjects = { "ROADMAP.md" = "25955ca943036063", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "7686b18d518948fd-42cb6807ad74b3e2"
+copies = 1
+note = "past, at 58ecaa2: the three fixtures, tests/cli.rs's two non-ignored project_directory guard-rail tests and src/main.rs's flag tests exist (agent); the session listed the #[test] fns of ratect-core config.rs, expressions.rs and engine.rs there, which cover every case the line names."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "7686b18d518948fd"
+subjects = { "ratect-core/src/config.rs" = "1adef80de57f99d5", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/expressions.rs" = "adc88736e829ea7b" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "7686b18d518948fd-446123a7d9dddbcc"
+copies = 1
+note = "past, at 58ecaa2: the three fixtures, tests/cli.rs's two non-ignored project_directory guard-rail tests and src/main.rs's flag tests exist (agent); the session listed the #[test] fns of ratect-core config.rs, expressions.rs and engine.rs there, which cover every case the line names."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "7686b18d518948fd"
+subjects = { "ratect-core/src/config.rs" = "1adef80de57f99d5", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/expressions.rs" = "adc88736e829ea7b" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "7686b18d518948fd-962cc4deea797517"
+copies = 1
+note = "past, at 58ecaa2: the three fixtures, tests/cli.rs's two non-ignored project_directory guard-rail tests and src/main.rs's flag tests exist (agent); the session listed the #[test] fns of ratect-core config.rs, expressions.rs and engine.rs there, which cover every case the line names."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "7686b18d518948fd"
+subjects = { "ratect-core/src/config.rs" = "1adef80de57f99d5", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/expressions.rs" = "adc88736e829ea7b" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "7686b18d518948fd-bbea077a31133d94"
+copies = 1
+note = "past, at 58ecaa2: the three fixtures, tests/cli.rs's two non-ignored project_directory guard-rail tests and src/main.rs's flag tests exist (agent); the session listed the #[test] fns of ratect-core config.rs, expressions.rs and engine.rs there, which cover every case the line names."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "7686b18d518948fd"
+subjects = { "ratect-core/src/config.rs" = "1adef80de57f99d5", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/expressions.rs" = "adc88736e829ea7b" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "7686b18d518948fd-bcb711f1b6fb0267"
+copies = 1
+note = "past, at 58ecaa2: the three fixtures, tests/cli.rs's two non-ignored project_directory guard-rail tests and src/main.rs's flag tests exist (agent); the session listed the #[test] fns of ratect-core config.rs, expressions.rs and engine.rs there, which cover every case the line names."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "7686b18d518948fd"
+subjects = { "ratect-core/src/config.rs" = "1adef80de57f99d5", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/expressions.rs" = "adc88736e829ea7b" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "7c1917ff9ed40bd6-bcb711f1b6fb0267"
+copies = 1
+note = "past, at d898b7c: tests/cli.rs read in full and matches the description. The docker-integration CI job exists there, found by grep. Session confirmed with git show: tests/cli.rs written:d898b7c:OK | before:746a77d:MISSING"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "7c1917ff9ed40bd6"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "80b6bcd141aceea3-b44cd31afe318595"
+copies = 1
+note = "past, read at written 202b1f0: tests/fixtures/build.yml and tests/fixtures/build/Dockerfile existed and build.yml exercises build_directory and build_args as the entry says. The before tree 3be6195 was not read, because the written tree settles the claim. Session confirmed with git show: tests/fixtures/build.yml written:202b1f0:OK | before:3be6195:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "80b6bcd141aceea3"
+subjects = { "dockerignore/src/pattern.rs" = "0857415a84f191ef", "ratect-core/src/config.rs" = "1adef80de57f99d5", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/engine.rs" = "9605e3afb6fcb847" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "87cf3e6a56e6cd0e-bcb711f1b6fb0267"
+copies = 1
+note = "past, at 8cdaa11: root tests/cli.rs held interactive_session_forwards_live_terminal_resizes (line 918). I did not open the whole test file, only grepped the fn name. Session confirmed with git show: tests/cli.rs written:8cdaa11:OK | before:a1a30e9:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "87cf3e6a56e6cd0e"
+subjects = { "CLAUDE.md" = "800ea70e66547b7f", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "8aed559f84e59bf9-d4d9981a1db5b64b"
+copies = 1
+note = "past, read at 0ec3a5a (written) and f5ce0c7 (before): the fixture tests/fixtures/additional-args.yml exists at the written tree, with a $@ echo task, and not in the before tree. This fits a historical 'New fixture' entry. Session confirmed with git show: tests/fixtures/additional-args.yml written:0ec3a5a:OK | before:f5ce0c7:MISSING"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "8aed559f84e59bf9"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "9956f8c92c524b88-a58c126eabb35ca4"
+copies = 1
+note = "past: the four scripts exist at 6c8314b and are gone at 188a870; git show --stat 188a870 (session) touches only tools/, docs, CI, settings and claims.toml, no crate source, so no effect on released binaries."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "9956f8c92c524b88"
+subjects = { "decisions/0009-adopt-claims-plugin.md" = "ad6358774eac2a5b" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "a5a36ee8fa8ac88b-ab5801db21ef5b46"
+copies = 1
+note = "past, at d75870b: portable-pty dev-dependency, the #[ignore]d interactive_session_forwards_stdin_and_stdout test using tests/fixtures/interactive.yml, as described. 'caught the hang' and 'headless CI' are on the following lines, outside this unit."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "a5a36ee8fa8ac88b"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "ce782f37c7b949f3-a67c85db862506ad"
+copies = 1
+note = "past, at c9d2293: config-reference.md has ConfigVariable, Expressions and Volume path resolution; cli-reference.md has --config-var/--config-vars-file; git show c9d2293 (session) changes ROADMAP.md and differences-from-batect.md to list environment and volume host paths as supported."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "ce782f37c7b949f3"
+subjects = { "ROADMAP.md" = "25955ca943036063" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "ce782f37c7b949f3-d5d8360d1a358f2a"
+copies = 1
+note = "past, at c9d2293: config-reference.md has ConfigVariable, Expressions and Volume path resolution; cli-reference.md has --config-var/--config-vars-file; git show c9d2293 (session) changes ROADMAP.md and differences-from-batect.md to list environment and volume host paths as supported."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "ce782f37c7b949f3"
+subjects = { "ROADMAP.md" = "25955ca943036063" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "d0cc8ee38af05cb9-bcb711f1b6fb0267"
+copies = 1
+note = "past, at 89dd046: tests/cli.rs existed in the written tree. Confirmed by Glob only, not by reading the file. Session confirmed with git show: tests/cli.rs written:89dd046:OK | before:8f76bad:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "d0cc8ee38af05cb9"
+subjects = { "docs/differences-from-batect.md#container-fields" = "29c3b8d5d098835d", "docs/differences-from-batect.md#runtime-behavior-gaps" = "d215938b6c6dd750" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "d3a514322f5b20b0-4cf895b046f53b02"
+copies = 1
+note = "past, read at the written commit d898b7c: ContainerRuntime trait with async-trait in src/docker.rs, implemented by DockerClient, and TaskEngine tested with a fake in src/engine.rs. The claim holds. I read only the first 80 lines of src/docker.rs, which hold the trait and the impl declaration. src/engine.rs was grepped, not read in full. Session confirmed with git show: src/docker.rs written:d898b7c:OK | before:746a77d:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "d3a514322f5b20b0"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "dac0d7c851f1d58c-42cb6807ad74b3e2"
+copies = 1
+note = "past, read at d898b7c: src/config.rs held then and has the config parsing and volume resolution tests the line describes. All claims true. past, read at d898b7c: src/engine.rs held then with cycle, dedup and error tests plus a fake ContainerRuntime. All claims true. The cycle and missing-task tests use a real DockerClient, not the fake. past, read at d898b7c: src/main.rs held then with CLI argument-parsing tests. All claims true. Session confirmed with git show: src/config.rs written:d898b7c:OK | before:746a77d:OK; src/engine.rs written:d898b7c:OK | before:746a77d:OK; src/main.rs written:d898b7c:OK | before:746a77d:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "dac0d7c851f1d58c"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "dac0d7c851f1d58c-cba64c21ab992eaa"
+copies = 1
+note = "past, read at d898b7c: src/config.rs held then and has the config parsing and volume resolution tests the line describes. All claims true. past, read at d898b7c: src/engine.rs held then with cycle, dedup and error tests plus a fake ContainerRuntime. All claims true. The cycle and missing-task tests use a real DockerClient, not the fake. past, read at d898b7c: src/main.rs held then with CLI argument-parsing tests. All claims true. Session confirmed with git show: src/config.rs written:d898b7c:OK | before:746a77d:OK; src/engine.rs written:d898b7c:OK | before:746a77d:OK; src/main.rs written:d898b7c:OK | before:746a77d:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "dac0d7c851f1d58c"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "dac0d7c851f1d58c-ff278ec599adfd03"
+copies = 1
+note = "past, read at d898b7c: src/config.rs held then and has the config parsing and volume resolution tests the line describes. All claims true. past, read at d898b7c: src/engine.rs held then with cycle, dedup and error tests plus a fake ContainerRuntime. All claims true. The cycle and missing-task tests use a real DockerClient, not the fake. past, read at d898b7c: src/main.rs held then with CLI argument-parsing tests. All claims true. Session confirmed with git show: src/config.rs written:d898b7c:OK | before:746a77d:OK; src/engine.rs written:d898b7c:OK | before:746a77d:OK; src/main.rs written:d898b7c:OK | before:746a77d:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "dac0d7c851f1d58c"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "f0f553aa13be0404-548288d37c23f193"
+copies = 1
+note = "Past claim (shipped 0.3.0 changelog entry), read at dd2ffaa. The fixture `tests/fixtures/build-failure.yml` existed there and does what the line says. The file also exists in the before tree 0c43c8c. No claim is false or unchecked. Session confirmed with git show: tests/fixtures/build-failure.yml written:dd2ffaa:OK | before:0c43c8c:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "f0f553aa13be0404"
+subjects = { "docs/how-it-works.md#filtering-rust_log" = "122a6b1de5dc3b3b", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-file-refs-historical"
+unit = "fd80135c5e6939a7-ba834060782265f0"
+copies = 1
+note = "past, read at the written tree 6d4c86f: the fixture exists there and matches the described purpose. It is absent from the before tree 0ec3a5a, which fits a file added by this commit. No false or unchecked claims. Session confirmed with git show: tests/fixtures/unsupported-key.yml written:6d4c86f:OK | before:0ec3a5a:MISSING"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "fd80135c5e6939a7"
+subjects = { "ROADMAP.md" = "25955ca943036063" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "016813cbe6eabef6-9877ed50a231355e"
+copies = 1
+note = "past, read at d2557a5: docs/cli-reference.md existed when the 0.18.0 entry was written; true past, read at d2557a5: docs/config-reference.md had the Cache volumes heading at line 338; true. I located that heading with Grep and did not read the whole file. Session confirmed with git show: docs/cli-reference.md written:d2557a5:OK | before:378c8ce:OK; docs/config-reference.md#cache-volumes written:d2557a5:OK 'Cache volumes' | before:378c8ce:OK 'Cache volumes'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "016813cbe6eabef6"
+subjects = { "ratect-core/src/cache.rs" = "139da432ed9c8f74" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "016813cbe6eabef6-d5d8360d1a358f2a"
+copies = 1
+note = "past, read at d2557a5: docs/cli-reference.md existed when the 0.18.0 entry was written; true past, read at d2557a5: docs/config-reference.md had the Cache volumes heading at line 338; true. I located that heading with Grep and did not read the whole file. Session confirmed with git show: docs/cli-reference.md written:d2557a5:OK | before:378c8ce:OK; docs/config-reference.md#cache-volumes written:d2557a5:OK 'Cache volumes' | before:378c8ce:OK 'Cache volumes'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "016813cbe6eabef6"
+subjects = { "ratect-core/src/cache.rs" = "139da432ed9c8f74" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "0591f43336723545-03e4a47fd1291124"
+copies = 1
+note = "past, at 7478e97: #container anchor resolved (## Container at line 137). All claims true. Session confirmed with git show: docs/config-reference.md#container written:7478e97:OK 'Container' | before:1f907a8:OK 'Container'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "0591f43336723545"
+subjects = { "ROADMAP.md" = "25955ca943036063" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "09f39add11a6a716-898fba6e61969ce7"
+copies = 1
+note = "past, at db8bf6c: the target heading `### Git includes` existed at line 116 of docs/config-reference.md. Only the heading was grepped, not the whole tree page read. Session confirmed with git show: docs/config-reference.md#git-includes written:db8bf6c:OK 'Git includes' | before:4d1fccb:OK 'Git includes'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "09f39add11a6a716"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "0a53408f51ef8f55-06b751e8b0c35167"
+copies = 1
+note = "past, read at d5cf804: the #output-styles anchor resolved there and its fancy bullet matches the entry. Session confirmed with git show: docs/cli-reference.md#output-styles written:d5cf804:OK 'Output styles' | before:884b1c2:OK 'Output styles'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "0a53408f51ef8f55"
+subjects = { "docs/differences-from-batect.md#cli-flags" = "68852b06d3e1914a" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "0e0ce60313abe967-3eaf235e93d299c8"
+copies = 1
+note = "past, at 51fe76f: the 0.17.0 changelog line links docs/cli-reference.md#tls-with-a-private-certificate-authority. The page exists there and the heading is at line 90. Session confirmed with git show: docs/cli-reference.md#tls-with-a-private-certificate-authority written:51fe76f:OK 'TLS with a private certificate authority' | before:0d20dac:MISSING no heading"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "0e0ce60313abe967"
+subjects = { "docs/differences-from-batect.md#cli-flags" = "68852b06d3e1914a" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "0f35ac36676b3402-9bac12a718b969f5"
+copies = 1
+note = "past, read at the written tree e57c162: docs/config-reference.md had `### Image building` at line 258, so the link held when written. The headings were checked by Grep, not a full Read of that file. I did not read this entry's release heading, so its shipped status is inferred from its position in the changelog. Session confirmed with git show: docs/config-reference.md#image-building written:e57c162:OK 'Image building' | before:df5071e:OK 'Image building'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "0f35ac36676b3402"
+subjects = { "decisions/0005-build-ssh-keyring-placement.md" = "1731835384b5aef7" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "15a4be81dd047b7a-898fba6e61969ce7"
+copies = 1
+note = "past, read at 30e8d1b: the link target page and its `### Git includes` heading existed. I only matched the heading in the written tree and did not read the page in full. Session confirmed with git show: docs/config-reference.md#git-includes written:30e8d1b:OK 'Git includes' | before:c26d83d:OK 'Git includes'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "15a4be81dd047b7a"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "16e5534f065b3d54-03e4a47fd1291124"
+copies = 1
+note = "past, at 84408d0: the link target docs/config-reference.md#container resolved there (heading at line 137); the line sits in the shipped 0.13.0 entry Session confirmed with git show: docs/config-reference.md#container written:84408d0:OK 'Container' | before:47c31bf:OK 'Container'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "16e5534f065b3d54"
+subjects = { "ROADMAP.md" = "25955ca943036063" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "1e871d571370b320-a67c85db862506ad"
+copies = 1
+note = "past, at 5f50ce4: the link to docs/config-reference.md held when written. The file was only located with Glob, not opened; it has no anchor to check. Session confirmed with git show: docs/config-reference.md written:5f50ce4:OK | before:87bf61e:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "1e871d571370b320"
+subjects = { "docs/differences-from-batect.md#container-fields" = "29c3b8d5d098835d" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "1ef9b03d833bd015-d5d8360d1a358f2a"
+copies = 1
+note = "past, read at 7ca48b5: docs/cli-reference.md existed there, so the link was valid when written. The claim is true. Session confirmed with git show: docs/cli-reference.md written:7ca48b5:OK | before:51fe76f:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "1ef9b03d833bd015"
+subjects = { "docs/differences-from-batect.md#cli-flags" = "68852b06d3e1914a" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "26fc71329775017b-616f1d93645e617e"
+copies = 1
+note = "past, at 8d39bb8: the '## Editor autocompletion and validation' heading exists in docs/config-reference.md there, so the link held. Located by heading Grep, not a full Read of the file. Session confirmed with git show: docs/config-reference.md#editor-autocompletion-and-validation written:8d39bb8:OK 'Editor autocompletion and validation' | before:323b077:MISSING no heading"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "26fc71329775017b"
+subjects = { "ratect-core/src/config.rs" = "1adef80de57f99d5", "ratect-core/src/schema.rs" = "57f5ceb73f085de1", "schema/batect-config.schema.json" = "19c8a4ec25eef8cd" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "2b90e67f0a90ec35-d5d8360d1a358f2a"
+copies = 1
+note = "past, at 015a9b5: the 0.17.0 changelog line links docs/cli-reference.md, which exists at that tree. The page has since been removed from the root. Session confirmed with git show: docs/cli-reference.md written:015a9b5:OK | before:d556449:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "2b90e67f0a90ec35"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "2d074fa21c492b32-898fba6e61969ce7"
+copies = 1
+note = "past, read at a78a00d: '### Git includes' existed and named the same eviction and cache-clear gaps. Session confirmed with git show: docs/config-reference.md#git-includes written:a78a00d:OK 'Git includes' | before:9793230:MISSING no heading"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "2d074fa21c492b32"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "2f7ccde41fef5f94-03e4a47fd1291124"
+copies = 1
+note = "past, at 7998e74: #container anchor resolved (## Container at line 137). All claims true. Session confirmed with git show: docs/config-reference.md#container written:7998e74:OK 'Container' | before:65b730e:OK 'Container'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "2f7ccde41fef5f94"
+subjects = { "ROADMAP.md" = "25955ca943036063" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "37e20071a144efca-d5d8360d1a358f2a"
+copies = 1
+note = "past, read at written f1a60a3: docs/cli-reference.md existed (found by Glob), so the link held. I did not read the page's contents; the claim only needs it to exist. Session confirmed with git show: docs/cli-reference.md written:f1a60a3:OK | before:5cedcfb:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "37e20071a144efca"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "39dfe819b5d3656e-d5d8360d1a358f2a"
+copies = 1
+note = "past, at 1677cd4: the 0.17.0 changelog line links docs/cli-reference.md, which exists at that tree. Session confirmed with git show: docs/cli-reference.md written:1677cd4:OK | before:015a9b5:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "39dfe819b5d3656e"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "3ec9eef4ab8def13-d7afc9d71bd97f95"
+copies = 1
+note = "past, at 1e6a786: the link docs/config-reference.md#expressions resolved at the written tree (heading '## Expressions' at line 913). I checked this with a heading grep only. Session confirmed with git show: docs/config-reference.md#expressions written:1e6a786:OK 'Expressions' | before:fd1d052:OK 'Expressions'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "3ec9eef4ab8def13"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "439f06f073df2ecb-a0c07152bec0449b"
+copies = 1
+note = "past, at 1869adb: the link docs/config-reference.md#task resolved at the written tree (heading '## Task' at line 477). I checked this with a heading grep only, not a full read of the page. Session confirmed with git show: docs/config-reference.md#task written:1869adb:OK 'Task' | before:259bebc:OK 'Task'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "439f06f073df2ecb"
+subjects = { "ROADMAP.md" = "25955ca943036063" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "4ab0b4d8010e7e05-03e4a47fd1291124"
+copies = 1
+note = "past, read at a642275: '## Container' existed with the `command` row. Session confirmed with git show: docs/config-reference.md#container written:a642275:OK 'Container' | before:12ff934:OK 'Container'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "4ab0b4d8010e7e05"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "4b09d9abbd983c3a-d8b59e8e80bdf7da"
+copies = 1
+note = "past, at f125b1b: the 0.15.0 changelog entry's link to config-reference#wildcard-prerequisites resolved there (a heading at line 503). Only the link was checked, the entry's other prose was not; the target page was seen by grep only. Session confirmed with git show: docs/config-reference.md#wildcard-prerequisites written:f125b1b:OK 'Wildcard prerequisites' | before:f0e5347:MISSING no heading"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "4b09d9abbd983c3a"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "57ba83dbe45e40c1-06b751e8b0c35167"
+copies = 1
+note = "past, at written d0b2293: docs/cli-reference.md#output-styles existed (heading at line 63) and matched what the entry cites. The file has since been replaced by docs/output-styles.md. past, at written d0b2293: docs/config-reference.md had `### Dependency readiness` at line 497, so the link held. I found the heading by Grep and did not read the whole file. past, at written d0b2293: docs/task-lifecycle.md had `## Known simplifications relative to Batect` at line 281, so the anchor held. I read the whole file at that tree. Session confirmed with git show: docs/cli-reference.md#output-styles written:d0b2293:OK 'Output styles' | before:80d105b:OK 'Output styles'; docs/config-reference.md#dependency-readiness written:d0b2293:OK 'Dependency readiness' | before:80d105b:OK 'Dependency readiness'; docs/task-lifecycle.md#known-simplifications-relative-to-batect written:d0b2293:OK 'Known simplifications relative to Batect' | before:80d105b:OK 'Known simplifications relative to Batect'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "57ba83dbe45e40c1"
+subjects = { "docs/differences-from-batect.md#container-fields" = "29c3b8d5d098835d", "docs/task-lifecycle.md" = "997c855099b026a7" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "57ba83dbe45e40c1-c094e1dfcd962547"
+copies = 1
+note = "past, at written d0b2293: docs/cli-reference.md#output-styles existed (heading at line 63) and matched what the entry cites. The file has since been replaced by docs/output-styles.md. past, at written d0b2293: docs/config-reference.md had `### Dependency readiness` at line 497, so the link held. I found the heading by Grep and did not read the whole file. past, at written d0b2293: docs/task-lifecycle.md had `## Known simplifications relative to Batect` at line 281, so the anchor held. I read the whole file at that tree. Session confirmed with git show: docs/cli-reference.md#output-styles written:d0b2293:OK 'Output styles' | before:80d105b:OK 'Output styles'; docs/config-reference.md#dependency-readiness written:d0b2293:OK 'Dependency readiness' | before:80d105b:OK 'Dependency readiness'; docs/task-lifecycle.md#known-simplifications-relative-to-batect written:d0b2293:OK 'Known simplifications relative to Batect' | before:80d105b:OK 'Known simplifications relative to Batect'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "57ba83dbe45e40c1"
+subjects = { "docs/differences-from-batect.md#container-fields" = "29c3b8d5d098835d", "docs/task-lifecycle.md" = "997c855099b026a7" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "57ba83dbe45e40c1-c29fa629f0243559"
+copies = 1
+note = "past, at written d0b2293: docs/cli-reference.md#output-styles existed (heading at line 63) and matched what the entry cites. The file has since been replaced by docs/output-styles.md. past, at written d0b2293: docs/config-reference.md had `### Dependency readiness` at line 497, so the link held. I found the heading by Grep and did not read the whole file. past, at written d0b2293: docs/task-lifecycle.md had `## Known simplifications relative to Batect` at line 281, so the anchor held. I read the whole file at that tree. Session confirmed with git show: docs/cli-reference.md#output-styles written:d0b2293:OK 'Output styles' | before:80d105b:OK 'Output styles'; docs/config-reference.md#dependency-readiness written:d0b2293:OK 'Dependency readiness' | before:80d105b:OK 'Dependency readiness'; docs/task-lifecycle.md#known-simplifications-relative-to-batect written:d0b2293:OK 'Known simplifications relative to Batect' | before:80d105b:OK 'Known simplifications relative to Batect'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "57ba83dbe45e40c1"
+subjects = { "docs/differences-from-batect.md#container-fields" = "29c3b8d5d098835d", "docs/task-lifecycle.md" = "997c855099b026a7" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "59762150f6024c8f-d7a9e7574934daf2"
+copies = 1
+note = "past, at 9232bce: the anchor #proxy-environment-variables matched the heading '## Proxy environment variables' at docs/config-reference.md:921. Heading located by grep only, not a full read of the file. Session confirmed with git show: docs/config-reference.md#proxy-environment-variables written:9232bce:OK 'Proxy environment variables' | before:1889a18:OK 'Proxy environment variables'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "59762150f6024c8f"
+subjects = { "docs/differences-from-batect.md#runtime-behavior-gaps" = "d215938b6c6dd750" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "5bb35c04829a459b-6f110b95b927e554"
+copies = 1
+note = "past, at 259bebc: the link docs/config-reference.md#list-tasks-output resolved at the written tree (heading '### List-tasks output' at line 498). I checked this with a heading grep only. Session confirmed with git show: docs/config-reference.md#list-tasks-output written:259bebc:OK 'List-tasks output' | before:7e4bdd1:MISSING no heading"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "5bb35c04829a459b"
+subjects = { "ROADMAP.md" = "25955ca943036063" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "6435e6ecf4722737-a67c85db862506ad"
+copies = 1
+note = "past, at 7deec88: shipped 0.24.0 entry; docs/config-reference.md existed at the written tree, so the link held when written. The Glob confirmed existence only. No claim is false or not checked. Session confirmed with git show: docs/config-reference.md written:7deec88:OK | before:5471e26:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "6435e6ecf4722737"
+subjects = { "decisions/0003-ratect-native-config-format.md" = "6ff871de354b4fd0", "docs/ratect-cli.md#the-native-config-format" = "b35803af5012164f" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "728fccc189e87f0b-d5d8360d1a358f2a"
+copies = 1
+note = "past, read at e785560: docs/cli-reference.md existed and its `--log-file` row (line 39) matches the entry. Session confirmed with git show: docs/cli-reference.md written:e785560:OK | before:dc09f66:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "728fccc189e87f0b"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "7604209f500e8ec1-d5d8360d1a358f2a"
+copies = 1
+note = "past, read at 5cedcfb: docs/cli-reference.md existed there and documents the no-cleanup flags. The link was valid when written. The claim is true. Session confirmed with git show: docs/cli-reference.md written:5cedcfb:OK | before:726b3b7:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "7604209f500e8ec1"
+subjects = { "docs/differences-from-batect.md#cli-flags" = "68852b06d3e1914a" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "77c4b6dc1da548cd-9877ed50a231355e"
+copies = 1
+note = "past, read at d2557a5: docs/cli-reference.md existed; true past, read at d2557a5: the Cache volumes heading existed at line 338; true. I located that heading with Grep and did not read the whole file. Session confirmed with git show: docs/cli-reference.md written:d2557a5:OK | before:378c8ce:OK; docs/config-reference.md#cache-volumes written:d2557a5:OK 'Cache volumes' | before:378c8ce:OK 'Cache volumes'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "77c4b6dc1da548cd"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "77c4b6dc1da548cd-d5d8360d1a358f2a"
+copies = 1
+note = "past, read at d2557a5: docs/cli-reference.md existed; true past, read at d2557a5: the Cache volumes heading existed at line 338; true. I located that heading with Grep and did not read the whole file. Session confirmed with git show: docs/cli-reference.md written:d2557a5:OK | before:378c8ce:OK; docs/config-reference.md#cache-volumes written:d2557a5:OK 'Cache volumes' | before:378c8ce:OK 'Cache volumes'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "77c4b6dc1da548cd"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "7bc6f744f61627f1-a0c07152bec0449b"
+copies = 1
+note = "past, at 7e4bdd1: shipped 0.14.0 entry; docs/config-reference.md#task resolved at the written tree via the '## Task' heading at line 477 (found by Grep). The entry's behavioural claim about tasks was not re-verified. Session confirmed with git show: docs/config-reference.md#task written:7e4bdd1:OK 'Task' | before:dedd461:OK 'Task'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "7bc6f744f61627f1"
+subjects = { "ROADMAP.md" = "25955ca943036063" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "8254fcea9268a805-06b751e8b0c35167"
+copies = 1
+note = "past, read at d5cf804: the #output-styles anchor resolved there and its `all` bullet matches the entry. Session confirmed with git show: docs/cli-reference.md#output-styles written:d5cf804:OK 'Output styles' | before:884b1c2:OK 'Output styles'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "8254fcea9268a805"
+subjects = { "docs/differences-from-batect.md#cli-flags" = "68852b06d3e1914a" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "89fbafa29c3d6c66-a67c85db862506ad"
+copies = 1
+note = "past, read at 4c5029e: docs/config-reference.md existed then. I checked only that the file exists. Session confirmed with git show: docs/config-reference.md written:4c5029e:OK | before:5f50ce4:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "89fbafa29c3d6c66"
+subjects = { "docs/differences-from-batect.md#container-fields" = "29c3b8d5d098835d", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "8d7f11e23077453f-03e4a47fd1291124"
+copies = 1
+note = "past, at 6a6ae7a: the #container anchor resolved. Settled by a heading Grep, not a full read of the doc. Session confirmed with git show: docs/config-reference.md#container written:6a6ae7a:OK 'Container' | before:94bfb90:OK 'Container'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "8d7f11e23077453f"
+subjects = { "ROADMAP.md" = "25955ca943036063" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "8df26b0864438ac8-03e4a47fd1291124"
+copies = 1
+note = "past, at db8bf6c: the target heading `## Container` existed at line 229 of docs/config-reference.md. Only the heading was grepped, not the whole tree page read. Session confirmed with git show: docs/config-reference.md#container written:db8bf6c:OK 'Container' | before:4d1fccb:OK 'Container'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "8df26b0864438ac8"
+subjects = { "ROADMAP.md" = "25955ca943036063" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "8f9581befd2d3863-d7afc9d71bd97f95"
+copies = 1
+note = "past, read at 5ece434: the link target and its `## Expressions` heading existed. I did not check that additional_hostnames and additional_hosts take no expressions. Session confirmed with git show: docs/config-reference.md#expressions written:5ece434:OK 'Expressions' | before:7427903:OK 'Expressions'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "8f9581befd2d3863"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "96e8fb276cb219c0-d5d8360d1a358f2a"
+copies = 1
+note = "past, read at 726b3b7: docs/cli-reference.md existed there and documents --tag-image. The link was valid when written. The claim is true. Session confirmed with git show: docs/cli-reference.md written:726b3b7:OK | before:1677cd4:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "96e8fb276cb219c0"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "9c784f4bd2764e1d-03e4a47fd1291124"
+copies = 1
+note = "past, at 65b730e: the #container anchor resolved. Settled by a heading Grep, not a full read of the doc. Session confirmed with git show: docs/config-reference.md#container written:65b730e:OK 'Container' | before:6a6ae7a:OK 'Container'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "9c784f4bd2764e1d"
+subjects = { "ROADMAP.md" = "25955ca943036063" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "a339e16c2d69f8a7-92ae2a8f3a659aa1"
+copies = 1
+note = "past, read at written ef03751: docs/cli-reference.md has the heading `Exit codes and error reporting` (line 128), so the anchor held. Heading found by Grep, not a full read of the file. Session confirmed with git show: docs/cli-reference.md#exit-codes-and-error-reporting written:ef03751:OK 'Exit codes and error reporting' | before:e827382:OK 'Exit codes and error reporting'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "a339e16c2d69f8a7"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "a4932deb3555680c-a67c85db862506ad"
+copies = 1
+note = "past, read at the written tree e36f6e8: docs/config-reference.md existed, so the link held when written. Only the first 30 lines of that file were read, which is enough for a link with no anchor. Session confirmed with git show: docs/config-reference.md written:e36f6e8:OK | before:9b048f2:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "a4932deb3555680c"
+subjects = { "docs/differences-from-batect.md#top-level-fields" = "a6263669950ec7d7" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "a98f602f131a8dbe-92afd7b6f5315482"
+copies = 1
+note = "past, at c30d27b: the link target held there (heading TaskContainerCustomisation at line 502 of docs/config-reference.md). Only the heading was grepped, not the whole tree page read. The link is broken in the current root, as expected for a historical changelog line. Session confirmed with git show: docs/config-reference.md#taskcontainercustomisation written:c30d27b:OK 'TaskContainerCustomisation' | before:1869adb:MISSING no heading"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "a98f602f131a8dbe"
+subjects = { "ROADMAP.md" = "25955ca943036063" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "ac3f1496fecda314-3c7c5a895310f290"
+copies = 1
+note = "past, read at written e785560: docs/cli-reference.md has the heading `Recognized for Batect compatibility, no effect` (line 45), so the anchor held. Heading found by Grep, not a full read of the file. Session confirmed with git show: docs/cli-reference.md#recognized-for-batect-compatibility-no-effect written:e785560:OK 'Recognized for Batect compatibility, no effect' | before:dc09f66:MISSING no heading"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "ac3f1496fecda314"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "afd6e178e03a874a-235f4357273d62f0"
+copies = 1
+note = "past, at f9e6e18: the older changelog entry's link to config-reference#includes resolved there (a '## Includes' heading at line 28). Only the link was checked, the entry's other prose was not; the target page was seen by grep only. Session confirmed with git show: docs/config-reference.md#includes written:f9e6e18:OK 'Includes' | before:4bc8c4d:MISSING no heading"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "afd6e178e03a874a"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "b4f44836bf353959-c094e1dfcd962547"
+copies = 1
+note = "past, at 89c145f: the link target docs/config-reference.md#dependency-readiness resolved there (heading at line 324); the line sits in a shipped release entry Session confirmed with git show: docs/config-reference.md#dependency-readiness written:89c145f:OK 'Dependency readiness' | before:92c83a5:MISSING no heading"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "b4f44836bf353959"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "b7723d6986ca4e15-898fba6e61969ce7"
+copies = 1
+note = "past, at 738892c: the #git-includes anchor resolved. Settled by a heading Grep, not a full read of the doc. Session confirmed with git show: docs/config-reference.md#git-includes written:738892c:OK 'Git includes' | before:41e9a4b:OK 'Git includes'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "b7723d6986ca4e15"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "b7afbfe904b5df92-9bac12a718b969f5"
+copies = 1
+note = "past, read at the written tree deb7849: docs/config-reference.md had `### Image building` at line 172, so the link held when written. The headings were checked by Grep, not a full Read of that file. past, read at the written tree deb7849: docs/config-reference.md had `## Expressions` at line 547, so the link held when written. The headings were checked by Grep, not a full Read of that file. Session confirmed with git show: docs/config-reference.md#image-building written:deb7849:OK 'Image building' | before:70bb333:OK 'Image building'; docs/config-reference.md#expressions written:deb7849:OK 'Expressions' | before:70bb333:OK 'Expressions'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "b7afbfe904b5df92"
+subjects = { "ROADMAP.md" = "25955ca943036063", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "b7afbfe904b5df92-d7afc9d71bd97f95"
+copies = 1
+note = "past, read at the written tree deb7849: docs/config-reference.md had `### Image building` at line 172, so the link held when written. The headings were checked by Grep, not a full Read of that file. past, read at the written tree deb7849: docs/config-reference.md had `## Expressions` at line 547, so the link held when written. The headings were checked by Grep, not a full Read of that file. Session confirmed with git show: docs/config-reference.md#image-building written:deb7849:OK 'Image building' | before:70bb333:OK 'Image building'; docs/config-reference.md#expressions written:deb7849:OK 'Expressions' | before:70bb333:OK 'Expressions'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "b7afbfe904b5df92"
+subjects = { "ROADMAP.md" = "25955ca943036063", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "c9047f6396c33aa0-03e4a47fd1291124"
+copies = 1
+note = "past, at eb781dd: the 0.13.0 changelog entry's link to config-reference#container resolved there (a '## Container' heading at line 137). Only the link was checked, the entry's other prose was not; the target page was seen by grep only, so the session can treat the anchor check as light. Session confirmed with git show: docs/config-reference.md#container written:eb781dd:OK 'Container' | before:7998e74:OK 'Container'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "c9047f6396c33aa0"
+subjects = { "ROADMAP.md" = "25955ca943036063", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "cb6f50c1f41d277c-03e4a47fd1291124"
+copies = 1
+note = "past, at 94bfb90: the anchor #container matched the heading '## Container' at docs/config-reference.md:137. Heading located by grep only, not a full read of the file. Session confirmed with git show: docs/config-reference.md#container written:94bfb90:OK 'Container' | before:a28a7a3:OK 'Container'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "cb6f50c1f41d277c"
+subjects = { "ROADMAP.md" = "25955ca943036063" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "d0cc8ee38af05cb9-9bac12a718b969f5"
+copies = 1
+note = "past, at 89dd046: the '## Expressions' heading exists in docs/config-reference.md there, so the link held. Located by heading Grep, not a full Read of the file. past, at 89dd046: the '### Image building' heading exists in docs/config-reference.md there, so the link held. Located by heading Grep, not a full Read of the file. Session confirmed with git show: docs/config-reference.md#expressions written:89dd046:OK 'Expressions' | before:8f76bad:OK 'Expressions'; docs/config-reference.md#image-building written:89dd046:OK 'Image building' | before:8f76bad:OK 'Image building'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "d0cc8ee38af05cb9"
+subjects = { "docs/differences-from-batect.md#container-fields" = "29c3b8d5d098835d", "docs/differences-from-batect.md#runtime-behavior-gaps" = "d215938b6c6dd750" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "d0cc8ee38af05cb9-d7afc9d71bd97f95"
+copies = 1
+note = "past, at 89dd046: the '## Expressions' heading exists in docs/config-reference.md there, so the link held. Located by heading Grep, not a full Read of the file. past, at 89dd046: the '### Image building' heading exists in docs/config-reference.md there, so the link held. Located by heading Grep, not a full Read of the file. Session confirmed with git show: docs/config-reference.md#expressions written:89dd046:OK 'Expressions' | before:8f76bad:OK 'Expressions'; docs/config-reference.md#image-building written:89dd046:OK 'Image building' | before:8f76bad:OK 'Image building'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "d0cc8ee38af05cb9"
+subjects = { "docs/differences-from-batect.md#container-fields" = "29c3b8d5d098835d", "docs/differences-from-batect.md#runtime-behavior-gaps" = "d215938b6c6dd750" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "d4ba1f5e0ac8de03-898fba6e61969ce7"
+copies = 1
+note = "past, at d998705: the target heading `### Git includes` existed at line 116 of docs/config-reference.md. Only the heading was grepped, not the whole tree page read. Session confirmed with git show: docs/config-reference.md#git-includes written:d998705:OK 'Git includes' | before:d127abc:OK 'Git includes'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "d4ba1f5e0ac8de03"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "d968b6eff5e6adb0-898fba6e61969ce7"
+copies = 1
+note = "past, at 74704a8: the docs/config-reference.md#git-includes link resolved there (### Git includes at line 116); the file is gone from the root. All claims true. Session confirmed with git show: docs/config-reference.md#git-includes written:74704a8:OK 'Git includes' | before:2690d18:OK 'Git includes'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "d968b6eff5e6adb0"
+subjects = { "decisions/0004-git-include-host-path-trust.md" = "3959f8c321ae3d2d" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "d9fcdc504c3604f1-92ae2a8f3a659aa1"
+copies = 1
+note = "past, at a6c60a7: docs/cli-reference.md has '## Exit codes and error reporting', whose bullets include the Did you mean suggestion with ties all suggested. The agent read the section as lacking the bullet; the session read the section at a6c60a7 with git show and overrode that to true."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "d9fcdc504c3604f1"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "db7d241e3ea62101-d5d8360d1a358f2a"
+copies = 1
+note = "past, at 2521bfb: the 0.17.0 changelog line links docs/cli-reference.md, which exists at that tree. Session confirmed with git show: docs/cli-reference.md written:2521bfb:OK | before:3282240:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "db7d241e3ea62101"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "dbb0edd1262fbb96-0c77b1bcf5fb1ec4"
+copies = 1
+note = "past, at 80d105b: shipped 0.21.0 entry; #tmpfs-mounts resolved at the written tree via the '### Tmpfs mounts' heading at line 385 (found by Grep). The entry's other claims were not checked. Session confirmed with git show: docs/config-reference.md#tmpfs-mounts written:80d105b:OK 'Tmpfs mounts' | before:c0aea21:MISSING no heading"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "dbb0edd1262fbb96"
+subjects = { "docs/differences-from-batect.md#container-fields" = "29c3b8d5d098835d", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "eb1ef32a91287edf-06b751e8b0c35167"
+copies = 1
+note = "past, read at d5cf804: docs/cli-reference.md#output-styles resolved there (heading at line 27). The link is a record of what held when the line was written. Session confirmed with git show: docs/cli-reference.md#output-styles written:d5cf804:OK 'Output styles' | before:884b1c2:OK 'Output styles'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "eb1ef32a91287edf"
+subjects = {}
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "f1767e43b3c20276-640973668f16f7c0"
+copies = 1
+note = "past, at 83121be: shipped entry; #interactive-mode resolved at the written tree via the '## Interactive mode' heading at line 789 (found by Grep). The interrupt-handling claims in the same bullet were not checked. Session confirmed with git show: docs/config-reference.md#interactive-mode written:83121be:OK 'Interactive mode' | before:04e8338:OK 'Interactive mode'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "f1767e43b3c20276"
+subjects = { "docs/differences-from-batect.md#runtime-behavior-gaps" = "d215938b6c6dd750" }
+
+[[mark]]
+file = "CHANGELOG.md"
+mode = "check-links-historical"
+unit = "f5aa293852054b38-03e4a47fd1291124"
+copies = 1
+note = "past, read at a28a7a3: the '## Container' section existed and listed capabilities_to_add/drop. Session confirmed with git show: docs/config-reference.md#container written:a28a7a3:OK 'Container' | before:d1f5710:OK 'Container'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "f5aa293852054b38"
+subjects = { "ROADMAP.md" = "25955ca943036063" }
+
+[[mark]]
+file = "CHANGELOG.md"
 mode = "judgment-agent-added"
 unit = "2383d669f3f9bce8"
 copies = 1
@@ -1694,6 +2798,90 @@ copies = 1
 note = "Section is 7 lines. docs/installation.md:102-114 states Docker 20.10 or newer with API version negotiation, and Rust stable. The #prerequisites anchor exists (installation.md:102)."
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = { "docs/installation.md#prerequisites" = "7d92fa8704ca4242" }
+
+[[mark]]
+file = "RELEASES.md"
+mode = "check-file-refs-historical"
+unit = "1199d9df0b2afe89-bcb711f1b6fb0267"
+copies = 1
+note = "past, struck-through 0.20.0 plan: the line came over in 9b06089, after the split; at cfa0032c, where the plan was first written (session, git log -S), tests/cli.rs held 5 CARGO_BIN_EXE_ratect references and docs/installation.md existed."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "1199d9df0b2afe89"
+subjects = {}
+
+[[mark]]
+file = "RELEASES.md"
+mode = "check-file-refs-historical"
+unit = "32e085d92d5b5532-d5d8360d1a358f2a"
+copies = 1
+note = "past, at 9b06089: docs/cli-reference.md has the Environment variables table, with RUST_LOG's row covering --log-file. The task-lifecycle half is on line 577, outside this unit."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "32e085d92d5b5532"
+subjects = {}
+
+[[mark]]
+file = "RELEASES.md"
+mode = "check-links-historical"
+unit = "8c0e61d2229d76fe-11b82956bdd27b62"
+copies = 1
+note = "past, at 9b06089: the anchor #dockerignore-semantics matched the heading '#### `.dockerignore` semantics' at docs/config-reference.md:388. Heading located by grep only, not a full read of the file. Session confirmed with git show: docs/config-reference.md#dockerignore-semantics written:9b06089:OK '`.dockerignore` semantics' | before:8ea4e0a:OK '`.dockerignore` semantics'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "8c0e61d2229d76fe"
+subjects = {}
+
+[[mark]]
+file = "RELEASES.md"
+mode = "check-links-historical"
+unit = "9d0262d3c56af929-c29fa629f0243559"
+copies = 1
+note = "past, read at 9b06089 (written) and 8ea4e0a (before): the anchor '## Known simplifications relative to Batect' exists at both and covers the race and no-early-cancel content. The root's heading is now 'Known limitations', so the link is broken only in the root. Session confirmed with git show: docs/task-lifecycle.md#known-simplifications-relative-to-batect written:9b06089:OK 'Known simplifications relative to Batect' | before:8ea4e0a:OK 'Known simplifications relative to Batect'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "9d0262d3c56af929"
+subjects = { "docs/task-lifecycle.md" = "997c855099b026a7" }
+
+[[mark]]
+file = "RELEASES.md"
+mode = "check-links-historical"
+unit = "b81b7a708499ad54-3eaf235e93d299c8"
+copies = 1
+note = "past, read at 9b06089: the cli-reference.md file and its TLS heading both existed there, so the link and anchor were valid when written. The claim is true. Session confirmed with git show: docs/cli-reference.md#tls-with-a-private-certificate-authority written:9b06089:OK 'TLS with a private certificate authority' | before:8ea4e0a:OK 'TLS with a private certificate authority'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "b81b7a708499ad54"
+subjects = {}
+
+[[mark]]
+file = "RELEASES.md"
+mode = "check-links-historical"
+unit = "cfca862ec9389a90-616f1d93645e617e"
+copies = 1
+note = "past, read at 9b06089: the config-reference page had the 'Editor autocompletion and validation' section describing the schema, so the link held when written. Session confirmed with git show: docs/config-reference.md#editor-autocompletion-and-validation written:9b06089:OK 'Editor autocompletion and validation' | before:8ea4e0a:OK 'Editor autocompletion and validation'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "cfca862ec9389a90"
+subjects = {}
+
+[[mark]]
+file = "RELEASES.md"
+mode = "check-links-historical"
+unit = "f1e6b0e63591a6b3-d7afc9d71bd97f95"
+copies = 1
+note = "past, at 9b06089: the anchor #expressions matched the heading '## Expressions' at docs/config-reference.md:1019. Heading located by grep only, not a full read of the file. Session confirmed with git show: docs/config-reference.md#expressions written:9b06089:OK 'Expressions' | before:8ea4e0a:OK 'Expressions'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "f1e6b0e63591a6b3"
+subjects = {}
 
 [[mark]]
 file = "RELEASES.md"
@@ -3385,6 +4573,32 @@ subjects = { "ratect-compat/tests/fixtures/devices.yml" = "c1617261bc88c0bf", "r
 
 [[mark]]
 file = "decisions/0004-git-include-host-path-trust.md"
+mode = "check-links-historical"
+unit = "c50e6615b3fb2b27-b9bc1e4f3f77119f"
+copies = 1
+note = "past, at 2690d18: the #git-includes section existed and documents the containment. This finding's claim does not cover the Differences-from-Batect link on the line before. Session confirmed with git show: ../docs/config-reference.md#git-includes written:2690d18:OK 'Git includes' | before:12c2f32:OK 'Git includes'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "c50e6615b3fb2b27"
+evidence = { "decisions/0004-git-include-host-path-trust.md" = "41983a4debdb796a" }
+subjects = {}
+
+[[mark]]
+file = "decisions/0004-git-include-host-path-trust.md"
+mode = "check-links-historical"
+unit = "fa5d7475cddc1928-b9bc1e4f3f77119f"
+copies = 1
+note = "past, read at 2690d18: docs/config-reference.md#git-includes (heading `### Git includes`) existed then. Decision 0004's Status (line 6) says the page is now ratect-compat-config-reference.md. I did not open the written tree's page in full, only matched its heading. Session confirmed with git show: ../docs/config-reference.md#git-includes written:2690d18:OK 'Git includes' | before:12c2f32:OK 'Git includes'"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "fa5d7475cddc1928"
+evidence = { "decisions/0004-git-include-host-path-trust.md" = "41983a4debdb796a" }
+subjects = {}
+
+[[mark]]
+file = "decisions/0004-git-include-host-path-trust.md"
 mode = "stale-claims"
 unit = "0222d94d199feaee"
 copies = 1
@@ -3410,6 +4624,19 @@ copies = 1
 note = "The include row on differences-from-batect.md that records the containment divergence is unchanged; the diff only reworded the credentials bullet. Earlier reading: Shipped record: the divergence it says needs documenting is now on docs/differences-from-batect.md's include row (bundle container host paths stay inside the clone or project directory unless allow_host_paths, added in f55586d2, matching docs/includes.md:238-249), and the Status note at line 6 says the config reference it names is now ratect-compat-config-reference.md and includes.md#containment."
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = { "docs/differences-from-batect.md" = "45fb071bf8699a6c" }
+
+[[mark]]
+file = "decisions/0005-build-ssh-keyring-placement.md"
+mode = "check-file-refs-historical"
+unit = "b586f51ae34befd5-bc7174f05d071178"
+copies = 1
+note = "past (Context, before the decision's commits; Status says implemented in 0.25.0): src/grpc/mod.rs is the bollard fork's. At the fork commit ratect's Cargo.lock pinned at 04e8338 (f959b65), SshProvider has src: HashMap<String, PathBuf> with no reader, SshSource { agent: (), socket: () }, and check_agent/forward_agent hardcode SSH_AUTH_SOCK. Settled by the session with git show in the fork."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "past"
+text = "b586f51ae34befd5"
+evidence = { "decisions/0005-build-ssh-keyring-placement.md#status" = "c083fc80054cd223" }
+subjects = {}
 
 [[mark]]
 file = "decisions/0005-build-ssh-keyring-placement.md"
@@ -3554,6 +4781,46 @@ copies = 1
 note = "Guidelines 8, 9 and 14 are untouched by the diff. Earlier reading: Consequences checked against AGENTS.md guidelines 8 (Milestone closed first), 9 (two RELEASES.md eras) and 14 (version-scoped decision in the issue). | Consequences was re-checked against AGENTS.md guidelines 8 (Milestone closed first), 9 (two RELEASES.md eras) and 14 (version-scoped decision in the issue), none touched by the fix commits."
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = { "AGENTS.md" = "ffd5702f09a657c0" }
+
+[[mark]]
+file = "decisions/0009-adopt-claims-plugin.md"
+mode = "check-file-refs-historical"
+unit = "0f5e74960a812e70-a58c126eabb35ca4"
+copies = 1
+note = "Intended claims, delivered, so reported current. At the root the four scripts are absent and changelog-section.py remains. The Status doesn't supersede this bullet. Same bullet as the previous finding. Intended and delivered, so current. True at the root. Session confirmed with git show: tools/echoed-claims.py written:188a870:MISSING | before:6c8314b:OK; tools/spliced-docs.py written:188a870:MISSING | before:6c8314b:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "decisions/0009-adopt-claims-plugin.md"
+mode = "check-file-refs-historical"
+unit = "0f5e74960a812e70-fc116d84ef4ae5f3"
+copies = 1
+note = "Intended claims, delivered, so reported current. At the root the four scripts are absent and changelog-section.py remains. The Status doesn't supersede this bullet. Same bullet as the previous finding. Intended and delivered, so current. True at the root. Session confirmed with git show: tools/echoed-claims.py written:188a870:MISSING | before:6c8314b:OK; tools/spliced-docs.py written:188a870:MISSING | before:6c8314b:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "decisions/0009-adopt-claims-plugin.md"
+mode = "check-file-refs-historical"
+unit = "383e8bac61996218-bb598e7acd7838fb"
+copies = 1
+note = "Read decisions/0009. The line is a Decision-section deletion, intended and delivered, so current. The scripts are absent at the root and at 188a870, and present at 6c8314b. All claims true. Read decisions/0009. The line is a Decision-section deletion, intended and delivered, so current. verify-docs.py is absent at the root and at 188a870, and present at 6c8314b. All claims true. Session confirmed with git show: tools/stale-claims.py written:188a870:MISSING | before:6c8314b:OK; tools/verify-docs.py written:188a870:MISSING | before:6c8314b:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "decisions/0009-adopt-claims-plugin.md"
+mode = "check-file-refs-historical"
+unit = "383e8bac61996218-fd6dfe1333b81691"
+copies = 1
+note = "Read decisions/0009. The line is a Decision-section deletion, intended and delivered, so current. The scripts are absent at the root and at 188a870, and present at 6c8314b. All claims true. Read decisions/0009. The line is a Decision-section deletion, intended and delivered, so current. verify-docs.py is absent at the root and at 188a870, and present at 6c8314b. All claims true. Session confirmed with git show: tools/stale-claims.py written:188a870:MISSING | before:6c8314b:OK; tools/verify-docs.py written:188a870:MISSING | before:6c8314b:OK"
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
 
 [[mark]]
 file = "decisions/0009-adopt-claims-plugin.md"

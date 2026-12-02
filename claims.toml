@@ -86,19 +86,13 @@ historical = [
 # corrected claim in a doc comment whose stale twin survives in a Markdown
 # page, or vice versa.
 extensions = [".rs"]
-# A shipped CHANGELOG.md/RELEASES.md entry describes its release as it
-# shipped, and this repo's rules forbid editing one, so a survivor there is
-# never something to fix. `historical` rather than `exclude`: a line the diff
-# adds there, in `[Unreleased]`, is still read. Not `decisions/*.md`, unlike
-# the two gate checks above: an unshipped record is edited in place, and a
-# shipped one still takes a status-line note.
-historical = ["CHANGELOG.md", "RELEASES.md"]
-
-[judgment-agent]
-# Same files, same reason as `restatement`'s `historical` above: a citation
-# on a shipped changelog or release-notes line names what existed when it
-# shipped.
-historical = ["CHANGELOG.md", "RELEASES.md"]
+# A shipped CHANGELOG.md/RELEASES.md entry is left as it shipped, so a
+# survivor there is never something to fix, and a citation on one names
+# what existed then. This check and `judgment-agent` read only the lines a
+# diff adds to an append-only file, which both are (`[subjects]` below):
+# an `[Unreleased]` line is still read. Not `decisions/*.md`, unlike the two
+# gate checks above: an unshipped record is edited in place, and a shipped
+# one still takes a status-line note.
 
 [executable-claims]
 # A cold `target/` dir (no incremental build cache — the first `cargo run`
