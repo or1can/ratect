@@ -7,7 +7,9 @@
   "gitAuthor": "Ratect Renovate <renovate@ratect.invalid>",
   // Renovate's pre-commit manager is opt-in. Without it, nothing proposes
   // a bump of `.pre-commit-config.yaml`'s pinned `claims` release, and
-  // this repo's commit gate stays on that version indefinitely.
+  // this repo's commit gate stays on that version indefinitely. A manager
+  // runs in CI only once it is also in RENOVATE_ENABLED_MANAGERS
+  // (.github/workflows/renovate.yml).
   "pre-commit": {
     "enabled": true
   },
