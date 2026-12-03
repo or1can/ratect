@@ -9,15 +9,15 @@ on:
     - cron: "17 4 * * 1"
   workflow_dispatch: {}
 
-permissions:
-  contents: read
+# Renovate authenticates with RENOVATE_TOKEN alone (below), so the job's
+# GITHUB_TOKEN needs nothing.
+permissions: {}
 
 jobs:
   renovate:
     name: Renovate
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
       # Uses RENOVATE_TOKEN (a personal access token, Contents + Pull
       # requests only, no Workflows), not the default GITHUB_TOKEN: whether
       # GITHUB_TOKEN can open a pull request at all is gated by this repo's
@@ -55,6 +55,9 @@ jobs:
           # run against this repo hit exactly that warning and exited
           # having found nothing).
           RENOVATE_REPOSITORIES: "${{ github.repository }}"
+        # No `configurationFile`, and so no checkout, which only that input
+        # read: Renovate reads renovate.json5 from the repository anyway,
+        # and naming it here loads it a second time, as the global config,
+        # which doubles its customManagers and packageRules.
         with:
-          configurationFile: renovate.json5
           token: "${{ secrets.RENOVATE_TOKEN }}"
