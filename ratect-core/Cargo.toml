@@ -45,7 +45,8 @@ noyalib = { version = "0.0.60", features = ["compat-serde-yaml"] }
 # `docker/connection.rs`'s `ensure_crypto_provider_installed` installs, once,
 # before building its own `rustls` configuration. Ratect makes every TLS
 # connection itself (see the `hyper-util` entry below), and no longer reaches
-# `bollard`'s own TLS code at all; the feature is kept for the provider.
+# `bollard`'s own TLS code at all; the feature is kept for the provider,
+# which ratect#961 may replace.
 bollard = { version = "0.22", features = ["buildkit_providerless", "chrono", "ssl"] }
 # **`anyhow`**: Simplified error handling with context.
 anyhow = "1.0"
@@ -154,7 +155,8 @@ unicode-width = "0.2.2"
 # (see the `bollard` entry above) — Rust's strict-deps rule means a crate
 # can't `use` another crate's items unless it's a direct dependency of its
 # own, even when (as here) that crate is already fully resolved
-# transitively.
+# transitively. That call is deprecated (`ensure_crypto_provider_installed`
+# says why); ratect#961 decides what replaces it.
 rustls = { version = "0.23", default-features = false }
 # **`hyper-util`**, **`hyper-rustls`**, **`rustls-native-certs`**: the TLS
 # transport `docker/connection.rs` hands `bollard`'s
