@@ -3,7 +3,7 @@ ratect_version = "0.13.0"
 project_name = "ratect-full-stack"
 
 [containers.app]
-image = "node:22"
+image = "node:26"
 working_directory = "/code"
 enable_init_process = true
 ports = [{ local = 8080, container = 8080 }]
@@ -52,7 +52,7 @@ image = "redis:7"
 health_check = { command = "redis-cli ping", interval = "1s", retries = 10 }
 
 [containers.journey-test]
-image = "node:22"
+image = "node:26"
 working_directory = "/code"
 environment = { REDIS_URL = "redis://cache:6379" }
 volumes = [
@@ -73,7 +73,7 @@ command = "sh -c 'npm ci && node test.js'"
 # now: nothing waits on a task's own container becoming ready, because
 # running it is the task.
 [containers.dev]
-image = "node:22"
+image = "node:26"
 working_directory = "/code"
 volumes = [
     { local = "app", container = "/code" },
