@@ -48,7 +48,7 @@ setup_commands = [
 # ANCHOR_END: readiness-db
 
 [containers.cache]
-image = "redis:7"
+image = "redis:8"
 health_check = { command = "redis-cli ping", interval = "1s", retries = 10 }
 
 [containers.journey-test]
