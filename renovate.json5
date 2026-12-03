@@ -64,15 +64,15 @@
       // semver-compatible, 0.x included.
       //
       // Renovate makes these updates with `cargo update --precise`, which
-      // can also move unrelated crates' windows-sys to an older version
-      // locked elsewhere (a clap update does); the pull request's note says
-      // what to do then.
+      // can also move unrelated crates onto an older windows-sys already in
+      // Cargo.lock (a clap update does). The pull request's note says why
+      // that needs nothing done.
       "description": "Group Rust updates that change only Cargo.lock.",
       "matchManagers": ["cargo"],
       "matchJsonata": ["isLockfileUpdate = true"],
       "groupName": "Rust in-range crates",
       "prBodyNotes": [
-        "Check the Cargo.lock diff for crates whose only change is their `windows-sys` version: `cargo update --precise` can move an unrelated crate's to an older version locked elsewhere. If any have moved, don't merge or edit this branch, which Renovate rebuilds. Make the same updates on a branch of your own, keeping every `windows-sys` entry and reference as `main` has them, confirm with `cargo metadata --locked`, and close this pull request."
+        "A crate in the Cargo.lock diff whose only change is its `windows-sys` version was moved by `cargo update --precise`, onto a version the lock already held. It needs nothing done: no release target is Windows, and the move adds no `windows-sys` version to the lock."
       ]
     },
     {
