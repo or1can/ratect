@@ -64,6 +64,11 @@ history, from when it was the only binary.
 - A removal of a cached Git include that is cut short, such as `ratect-compat`'s automatic sweep stopped when its run exits, no longer leaves part of the clone for every later load to use: the next load clones the include again. The clone it was removing is removed by the next sweep or `ratect includes clean`, whatever its age. A removal by an older version sharing `~/.ratect/incl` still can.
 - **ratect only:** `ratect includes clean` names each leftover of an interrupted clone or removal it removes and counts them on its total line, and one it can't remove is an `Error:` on stderr with exit code `1`, as an include it can't remove is.
 
+### Security
+
+- Upgraded `url` to 2.5.9, fixing [RUSTSEC-2026-0592](https://rustsec.org/advisories/RUSTSEC-2026-0592) (a stack overflow in `Url::origin()` on nested `blob:` URLs). Neither Ratect nor `bollard` calls `Url::origin()`; lockfile only.
+- Upgraded `rustix` to 1.1.6, fixing [RUSTSEC-2026-0486](https://rustsec.org/advisories/RUSTSEC-2026-0486) (xattr functions that mark unwritten bytes initialised). Lockfile only.
+
 ## [ratect-compat 0.34.0 · ratect 0.13.0] - 2026-11-10
 
 ### Breaking
