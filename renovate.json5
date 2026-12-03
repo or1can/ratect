@@ -11,6 +11,16 @@
   "pre-commit": {
     "enabled": true
   },
+  // RENOVATE_TOKEN can't read this repository's Dependabot alerts
+  // (.github/workflows/renovate.yml), so `vulnerabilityAlerts` alone raises
+  // nothing. Renovate checks OSV's database only for a package from a
+  // language's registry that a manifest declares at an exact or locked
+  // version, so a transitive or unpinned dependency, an image and a Git-tag
+  // pin get no fix from it. A fix it does raise forces `vulnerabilityAlerts`'
+  // defaults, `groupName: null` among them, so it arrives as its own
+  // `[SECURITY]` pull request, outside the groups below. Renovate marks this
+  // option experimental (renovatebot/renovate#20542).
+  "osvVulnerabilityAlerts": true,
   // config:recommended extends `:ignoreModulesAndTests`, which sets ignorePaths
   // to ["**/node_modules/**", "**/bower_components/**", "**/vendor/**",
   // "**/examples/**", "**/__tests__/**", "**/test/**", "**/tests/**",
@@ -46,10 +56,6 @@
     // policy), so every merge sends each other open pull request back
     // through a rebase and a full CI run, and one pull request per update
     // made clearing a week's updates a serial, day-long job.
-    // RENOVATE_TOKEN is scoped to Contents and Pull requests
-    // (.github/workflows/renovate.yml), so Renovate can't read this
-    // repository's vulnerability alerts, and a security fix is grouped like
-    // any other update.
     {
       // `isLockfileUpdate` marks an update Renovate makes by editing only
       // Cargo.lock, leaving Cargo.toml's range as it is
