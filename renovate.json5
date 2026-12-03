@@ -7,10 +7,22 @@
   "gitAuthor": "Ratect Renovate <renovate@ratect.invalid>",
   // Renovate's pre-commit manager is opt-in. Without it, nothing proposes
   // a bump of `.pre-commit-config.yaml`'s pinned `claims` release, and
-  // this repo's commit gate stays on that version indefinitely.
+  // this repo's commit gate stays on that version indefinitely. A manager
+  // runs in CI only once it is also in RENOVATE_ENABLED_MANAGERS
+  // (.github/workflows/renovate.yml).
   "pre-commit": {
     "enabled": true
   },
+  // RENOVATE_TOKEN can't read this repository's Dependabot alerts
+  // (.github/workflows/renovate.yml), so `vulnerabilityAlerts` alone raises
+  // nothing. Renovate checks OSV's database only for a package from a
+  // language's registry that a manifest declares at an exact or locked
+  // version, so a transitive or unpinned dependency, an image and a Git-tag
+  // pin get no fix from it. A fix it does raise forces `vulnerabilityAlerts`'
+  // defaults, `groupName: null` among them, so it arrives as its own
+  // `[SECURITY]` pull request, outside the groups below. Renovate marks this
+  // option experimental (renovatebot/renovate#20542).
+  "osvVulnerabilityAlerts": true,
   // config:recommended extends `:ignoreModulesAndTests`, which sets ignorePaths
   // to ["**/node_modules/**", "**/bower_components/**", "**/vendor/**",
   // "**/examples/**", "**/__tests__/**", "**/test/**", "**/tests/**",
@@ -40,16 +52,30 @@
     "**/tests/**",
     "**/__fixtures__/**"
   ],
+  // No built-in manager reads a `ratect.toml`, so without this the images
+  // the examples' tasks run (`image = "node:22"`) are never updated. The
+  // root `ratect.toml` builds its image from dev-env/Dockerfile, which the
+  // dockerfile manager covers, and the fixtures under `tests/` are ignored
+  // above. `custom.regex` is in the workflow's RENOVATE_ENABLED_MANAGERS for
+  // this.
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update the `image` tags in the examples' ratect.toml files.",
+      "managerFilePatterns": ["/^examples/.+/ratect\\.toml$/"],
+      "matchStrings": [
+        "(?:^|\\n)[ \\t]*image[ \\t]*=[ \\t]*\"(?<depName>[^\":@\\s]+)(?::(?<currentValue>[^\"@\\s]+))?(?:@(?<currentDigest>sha256:[a-f0-9]+))?\""
+      ],
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker"
+    }
+  ],
   "packageRules": [
     // The next two rules group routine updates. `main`'s ruleset requires a
     // branch to be up to date before it merges (its strict status-check
     // policy), so every merge sends each other open pull request back
     // through a rebase and a full CI run, and one pull request per update
     // made clearing a week's updates a serial, day-long job.
-    // RENOVATE_TOKEN is scoped to Contents and Pull requests
-    // (.github/workflows/renovate.yml), so Renovate can't read this
-    // repository's vulnerability alerts, and a security fix is grouped like
-    // any other update.
     {
       // `isLockfileUpdate` marks an update Renovate makes by editing only
       // Cargo.lock, leaving Cargo.toml's range as it is
@@ -58,29 +84,45 @@
       // semver-compatible, 0.x included.
       //
       // Renovate makes these updates with `cargo update --precise`, which
-      // can also move unrelated crates' windows-sys to an older version
-      // locked elsewhere (a clap update does); the pull request's note says
-      // what to do then.
+      // can also move unrelated crates onto an older windows-sys already in
+      // Cargo.lock (a clap update does). The pull request's note says why
+      // that needs nothing done.
       "description": "Group Rust updates that change only Cargo.lock.",
       "matchManagers": ["cargo"],
       "matchJsonata": ["isLockfileUpdate = true"],
       "groupName": "Rust in-range crates",
       "prBodyNotes": [
-        "Check the Cargo.lock diff for crates whose only change is their `windows-sys` version: `cargo update --precise` can move an unrelated crate's to an older version locked elsewhere. If any have moved, don't merge or edit this branch, which Renovate rebuilds. Make the same updates on a branch of your own, keeping every `windows-sys` entry and reference as `main` has them, confirm with `cargo metadata --locked`, and close this pull request."
+        "A crate in the Cargo.lock diff whose only change is its `windows-sys` version was moved by `cargo update --precise`, onto a version the lock already held. It needs nothing done: no release target is Windows, and the move adds no `windows-sys` version to the lock."
       ]
     },
     {
       // Only the Worked Examples CI job builds and runs the examples'
       // dependencies, and it isn't a required check; the pull request's
       // note says to wait for it. An update Renovate's versioning for its
-      // ecosystem judges breaking stays separate.
+      // ecosystem judges breaking stays separate, and so does an image
+      // update (the next rule).
       "description": "Group non-breaking minor and patch updates to the projects under examples/.",
       "matchFileNames": ["examples/**"],
+      "matchDatasources": ["!docker"],
       "matchUpdateTypes": ["minor", "patch"],
       "matchIsBreaking": false,
       "groupName": "examples/ dependencies",
       "prBodyNotes": [
         "Wait for the Worked Examples check before merging: it is the only job that runs these dependencies, and it isn't required."
+      ]
+    },
+    {
+      // Docker versioning judges only a major update breaking, so a
+      // language runtime's minor (python 3.12 to 3.14) would otherwise join
+      // the group above and hold up every other example update if it broke
+      // one. docs/ and the examples' comments also quote some of these tags,
+      // and captures show their output, none of which Renovate can update,
+      // so each image's pull request says to.
+      "description": "Keep each examples/ image update in its own pull request, with a note to update what quotes the old tag.",
+      "matchFileNames": ["examples/**"],
+      "matchDatasources": ["docker"],
+      "prBodyNotes": [
+        "Before merging, update what quotes the old tag outside the lines Renovate changed, starting from `git grep -nF '{{{depName}}}:{{{currentValue}}}' -- docs examples`, whose hits can include longer tags. Recapture any capture under docs/captures/ taken from this example (agents/docs.md): one can show the image's version without its tag. Then wait for the Worked Examples check."
       ]
     },
     {
