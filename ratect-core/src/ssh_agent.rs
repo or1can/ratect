@@ -68,7 +68,7 @@ use std::sync::Arc;
 
 use anyhow::{Context, Result};
 use signature::Signer;
-use ssh_key::private::{KeypairData, RsaKeypair};
+use ssh_key::private::{Ed25519Keypair, KeypairData, RsaKeypair};
 use ssh_key::{Algorithm, HashAlg, PrivateKey, Signature};
 #[cfg(unix)]
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
@@ -204,9 +204,31 @@ struct LoadedKey {
     blob: Vec<u8>,
     comment: String,
     key: PrivateKey,
-    /// An RSA key as `rsa` signs with it, built and validated once at load
-    /// (see [`rsa_private_key`]); `None` for every other algorithm.
-    rsa: Option<rsa::PrivateKey>,
+    /// The key as this module signs with it, built and validated once at
+    /// load; `None` for an ECDSA key, which `ssh-key` signs.
+    own: Option<OwnKey>,
+}
+
+/// A key this module signs with through its own algorithm crate rather
+/// than through `ssh-key` 0.6, whose features for these algorithms would
+/// compile a version with an advisory against it: `rsa` 0.9
+/// (RUSTSEC-2023-0071) and `curve25519-dalek` 4 (RUSTSEC-2026-0620).
+enum OwnKey {
+    /// See [`rsa_private_key`].
+    Rsa(rsa::PrivateKey),
+    /// See [`ed25519_signing_key`].
+    Ed25519(ed25519_dalek::SigningKey),
+}
+
+/// The secret halves stay out of `{:?}`, as `ssh-key`'s own keys keep
+/// theirs out.
+impl std::fmt::Debug for OwnKey {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(match self {
+            Self::Rsa(_) => "Rsa(..)",
+            Self::Ed25519(_) => "Ed25519(..)",
+        })
+    }
 }
 
 fn load_keys(key_files: &[PathBuf]) -> Result<Vec<LoadedKey>> {
@@ -265,27 +287,28 @@ fn load_key(path: &Path) -> Result<LoadedKey> {
 }
 
 impl LoadedKey {
-    /// The only way to build one, so an RSA key always carries the `rsa`
-    /// key [`sign`] needs. Built here rather than per request, so a key
-    /// `rsa` refuses is refused at load, naming its file, instead of
+    /// The only way to build one, so an RSA or Ed25519 key always carries
+    /// the key [`sign`] needs. Built here rather than per request, so a key
+    /// that can't sign is refused at load, naming its file, instead of
     /// failing mid-build.
     fn new(key: PrivateKey) -> Result<Self> {
         let blob = key
             .public_key()
             .to_bytes()
             .context("Failed to encode its public key")?;
-        let rsa = match key.key_data() {
-            KeypairData::Rsa(keypair) => Some(
+        let own = match key.key_data() {
+            KeypairData::Rsa(keypair) => Some(OwnKey::Rsa(
                 rsa_private_key(keypair)
                     .context("Its RSA components don't make a key this agent can sign with")?,
-            ),
+            )),
+            KeypairData::Ed25519(keypair) => Some(OwnKey::Ed25519(ed25519_signing_key(keypair)?)),
             _ => None,
         };
         Ok(Self {
             blob,
             comment: key.comment().to_string(),
             key,
-            rsa,
+            own,
         })
     }
 }
@@ -495,10 +518,17 @@ fn sign_response(keys: &[LoadedKey], reader: &mut Reader<'_>) -> Option<Vec<u8>>
 /// 9987 §5.3 calls the signature — which is exactly what `ssh-key`'s own
 /// `Signature` encodes to, so there's no separate wire format to assemble.
 fn sign(key: &LoadedKey, data: &[u8], flags: u32) -> Option<Vec<u8>> {
-    let signature = match &key.rsa {
-        Some(private_key) => rsa_signature(private_key, data, flags)?,
+    let signature = match &key.own {
+        Some(OwnKey::Rsa(private_key)) => rsa_signature(private_key, data, flags)?,
         // Every other algorithm has exactly one signature format, and RFC
         // 9987's flags are defined only for RSA, so they're ignored here.
+        Some(OwnKey::Ed25519(signing_key)) => {
+            // `ed25519-dalek` 3's `Signer` is `signature` 3's, not the
+            // `signature` 2 one imported above for `ssh-key`.
+            use ed25519_dalek::Signer as _;
+            let blob = signing_key.sign(data).to_bytes().to_vec();
+            Signature::new(Algorithm::Ed25519, blob).ok()?
+        }
         None => key.key.try_sign(data).ok()?,
     };
     Vec::<u8>::try_from(signature).ok()
@@ -553,6 +583,23 @@ fn rsa_signature(private_key: &rsa::PrivateKey, data: &[u8], flags: u32) -> Opti
     };
 
     Signature::new(Algorithm::Rsa { hash: Some(hash) }, blob).ok()
+}
+
+/// Builds `ed25519-dalek`'s signing key from a parsed OpenSSH Ed25519
+/// keypair, refusing one whose public half isn't its private half's.
+///
+/// `ssh-key` checks that itself only with its `ed25519` feature, which is
+/// off: it would compile `ed25519-dalek` 2 and with it `curve25519-dalek`
+/// 4, which RUSTSEC-2026-0620 covers. Without the check, the agent would
+/// list one public key and sign for another, and every signature would
+/// fail to verify mid-build. The seed is borrowed, not copied:
+/// `SigningKey` wipes its own copy when dropped.
+fn ed25519_signing_key(keypair: &Ed25519Keypair) -> Result<ed25519_dalek::SigningKey> {
+    let signing_key = ed25519_dalek::SigningKey::from_bytes(keypair.private.as_ref());
+    if signing_key.verifying_key().as_bytes() != keypair.public.as_ref() {
+        anyhow::bail!("Its Ed25519 public key isn't its private key's");
+    }
+    Ok(signing_key)
 }
 
 /// Rebuilds the `rsa` crate's own private key from a parsed OpenSSH RSA

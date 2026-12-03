@@ -67,6 +67,7 @@ history, from when it was the only binary.
 ### Security
 
 - Upgraded `url` to 2.5.9, fixing [RUSTSEC-2026-0592](https://rustsec.org/advisories/RUSTSEC-2026-0592) (a stack overflow in `Url::origin()` on nested `blob:` URLs). Neither Ratect nor `bollard` calls `Url::origin()`; lockfile only.
+- `build_ssh` signs with an Ed25519 key using `ed25519-dalek` 3, which takes `curve25519-dalek` to 5.1.0, fixing [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620) (wrong scalar multiplication results in the AVX-512 backend).
 - Upgraded `rustix` to 1.1.6, fixing [RUSTSEC-2026-0486](https://rustsec.org/advisories/RUSTSEC-2026-0486) (xattr functions that mark unwritten bytes initialised). Lockfile only.
 
 ## [ratect-compat 0.34.0 · ratect 0.13.0] - 2026-11-10

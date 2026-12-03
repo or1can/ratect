@@ -31,13 +31,27 @@ const FAILURE: u8 = 5;
 const RSA_SHA2_256_FLAG: u32 = 2;
 const RSA_SHA2_512_FLAG: u32 = 4;
 
-/// A deterministic key, so a failure is always the same failure. The
-/// seed carries no meaning beyond being fixed.
+/// A deterministic Ed25519 key, so a failure is always the same failure.
+/// The seed carries no meaning beyond being fixed. Built with
+/// `ed25519-dalek`, since `ssh-key` generates one only with its `ed25519`
+/// feature, which is off.
 fn test_key(seed: u8, comment: &str) -> LoadedKey {
-    let mut rng = rand_chacha::ChaCha20Rng::from_seed([seed; 32]);
-    let mut key = PrivateKey::random(&mut rng, Algorithm::Ed25519).unwrap();
-    key.set_comment(comment);
-    LoadedKey::new(key).unwrap()
+    let seed = [seed; 32];
+    let public = ed25519_dalek::SigningKey::from_bytes(&seed)
+        .verifying_key()
+        .to_bytes();
+    LoadedKey::new(ed25519_key(seed, public, comment)).unwrap()
+}
+
+/// An Ed25519 key from its two halves as given, unchecked: `ssh-key`
+/// checks that they agree only when it parses a key file, and only with its
+/// `ed25519` feature, which is off.
+fn ed25519_key(secret: [u8; 32], public: [u8; 32], comment: &str) -> PrivateKey {
+    let keypair = ssh_key::private::Ed25519Keypair {
+        private: ssh_key::private::Ed25519PrivateKey::from_bytes(&secret),
+        public: ssh_key::public::Ed25519PublicKey(public),
+    };
+    PrivateKey::new(KeypairData::Ed25519(keypair), comment).unwrap()
 }
 
 /// A deterministic key on the given curve — same reasoning as
@@ -193,10 +207,45 @@ fn signing_produces_a_signature_the_public_key_verifies() {
     assert_eq!(algorithm, "ssh-ed25519");
     let mut reader = Reader::new(&response[1..]);
     let signature = Signature::try_from(reader.string().unwrap()).unwrap();
-    // Fully qualified: `PublicKey` has an inherent `verify` for `sshsig`
-    // signatures that would otherwise shadow the trait method.
-    Verifier::verify(keys[0].key.public_key(), data, &signature)
+    // Verified with `ed25519-dalek` against the public half the key file
+    // holds, the one the agent lists: `ssh-key` verifies Ed25519 only with
+    // its `ed25519` feature, which is off.
+    let public = keys[0].key.public_key().key_data().ed25519().unwrap();
+    let verifying_key = ed25519_dalek::VerifyingKey::from_bytes(&public.0).unwrap();
+    let signature = ed25519_dalek::Signature::from_slice(signature.as_bytes()).unwrap();
+    verifying_key
+        .verify_strict(data, &signature)
         .expect("the signature should verify against the public key");
+}
+
+/// RFC 8032 §7.1's TEST 1, a known answer from outside this crate and
+/// `ed25519-dalek` both: the test above builds its key, signs and verifies
+/// with `ed25519-dalek` alone, so a mistake made the same way on each side
+/// would pass it. Loaded through a key file, as a user's key is, and
+/// checked on the wire as RFC 9987 §5.3 frames it.
+#[test]
+fn signing_with_an_ed25519_key_gives_rfc_8032s_known_answer() {
+    let secret = hex_bytes(&["9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60"]);
+    let public = hex_bytes(&["d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"]);
+    let expected = hex_bytes(&[
+        "e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e06522490155",
+        "5fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b",
+    ]);
+    let key = ed25519_key(
+        secret.try_into().unwrap(),
+        public.try_into().unwrap(),
+        "rfc8032",
+    );
+    let directory = unique_temp_dir();
+    let path = write_key_file(&directory, "id_ed25519", &key);
+    let keys = load_keys(&[path]).unwrap();
+
+    let response = respond(&keys, &sign_request(&keys[0].blob, b"", 0));
+
+    let (algorithm, blob) = signature_parts(&response);
+    assert_eq!(algorithm, "ssh-ed25519");
+    assert_eq!(blob, expected);
+    std::fs::remove_dir_all(&directory).unwrap();
 }
 
 /// The ECDSA curves are enabled as `ssh-key` features and accepted by
@@ -473,6 +522,33 @@ fn loading_an_rsa_key_whose_components_disagree_is_refused_and_names_the_file() 
     let message = format!("{error:#}");
     assert!(
         message.contains("RSA components don't make a key"),
+        "unexpected error: {message}"
+    );
+    assert!(
+        message.contains(&path.display().to_string()),
+        "the error should name the file, but was: {message}"
+    );
+    std::fs::remove_dir_all(&directory).unwrap();
+}
+
+/// An Ed25519 key file whose public half isn't its private half's is
+/// refused at load, naming the file: the agent would otherwise list the
+/// public key and sign with a private key that doesn't match it, so
+/// every signature would fail to verify mid-build.
+#[test]
+fn loading_an_ed25519_key_whose_halves_disagree_is_refused_and_names_the_file() {
+    let other_public = ed25519_dalek::SigningKey::from_bytes(&[10; 32])
+        .verifying_key()
+        .to_bytes();
+    let broken = ed25519_key([9; 32], other_public, "broken");
+    let directory = unique_temp_dir();
+    let path = write_key_file(&directory, "id_ed25519", &broken);
+
+    let error = load_keys(std::slice::from_ref(&path)).unwrap_err();
+
+    let message = format!("{error:#}");
+    assert!(
+        message.contains("Its Ed25519 public key isn't its private key's"),
         "unexpected error: {message}"
     );
     assert!(
