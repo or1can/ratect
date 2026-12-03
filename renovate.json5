@@ -107,8 +107,8 @@
       // Only the Worked Examples CI job builds and runs the examples'
       // dependencies, and it isn't a required check; the pull request's
       // note says to wait for it. An update Renovate's versioning for its
-      // ecosystem judges breaking stays separate, and so does an image
-      // update (the next rule).
+      // ecosystem judges breaking stays separate, and image updates have
+      // their own group (the next rule).
       "description": "Group non-breaking minor and patch updates to the projects under examples/.",
       "matchFileNames": ["examples/**"],
       "matchDatasources": ["!docker"],
@@ -122,15 +122,24 @@
     {
       // Docker versioning judges only a major update breaking, so a
       // language runtime's minor (python 3.12 to 3.14) would otherwise join
-      // the group above and hold up every other example update if it broke
-      // one. docs/ and the examples' comments also quote some of these tags,
-      // and captures show their output, none of which Renovate can update,
-      // so each image's pull request says to.
-      "description": "Keep each examples/ image update in its own pull request, with a note to update what quotes the old tag.",
+      // the group above and hold up its other updates if it broke an
+      // example. Image updates are grouped on their own instead, which
+      // Renovate splits in two, majors and the rest, so an image update that
+      // breaks its example holds up the others in its half. Closing a
+      // group's pull request doesn't decline its updates, since Renovate
+      // recreates it, so an update to skip for good needs an
+      // `allowedVersions` rule, scoped with this rule's two matchers so it
+      // leaves the same image elsewhere (dev-env's rust) alone. docs/ and the
+      // examples' comments also quote some of these tags, and captures show
+      // their output, none of which Renovate can update, so the pull request
+      // says to, with a search per image.
+      "description": "Group the image updates under examples/, with a note to update what quotes the old tags.",
       "matchFileNames": ["examples/**"],
       "matchDatasources": ["docker"],
+      "groupName": "examples/ images",
       "prBodyNotes": [
-        "Before merging, update what quotes the old tag outside the lines Renovate changed, starting from `git grep -nF '{{{depName}}}:{{{currentValue}}}' -- docs examples`, whose hits can include longer tags. Recapture any capture under docs/captures/ taken from this example (agents/docs.md): one can show the image's version without its tag. Then wait for the Worked Examples check."
+        "Before merging, update what quotes each old tag outside the lines Renovate changed, starting from the searches below, whose hits can include longer tags. Recapture any capture under docs/captures/ taken from an example whose image changed (agents/docs.md): one can show the image's version without its tag. Then wait for the Worked Examples check. To leave out an update that breaks its example, add an `allowedVersions` rule for it to renovate.json5, scoped with this rule's `matchFileNames` (`examples/**`) and `matchDatasources` (`docker`): closing this pull request doesn't decline it.",
+        "`git grep -nF '{{{depName}}}:{{{currentValue}}}' -- docs examples`"
       ]
     },
     {
