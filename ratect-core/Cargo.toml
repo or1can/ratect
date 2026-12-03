@@ -306,16 +306,14 @@ tokio-rustls = { version = "0.26", default-features = false, features = ["ring"]
 time = "0.3"
 # **`rand_chacha`** (`ratect-core` dev-dependency only): a deterministic RNG
 # for generating Ed25519 test keys in `ssh_agent.rs`'s unit tests, so a
-# failure is always the same failure. Already resolved transitively (via
-# `ssh-key`'s own tree) — same low-risk-addition reasoning as
-# `nix`/`url`/`bytes` above. RSA test keys are *not* generated this way: a
-# 2048-bit keygen takes tens of seconds in an unoptimized test build, so
-# those tests use a throwaway key embedded in the test module instead.
+# failure is always the same failure. RSA test keys are *not* generated this
+# way: a 2048-bit keygen takes tens of seconds in an unoptimized test build,
+# so those tests use a throwaway key embedded in the test module instead.
 # Pinned to 0.3: `ChaCha20Rng` from 0.10 doesn't implement the trait
 # generation `ssh_key::PrivateKey::random` requires, which comes from
 # `signature` 2.x — transitively hard-pinned by `ssh-key` 0.6.7's own
 # manifest. Bumping this alone fails to compile (`CryptoRngCore` not
-# satisfied); see `renovate.json`'s matching `allowedVersions` rule.
+# satisfied); see `renovate.json5`'s matching `allowedVersions` rule.
 rand_chacha = "0.3"
 
 # **`nix`** feature `fs` (`ratect-core` dev-dependency only, on top of the
