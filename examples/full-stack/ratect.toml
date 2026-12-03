@@ -32,7 +32,7 @@ retries = 20
 
 # ANCHOR: readiness-db
 [containers.db]
-image = "postgres:16"
+image = "postgres:19"
 environment = { POSTGRES_HOST_AUTH_METHOD = "trust" }
 volumes = [{ local = "db/init", container = "/docker-entrypoint-initdb.d" }]
 health_check = { command = "pg_isready -h 127.0.0.1 -U postgres", interval = "1s", retries = 90 }
