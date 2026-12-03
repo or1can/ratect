@@ -5,6 +5,14 @@
     ":gitSignOff"
   ],
   "gitAuthor": "Ratect Renovate <renovate@ratect.invalid>",
+  // Renovate opens at most `prHourlyLimit` new pull requests per hour, 2 by
+  // default, and it runs once a week (.github/workflows/renovate.yml), so at
+  // most two opened each week, however many were due. `0` removes that
+  // limit; `prConcurrentLimit` (10 by default) still caps how many are open.
+  // More open pull requests means more to bring up to date after each
+  // merge, the cost the grouping below reduces; the maintainer judged that
+  // better than a backlog that grows every week.
+  "prHourlyLimit": 0,
   // Renovate's pre-commit manager is opt-in. Without it, nothing proposes
   // a bump of `.pre-commit-config.yaml`'s pinned `claims` release, and
   // this repo's commit gate stays on that version indefinitely. A manager
