@@ -52,6 +52,24 @@
     "**/tests/**",
     "**/__fixtures__/**"
   ],
+  // No built-in manager reads a `ratect.toml`, so without this the images
+  // the examples' tasks run (`image = "node:22"`) are never updated. The
+  // root `ratect.toml` builds its image from dev-env/Dockerfile, which the
+  // dockerfile manager covers, and the fixtures under `tests/` are ignored
+  // above. `custom.regex` is in the workflow's RENOVATE_ENABLED_MANAGERS for
+  // this.
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update the `image` tags in the examples' ratect.toml files.",
+      "managerFilePatterns": ["/^examples/.+/ratect\\.toml$/"],
+      "matchStrings": [
+        "(?:^|\\n)[ \\t]*image[ \\t]*=[ \\t]*\"(?<depName>[^\":@\\s]+)(?::(?<currentValue>[^\"@\\s]+))?(?:@(?<currentDigest>sha256:[a-f0-9]+))?\""
+      ],
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker"
+    }
+  ],
   "packageRules": [
     // The next two rules group routine updates. `main`'s ruleset requires a
     // branch to be up to date before it merges (its strict status-check
@@ -81,14 +99,30 @@
       // Only the Worked Examples CI job builds and runs the examples'
       // dependencies, and it isn't a required check; the pull request's
       // note says to wait for it. An update Renovate's versioning for its
-      // ecosystem judges breaking stays separate.
+      // ecosystem judges breaking stays separate, and so does an image
+      // update (the next rule).
       "description": "Group non-breaking minor and patch updates to the projects under examples/.",
       "matchFileNames": ["examples/**"],
+      "matchDatasources": ["!docker"],
       "matchUpdateTypes": ["minor", "patch"],
       "matchIsBreaking": false,
       "groupName": "examples/ dependencies",
       "prBodyNotes": [
         "Wait for the Worked Examples check before merging: it is the only job that runs these dependencies, and it isn't required."
+      ]
+    },
+    {
+      // Docker versioning judges only a major update breaking, so a
+      // language runtime's minor (python 3.12 to 3.14) would otherwise join
+      // the group above and hold up every other example update if it broke
+      // one. docs/ and the examples' comments also quote some of these tags,
+      // and captures show their output, none of which Renovate can update,
+      // so each image's pull request says to.
+      "description": "Keep each examples/ image update in its own pull request, with a note to update what quotes the old tag.",
+      "matchFileNames": ["examples/**"],
+      "matchDatasources": ["docker"],
+      "prBodyNotes": [
+        "Before merging, update what quotes the old tag outside the lines Renovate changed, starting from `git grep -nF '{{{depName}}}:{{{currentValue}}}' -- docs examples`, whose hits can include longer tags. Recapture any capture under docs/captures/ taken from this example (agents/docs.md): one can show the image's version without its tag. Then wait for the Worked Examples check."
       ]
     },
     {
