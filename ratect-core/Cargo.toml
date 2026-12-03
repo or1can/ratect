@@ -195,9 +195,9 @@ rustls-native-certs = "0.8"
 schemars = { version = "1.2", optional = true, features = ["indexmap2"] }
 jsonschema = { version = "0.61", optional = true, default-features = false }
 # **`ssh-key`** (`default-features = false`, features
-# `std`/`ed25519`/`p256`/`p384`/`p521`), plus **`ssh-encoding`**,
-# **`signature`** and **`rsa`**: parse OpenSSH private key files and sign with
-# them, for `build_ssh`'s `paths` (`ratect-core/src/ssh_agent.rs`, 0.25.0).
+# `std`/`p256`/`p384`/`p521`), plus **`ssh-encoding`**, **`signature`**,
+# **`rsa`** and **`ed25519-dalek`**: parse OpenSSH private key files and sign
+# with them, for `build_ssh`'s `paths` (`ratect-core/src/ssh_agent.rs`, 0.25.0).
 # Ratect's **only cryptographic dependency outside TLS** (`rustls`'s, client
 # keys included) and `sha2`, which only derives directory names; taken
 # knowingly —
@@ -216,6 +216,15 @@ jsonschema = { version = "0.61", optional = true, default-features = false }
 # anyway (`rsa_private_key` says how). `rsa` 0.9 still appears in
 # `Cargo.lock`, through `ssh-key`'s weak `rsa?/std` feature, but nothing
 # compiles it; `.cargo/audit.toml` says why its advisory is still listed.
+# **`ssh-key`'s `ed25519` feature is off** for the same kind of reason: it
+# would compile `ed25519-dalek` 2 and `curve25519-dalek` 4, which
+# RUSTSEC-2026-0620 covers. Ed25519 keys still parse without it; signing
+# them is **`ed25519-dalek`** 3's, below, as RSA is `rsa` 0.10's, and so is
+# the public-half check `ssh-key` does only with the feature on
+# (`ed25519_signing_key`). `ed25519-dalek` 3 adds no crates: it and
+# `curve25519-dalek` 5 take the places of the versions the feature compiled.
+# Its default `zeroize` feature wipes the signing key when it's dropped, and `fast`
+# precomputes the base-point tables.
 # `ssh-encoding` and `signature` add **no** crates — both are already in
 # `ssh-key`'s own tree — and exist only because Rust's strict-deps rule won't
 # let us `use` a transitive dependency's items: `ssh-encoding` for the
@@ -231,8 +240,16 @@ jsonschema = { version = "0.61", optional = true, default-features = false }
 # including a socket-activation tree (`service-binding`/`raunch`) for a use
 # case we don't have, while still leaving the per-algorithm signing to us —
 # and this module has to own socket creation anyway, to make it `0700`.
-ssh-key = { version = "0.6.7", default-features = false, features = ["std", "ed25519", "p256", "p384", "p521"] }
+ssh-key = { version = "0.6.7", default-features = false, features = ["std", "p256", "p384", "p521"] }
 rsa = { version = "0.10.0", default-features = false, features = ["pkcs1v15"] }
+ed25519-dalek = "3"
+# **`curve25519-dalek`**: a floor, not a use. `ed25519-dalek` 3 accepts
+# `curve25519-dalek` 5.0.0, which RUSTSEC-2026-0620 covers, so without this
+# only `Cargo.lock` would keep the fix, 5.1.0. Nothing here names the crate,
+# and `default-features = false` turns on nothing `ed25519-dalek` doesn't.
+# Drop it once `ed25519-dalek` itself requires 5.1 or later, or with
+# `ed25519-dalek` (ratect#664).
+curve25519-dalek = { version = "5.1", default-features = false }
 # **`getrandom`** (0.4, `sys_rng`): the OS RNG `rsa_signature` passes to
 # `rsa::PrivateKey::sign_with_rng`, which is what makes `rsa` blind the private-key
 # operation. Named at the call site rather than left to `rsa`'s own
@@ -305,18 +322,22 @@ rcgen = "0.14"
 tokio-rustls = { version = "0.26", default-features = false, features = ["ring"] }
 time = "0.3"
 # **`rand_chacha`** (`ratect-core` dev-dependency only): a deterministic RNG
-# for generating Ed25519 test keys in `ssh_agent.rs`'s unit tests, so a
-# failure is always the same failure. Already resolved transitively (via
-# `ssh-key`'s own tree) — same low-risk-addition reasoning as
-# `nix`/`url`/`bytes` above. RSA test keys are *not* generated this way: a
-# 2048-bit keygen takes tens of seconds in an unoptimized test build, so
-# those tests use a throwaway key embedded in the test module instead.
+# for generating ECDSA test keys in `ssh_agent.rs`'s unit tests, so a
+# failure is always the same failure. Ed25519 test keys need no RNG: they
+# are built from fixed bytes, not generated. RSA test keys are *not*
+# generated either: a 2048-bit keygen takes tens of seconds in an
+# unoptimized test build, so those tests use a throwaway key embedded in
+# the test module instead.
 # Pinned to 0.3: `ChaCha20Rng` from 0.10 doesn't implement the trait
 # generation `ssh_key::PrivateKey::random` requires, which comes from
 # `signature` 2.x — transitively hard-pinned by `ssh-key` 0.6.7's own
 # manifest. Bumping this alone fails to compile (`CryptoRngCore` not
-# satisfied); see `renovate.json`'s matching `allowedVersions` rule.
+# satisfied); see `renovate.json5`'s matching `allowedVersions` rule.
 rand_chacha = "0.3"
+# **`ssh-key`**'s `rand_core` feature, for `PrivateKey::random` in those
+# tests. The normal dependency above had it only through its `ed25519`
+# feature, which is off; no build but a test build needs it.
+ssh-key = { version = "0.6.7", default-features = false, features = ["rand_core"] }
 
 # **`nix`** feature `fs` (`ratect-core` dev-dependency only, on top of the
 # normal dependency's `user`): `fcntl(F_GETFD)`, which `git_include.rs`'s

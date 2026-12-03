@@ -1075,9 +1075,10 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "4ca303a3bf7ddf7b"
 copies = 1
-note = "Re-read against the only change since its last mark, the exit-options rename (exit_condition/exit_code_from, ExitCondition, condition_met) and its doc fixes: the section names none of the renamed fields, types or functions, and its other claims were checked earlier this branch."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "NOTICE" = "5438c04db2cde5e5", "decisions/0001-two-binaries.md" = "488c1f45582e5ed3", "decisions/0002-runtime-ownership-labels.md" = "c6ecf48326d11605", "decisions/0003-ratect-native-config-format.md" = "6ff871de354b4fd0", "decisions/0005-build-ssh-keyring-placement.md" = "1731835384b5aef7", "decisions/0011-container-identity.md" = "cca22d618942f0f6", "decisions/0015-native-project-records-its-written-for-version.md" = "34fe311ac30c1968", "decisions/0025-task-run-lock.md" = "5b9039361a52d57c", "decisions/0026-service-instances.md" = "b2344096d5bda05b", "dockerignore/src/lib.rs" = "5a65d0781c2da9e9", "dockerignore/src/pattern.rs" = "0857415a84f191ef", "docs/captures/doctor.ansi" = "233c1ab50cc7e71f", "docs/how-it-works.md" = "893a5840df601d71", "docs/includes.md" = "7327593788ec3ba8", "docs/ratect-cli.md" = "0069b8d8f7fad8dd", "docs/ratect-compat-cli.md" = "38f473844c48ef26", "docs/ratect-compat-config-reference.md" = "32249b9090bad7eb", "docs/ratect-config-reference.md" = "81ffb2428cda34ab", "ratect-compat/src/main.rs" = "557c001313210eba", "ratect-compat/tests/fixtures/include.yml" = "3988a20460e08993", "ratect-core/src/container_spec.rs" = "a98f877b6456804e", "ratect-core/src/convert.rs" = "cf9c6752d1f95ef7", "ratect-core/src/daemon_class.rs" = "b79e527bce59c07e", "ratect-core/src/diagnostics.rs" = "c43133b202f1d054", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/docker/build_output.rs" = "0c1d2a00706baa7d", "ratect-core/src/docker/connection.rs" = "2584cc267720f139", "ratect-core/src/docker/stdin.rs" = "1b9a7f2f9987d8fd", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/engine/services.rs" = "9919408711d7dad7", "ratect-core/src/exit_code.rs" = "c0539e1457ed4133", "ratect-core/src/expressions.rs" = "adc88736e829ea7b", "ratect-core/src/git_include.rs" = "1aa5717f7451484f", "ratect-core/src/image_reference.rs" = "1218fdb8352074a8", "ratect-core/src/include_trust.rs" = "50c5ced25f3b1a90", "ratect-core/src/panic_hook.rs" = "1cafb96c9bd654b0", "ratect-core/src/registry_auth.rs" = "b4f35ec291651338", "ratect-core/src/resource_names.rs" = "01b38bade831cda5", "ratect-core/src/run_lock.rs" = "fc32ea166bcf0a14", "ratect-core/src/schema.rs" = "57f5ceb73f085de1", "ratect-core/src/service_instances.rs" = "c4ecaba2a930521b", "ratect-core/src/ssh_agent.rs" = "fb5940df6640c00d", "ratect-core/src/ui.rs" = "3ffc84bcb3bd3eaa", "ratect-core/src/written_for.rs" = "9f69f30a00185f2b", "ratect-core/src/yaml.rs" = "4051e9b0303db9d9", "ratect/src/main.rs" = "196ff8cf1312a81f" }
+note = "Re-read against this branch's changes, Ed25519 signing in ssh_agent.rs with ed25519-dalek 3 and one clause added to the compat reference: the ssh_agent.rs row and the four user-doc page pointers hold. The section's other module rows were not re-read; neither change touches their files."
+by = "Kevin Rogers"
+extent = "partial"
+subjects = { "NOTICE" = "5438c04db2cde5e5", "decisions/0001-two-binaries.md" = "488c1f45582e5ed3", "decisions/0002-runtime-ownership-labels.md" = "c6ecf48326d11605", "decisions/0003-ratect-native-config-format.md" = "6ff871de354b4fd0", "decisions/0005-build-ssh-keyring-placement.md" = "1731835384b5aef7", "decisions/0011-container-identity.md" = "cca22d618942f0f6", "decisions/0015-native-project-records-its-written-for-version.md" = "34fe311ac30c1968", "decisions/0025-task-run-lock.md" = "5b9039361a52d57c", "decisions/0026-service-instances.md" = "b2344096d5bda05b", "dockerignore/src/lib.rs" = "5a65d0781c2da9e9", "dockerignore/src/pattern.rs" = "0857415a84f191ef", "docs/captures/doctor.ansi" = "233c1ab50cc7e71f", "docs/how-it-works.md" = "893a5840df601d71", "docs/includes.md" = "7327593788ec3ba8", "docs/ratect-cli.md" = "0069b8d8f7fad8dd", "docs/ratect-compat-cli.md" = "38f473844c48ef26", "docs/ratect-compat-config-reference.md" = "bdf423440bf31771", "docs/ratect-config-reference.md" = "5fe6b12262cd5073", "ratect-compat/src/main.rs" = "557c001313210eba", "ratect-compat/tests/fixtures/include.yml" = "3988a20460e08993", "ratect-core/src/container_spec.rs" = "a98f877b6456804e", "ratect-core/src/convert.rs" = "cf9c6752d1f95ef7", "ratect-core/src/daemon_class.rs" = "b79e527bce59c07e", "ratect-core/src/diagnostics.rs" = "c43133b202f1d054", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/docker/build_output.rs" = "0c1d2a00706baa7d", "ratect-core/src/docker/connection.rs" = "2584cc267720f139", "ratect-core/src/docker/stdin.rs" = "1b9a7f2f9987d8fd", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/engine/services.rs" = "9919408711d7dad7", "ratect-core/src/exit_code.rs" = "c0539e1457ed4133", "ratect-core/src/expressions.rs" = "adc88736e829ea7b", "ratect-core/src/git_include.rs" = "1aa5717f7451484f", "ratect-core/src/image_reference.rs" = "1218fdb8352074a8", "ratect-core/src/include_trust.rs" = "50c5ced25f3b1a90", "ratect-core/src/panic_hook.rs" = "1cafb96c9bd654b0", "ratect-core/src/registry_auth.rs" = "b4f35ec291651338", "ratect-core/src/resource_names.rs" = "01b38bade831cda5", "ratect-core/src/run_lock.rs" = "fc32ea166bcf0a14", "ratect-core/src/schema.rs" = "57f5ceb73f085de1", "ratect-core/src/service_instances.rs" = "c4ecaba2a930521b", "ratect-core/src/ssh_agent.rs" = "cd4befee9f2c4d8b", "ratect-core/src/ui.rs" = "3ffc84bcb3bd3eaa", "ratect-core/src/written_for.rs" = "9f69f30a00185f2b", "ratect-core/src/yaml.rs" = "4051e9b0303db9d9", "ratect/src/main.rs" = "196ff8cf1312a81f" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -1680,9 +1681,10 @@ file = "README.md"
 mode = "stale-claims"
 unit = "caf9f906b16a91cb"
 copies = 1
-note = "Read in full against docs/SUMMARY.md, docs/CNAME and book.toml: the four groups and 25 links match SUMMARY in order. True."
+note = "Re-read against this change, one clause added to the compat reference's build_ssh paths paragraph: the list still matches docs/SUMMARY.md and every linked page exists. The published URL and the self-contained claim were not re-checked."
 by = "Kevin Rogers"
-subjects = { "docs/comparison.md" = "0eb7bb383099fed1", "docs/connecting-to-docker.md" = "3c5685291bc57cfa", "docs/dependency-readiness.md" = "f3180b4fb01601e1", "docs/faq.md" = "ab4df46c434b0e66", "docs/file-ownership.md" = "a0b4bff25d0273bd", "docs/getting-started.md" = "c66d620dcac483dc", "docs/how-it-works.md" = "893a5840df601d71", "docs/includes.md" = "7327593788ec3ba8", "docs/index.md" = "44c68e79c054a6cf", "docs/installation.md" = "f090088ec7661efd", "docs/interactive-mode.md" = "62237e88d0ab158d", "docs/migrating-batect-project.md" = "e32ecb9a4e1c930a", "docs/output-styles.md" = "5349d598e5d0c602", "docs/proxies.md" = "b11bfa8c414314de", "docs/ratect-cli.md" = "0069b8d8f7fad8dd", "docs/ratect-compat-cli.md" = "38f473844c48ef26", "docs/ratect-compat-config-reference.md" = "32249b9090bad7eb", "docs/ratect-config-reference.md" = "5fe6b12262cd5073", "docs/reusable-building-blocks.md" = "8f231568722de8b7", "docs/task-lifecycle.md" = "997c855099b026a7", "docs/troubleshooting.md" = "c8e426c4c33360b1", "docs/using-ratect-with.md" = "f67a23d7dbfe7a27", "docs/worked-examples.md" = "e78371101742f5a7" }
+extent = "partial"
+subjects = { "docs/comparison.md" = "0eb7bb383099fed1", "docs/connecting-to-docker.md" = "3c5685291bc57cfa", "docs/dependency-readiness.md" = "f3180b4fb01601e1", "docs/faq.md" = "ab4df46c434b0e66", "docs/file-ownership.md" = "a0b4bff25d0273bd", "docs/getting-started.md" = "c66d620dcac483dc", "docs/how-it-works.md" = "893a5840df601d71", "docs/includes.md" = "7327593788ec3ba8", "docs/index.md" = "44c68e79c054a6cf", "docs/installation.md" = "f090088ec7661efd", "docs/interactive-mode.md" = "62237e88d0ab158d", "docs/migrating-batect-project.md" = "e32ecb9a4e1c930a", "docs/output-styles.md" = "5349d598e5d0c602", "docs/proxies.md" = "b11bfa8c414314de", "docs/ratect-cli.md" = "0069b8d8f7fad8dd", "docs/ratect-compat-cli.md" = "38f473844c48ef26", "docs/ratect-compat-config-reference.md" = "bdf423440bf31771", "docs/ratect-config-reference.md" = "5fe6b12262cd5073", "docs/reusable-building-blocks.md" = "8f231568722de8b7", "docs/task-lifecycle.md" = "997c855099b026a7", "docs/troubleshooting.md" = "c8e426c4c33360b1", "docs/using-ratect-with.md" = "f67a23d7dbfe7a27", "docs/worked-examples.md" = "e78371101742f5a7" }
 
 [[mark]]
 file = "README.md"
@@ -1887,9 +1889,10 @@ file = "ROADMAP.md"
 mode = "stale-claims"
 unit = "96ac0674b29ad7a7"
 copies = 1
-note = "Re-read against the only change since its last mark, the exit-options rename (exit_condition/exit_code_from, ExitCondition, condition_met) and its doc fixes: the section names none of the renamed fields, types or functions, and its other claims were checked earlier this branch."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "decisions/0010-release-binary-distribution.md" = "0ec24c8a1226ce64", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/ssh_agent.rs" = "fb5940df6640c00d" }
+note = "Re-read against this change, Ed25519 signing moving into ssh_agent.rs with ed25519-dalek 3: build_context_tar still builds a Vec<u8>, no Windows release target, and the non-Unix fallbacks named exist, ssh_agent.rs's included. The sentence on Batect's JVM-only Windows items was not re-checked against Batect."
+by = "Kevin Rogers"
+extent = "partial"
+subjects = { "decisions/0010-release-binary-distribution.md" = "0ec24c8a1226ce64", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/ssh_agent.rs" = "cd4befee9f2c4d8b" }
 
 [[mark]]
 file = "ROADMAP.md"
@@ -1914,9 +1917,10 @@ file = "SECURITY.md"
 mode = "stale-claims"
 unit = "f6a589cf70c5e404"
 copies = 1
-note = "Read against docs/includes.md's Containment and What a bundle may do sections, config.rs's allow_host_paths/allow_nested_git_includes, git_include.rs's -- separator, user.rs's generators, and ssh_agent.rs's two answered requests, private directory and socket mode, with its new non-Unix refusal consistent."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "decisions/0004-git-include-host-path-trust.md" = "3959f8c321ae3d2d", "docs/includes.md#containment" = "5e9932f8ba94d3e8", "docs/includes.md#what-a-bundle-may-do" = "60099454a770d094", "ratect-core/src/ssh_agent.rs" = "fb5940df6640c00d" }
+note = "Re-read against this change, Ed25519 signing moving into ssh_agent.rs with ed25519-dalek 3: only signatures cross the socket, served from a 0700 directory, and the Git include, grant and path containment bullets match docs/includes.md and decisions/0004. The argv-hygiene, run_as_current_user and build_secrets bullets were not re-read; the change touches none of their code."
+by = "Kevin Rogers"
+extent = "partial"
+subjects = { "decisions/0004-git-include-host-path-trust.md" = "3959f8c321ae3d2d", "docs/includes.md#containment" = "5e9932f8ba94d3e8", "docs/includes.md#what-a-bundle-may-do" = "60099454a770d094", "ratect-core/src/ssh_agent.rs" = "cd4befee9f2c4d8b" }
 
 [[mark]]
 file = "TODO.md"
@@ -2492,9 +2496,10 @@ file = "agents/docs.md"
 mode = "stale-claims"
 unit = "25e8a1870e46a028"
 copies = 1
-note = "Read in full against both config references and CHANGELOG.md's 0.25.0 section. True as the rationale for the Where the semantics differ table; it quotes the field reference's \"applies, with the same meaning\" without its \"except where\" clause, and 0.25.0's image-source validation shipped alongside two other divergences that now have rows (expressions in image, nested Git includes)."
+note = "Re-read against this change, one clause added to the compat reference's build_ssh paths paragraph: the deferral, the ~30 links (29 lines) and the Where the semantics differ rule hold, and the clause is the same in both formats, so no row is needed. The past claim about 0.25.0's image-source validation was not re-checked."
 by = "Kevin Rogers"
-subjects = { "docs/ratect-compat-config-reference.md" = "32249b9090bad7eb", "docs/ratect-config-reference.md" = "5fe6b12262cd5073" }
+extent = "partial"
+subjects = { "docs/ratect-compat-config-reference.md" = "bdf423440bf31771", "docs/ratect-config-reference.md" = "5fe6b12262cd5073" }
 
 [[mark]]
 file = "agents/docs.md"
@@ -3383,10 +3388,10 @@ file = "decisions/0004-git-include-host-path-trust.md"
 mode = "stale-claims"
 unit = "0222d94d199feaee"
 copies = 1
-note = "Re-read for #884 by search for clean/sweep/leftover claims: host-path trust only, none found."
-by = "Claude Code agent, approved by Kevin Rogers"
+note = "Re-read against this change, one clause added to the compat reference's build_ssh paths paragraph, which the record doesn't touch: the Status pointer to the compat reference and includes.md#containment, and allow_host_paths' semantics, hold. Batect parity and the release history were not re-checked."
+by = "Kevin Rogers"
 extent = "partial"
-subjects = { "docs/includes.md" = "7327593788ec3ba8", "docs/includes.md#containment" = "5e9932f8ba94d3e8", "docs/ratect-compat-config-reference.md" = "32249b9090bad7eb" }
+subjects = { "docs/includes.md" = "7327593788ec3ba8", "docs/includes.md#containment" = "5e9932f8ba94d3e8", "docs/ratect-compat-config-reference.md" = "bdf423440bf31771" }
 
 [[mark]]
 file = "decisions/0004-git-include-host-path-trust.md"
@@ -3465,27 +3470,27 @@ file = "decisions/0006-code-and-documentation-locality.md"
 mode = "stale-claims"
 unit = "073c1634c496cdb6"
 copies = 1
-note = "Re-read against the only change since its last mark, the exit-options rename (exit_condition/exit_code_from, ExitCondition, condition_met) and its doc fixes: the section names none of the renamed fields, types or functions, and its other claims were checked earlier this branch."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "ratect-core/src/container_spec.rs" = "a98f877b6456804e", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/git_include.rs" = "1aa5717f7451484f", "ratect-core/src/ssh_agent.rs" = "fb5940df6640c00d" }
+note = "Re-read against this change, which names none of its claims. Session checked with git: the ADR was written at 0.25.0-dev (07fa5b71), conversion moved from engine.rs into container_spec.rs in b8d827e5 after it, 378c8ce7 created cache.rs as its own module, and config.rs, docker.rs, engine.rs and git_include.rs have //! comments at about 8,000, 4,500, 4,450 and 1,500 lines."
+by = "Kevin Rogers"
+subjects = { "ratect-core/src/container_spec.rs" = "a98f877b6456804e", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/git_include.rs" = "1aa5717f7451484f", "ratect-core/src/ssh_agent.rs" = "cd4befee9f2c4d8b" }
 
 [[mark]]
 file = "decisions/0006-code-and-documentation-locality.md"
 mode = "stale-claims"
 unit = "86ae35d58a6aa3b5"
 copies = 1
-note = "Re-read against the only change since its last mark, the exit-options rename (exit_condition/exit_code_from, ExitCondition, condition_met) and its doc fixes: the section names none of the renamed fields, types or functions, and its other claims were checked earlier this branch."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/ssh_agent.rs" = "fb5940df6640c00d" }
+note = "Re-read against this change, Ed25519 signing moving into ssh_agent.rs with ed25519-dalek 3: ssh_agent.rs is still one self-contained module with a short //!. \"cache.rs was extracted\" is already corrected by the Status line: 378c8ce7 created cache.rs as its own module. The rules stand. Read by a reading subagent; the session checked 378c8ce7 with git."
+by = "Kevin Rogers"
+subjects = { "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/ssh_agent.rs" = "cd4befee9f2c4d8b" }
 
 [[mark]]
 file = "decisions/0006-code-and-documentation-locality.md"
 mode = "stale-claims"
 unit = "cd82ea9cde0a70a4"
 copies = 1
-note = "Re-read against the only change since its last mark, the exit-options rename (exit_condition/exit_code_from, ExitCondition, condition_met) and its doc fixes: the section names none of the renamed fields, types or functions, and its other claims were checked earlier this branch."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/ssh_agent.rs" = "fb5940df6640c00d" }
+note = "Re-read against this change, Ed25519 signing moving into ssh_agent.rs with ed25519-dalek 3: ssh_agent.rs still imports nothing from the crate, so it stays extractable, and docker.rs imports no config type. \"Conversion stays in engine.rs\" is stale but already corrected by the Status line, which records the move to container_spec.rs (b8d827e5); the boundary holds. Read by a reading subagent; the session settled the move with git."
+by = "Kevin Rogers"
+subjects = { "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/ssh_agent.rs" = "cd4befee9f2c4d8b" }
 
 [[mark]]
 file = "decisions/0006-code-and-documentation-locality.md"
@@ -4600,9 +4605,10 @@ file = "decisions/0014-config-checked-at-load-evaluated-per-task.md"
 mode = "stale-claims"
 unit = "de00163e80311042"
 copies = 1
-note = "Re-read for #884: load versus per-task evaluation only; nothing on Git include cleaning."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "docs/ratect-compat-config-reference.md" = "32249b9090bad7eb" }
+note = "Re-read against this change, one clause added to the compat reference's build_ssh paths paragraph, which the section doesn't touch: the compat page still shows load-time checks and per-run path resolution. Loader ordering, config validate and the issue links were not re-checked."
+by = "Kevin Rogers"
+extent = "partial"
+subjects = { "docs/ratect-compat-config-reference.md" = "bdf423440bf31771" }
 
 [[mark]]
 file = "decisions/0015-native-project-records-its-written-for-version.md"
@@ -16239,6 +16245,15 @@ subjects = {}
 [[mark]]
 file = "docs/ratect-compat-config-reference.md"
 mode = "claim-words-counts"
+unit = "c31e7858df8588b6"
+copies = 1
+note = "Every clause read against the code: load_key names the file on any LoadedKey::new error; rsa_private_key refuses RSA components that don't make a key (test loading_an_rsa_key_whose_components_disagree...); rsa 0.10's from_components_with_wide_primes calls validate(), which refuses d >= n with InvalidExponent (private_key.rs:401, 682; session read); ed25519_signing_key refuses a public half that isn't the private half's (test loading_an_ed25519_key_whose_halves_disagree...)."
+by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "docs/ratect-compat-config-reference.md"
+mode = "claim-words-counts"
 unit = "c3d145b31393db7b"
 copies = 1
 note = "Same"
@@ -16251,15 +16266,6 @@ mode = "claim-words-counts"
 unit = "cdb3444acba2ad32"
 copies = 1
 note = "\"Batect's one built-in config variable\" checked against Batect's ConfigVariablesProvider.kt:48-50, whose builtIns map holds only batect.project_directory, and ratect's PROJECT_DIRECTORY_VAR (ratect-core/src/config.rs:138)."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = {}
-
-[[mark]]
-file = "docs/ratect-compat-config-reference.md"
-mode = "claim-words-counts"
-unit = "dd4aaeda631f8d43"
-copies = 1
-note = "Checked against ssh_agent.rs LoadedKey::new, which refuses at load (a test asserts the file is named), and rsa 0.10's validate_private_key_parts, which returns InvalidExponent for d >= n (RFC 8017 §3.2)."
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = {}
 
@@ -17717,19 +17723,20 @@ file = "docs/ratect-config-reference.md"
 mode = "stale-claims"
 unit = "526a48ec4f117c85"
 copies = 1
-note = "Re-read for #884: config semantics rows only; the sweep-logs/clean-reports split is CLI behaviour, not a field meaning."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "docs/ratect-compat-config-reference.md" = "32249b9090bad7eb" }
+note = "Re-read against this change, one clause added to the compat reference's build_ssh paths paragraph, which the table doesn't touch: the compat-side cells checked hold against the compat page and config.rs. The readiness timing row and native-only cells were not re-checked."
+by = "Kevin Rogers"
+extent = "partial"
+subjects = { "docs/ratect-compat-config-reference.md" = "bdf423440bf31771" }
 
 [[mark]]
 file = "docs/ratect-config-reference.md"
 mode = "stale-claims"
 unit = "80332a1866e016fa"
 copies = 1
-note = "Re-read for #884: the passages naming ~/.ratect/incl and ratect includes (around lines 295, 345, 356, 701); still accurate."
-by = "Claude Code agent, approved by Kevin Rogers"
+note = "Re-read against this change, one clause added to the compat reference's build_ssh paths paragraph, which the intro doesn't touch: same schema re-spelled in TOML, identity replacing run_as_current_user, and the index.md anchor hold. The local overrides file and removed YAML-isms were not re-checked."
+by = "Kevin Rogers"
 extent = "partial"
-subjects = { "docs/ratect-compat-config-reference.md" = "32249b9090bad7eb" }
+subjects = { "docs/ratect-compat-config-reference.md" = "bdf423440bf31771" }
 
 [[mark]]
 file = "docs/ratect-config-reference.md"
@@ -17763,9 +17770,10 @@ file = "docs/ratect-config-reference.md"
 mode = "stale-claims"
 unit = "e5745f2e8a08d7cf"
 copies = 1
-note = "Re-read for #884: field table and semantics links, unaffected by a CLI report change."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "docs/ratect-compat-config-reference.md" = "32249b9090bad7eb" }
+note = "Re-read against this change, one clause added to the compat reference's build_ssh paths paragraph, which adds no field and changes no linked section: the field lists, the Semantics links and the native-only fields hold. Same-page anchors were not re-checked."
+by = "Kevin Rogers"
+extent = "partial"
+subjects = { "docs/ratect-compat-config-reference.md" = "bdf423440bf31771" }
 
 [[mark]]
 file = "docs/ratect-config-reference.md"

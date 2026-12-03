@@ -351,7 +351,8 @@ task's own container, as a dependency, or by more than one task) — but never r
   (Ratect rejects anything else up front, naming the file, rather than failing
   mid-build). An RSA key whose parts don't make a valid key is rejected the
   same way, and so is an unusual one whose private exponent isn't reduced
-  below its modulus. RSA keys are signed with `rsa-sha2-256`/`rsa-sha2-512`; the legacy
+  below its modulus, or an Ed25519 key whose public half isn't its private
+  half's. RSA keys are signed with `rsa-sha2-256`/`rsa-sha2-512`; the legacy
   SHA-1 `ssh-rsa` algorithm, which OpenSSH has disabled by default since 8.8, is
   not offered.
 
