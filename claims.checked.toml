@@ -821,6 +821,16 @@ subjects = { "decisions/0026-service-instances.md" = "b2344096d5bda05b", "ratect
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-totalising"
+unit = "7bba31dc2ce1bc67"
+copies = 1
+note = "ci.yml's on: triggers are push with branches [main] and pull_request with branches [main], and the worked-examples job has no if:, so every pull request into main and every push to it runs it."
+by = "Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-totalising"
 unit = "7dd2ab5b8ce75bdf"
 copies = 1
 note = "Read against the Cargo.toml files: [dependencies] — clap and tracing-subscriber in both binaries only, clap_complete in ratect only, anyhow/tokio/tracing in both binaries and ratect-core, every other runtime dependency in ratect-core; dockerignore/Cargo.toml declares exactly regex and path-clean, both also in ratect-core's; [dev-dependencies] — portable-pty and async-trait in the binaries whose tests use them, ratect-core's own test crates in ratect-core."
@@ -1122,9 +1132,10 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "b8f51c8bb848e6ed"
 copies = 1
-note = "Read in full against agents/docs.md's sections (deferral rule, three kinds of example, captured-output rules, Ownership); CHANGELOG.md and ROADMAP.md sit outside docs/."
-by = "Kevin Rogers"
-subjects = { "CHANGELOG.md" = "bcbd306cf3d3d8cd6e35ff279bc8dd06fc6f9e8d", "ROADMAP.md" = "25955ca943036063", "agents/docs.md" = "252e6e2722865b23" }
+note = "agents/docs.md holds the docs/ versus contributor-files split, the two config references' deferral, the three kinds of example, the captured-output rules and the six ownership rules."
+by = "claims:reading-agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "CHANGELOG.md" = "f95706ce45e45a3d6811d4158b8bad2335f7967d", "ROADMAP.md" = "25955ca943036063", "agents/docs.md" = "77b3a60361a0d264" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -3667,6 +3678,16 @@ subjects = { "CONTEXT.md" = "f74756a356e23afd" }
 [[mark]]
 file = "agents/docs.md"
 mode = "claim-words-totalising"
+unit = "ad877050b3833141"
+copies = 1
+note = "Grepped docs/faq.md and docs/reusable-building-blocks.md for \"yet\", \"used to\", \"first version\", \"since <n>\" and x.y.z version numbers: the only hit is ref = \"v2.1.0\", a Git ref in an include example, not a Ratect version."
+by = "Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "docs/faq.md" = "ab4df46c434b0e66", "docs/reusable-building-blocks.md" = "8f231568722de8b7" }
+
+[[mark]]
+file = "agents/docs.md"
+mode = "claim-words-totalising"
 unit = "ed7bca8ba959f90e"
 copies = 1
 note = "Listed docs/captures against {{#include captures/...}}: each of the ten identity-*.ansi files is included exactly once on docs/file-ownership.md, captured on OrbStack's desktop daemon and an OrbStack Ubuntu machine's rootful Linux daemon; the ownership and clean captures include host ls output. Earlier entries unchanged by this diff."
@@ -3751,9 +3772,11 @@ file = "agents/domain.md"
 mode = "stale-claims"
 unit = "57c8e234debc95bb"
 copies = 1
-note = "Read in full against CONTEXT.md, decisions/README.md and agents/docs.md; true."
-by = "Kevin Rogers"
-subjects = { "CHANGELOG.md" = "bcbd306cf3d3d8cd6e35ff279bc8dd06fc6f9e8d", "agents/docs.md" = "252e6e2722865b23", "decisions/README.md" = "d60c5818ead7728c" }
+note = "CONTEXT.md and decisions/README.md exist at the root, agents/docs.md gives the decisions/ location's reason, and dockerignore/Cargo.toml depends on no ratect crate. Not checked: the /domain-modeling skill's lazy creation, and the contents of CONTEXT.md and decisions/README.md."
+by = "claims:reading-agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+extent = "partial"
+subjects = { "CHANGELOG.md" = "f95706ce45e45a3d6811d4158b8bad2335f7967d", "agents/docs.md" = "77b3a60361a0d264", "decisions/README.md" = "d60c5818ead7728c" }
 
 [[mark]]
 file = "agents/domain.md"
@@ -11557,9 +11580,10 @@ file = "decisions/0026-service-instances.md"
 mode = "claim-words-counts"
 unit = "9f81c13fc65be3f8"
 copies = 1
-note = "Checked against the research file's Compose section (--exit-code-from takes a service and implies --abort-on-container-exit) and ExitCodeRule/condition_met in Ratect, which are independent."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "research/service-group-exit-option-names.md" = "4b9a6bc05c3016b1" }
+note = "Read against config.rs's ServiceGroup: exit_code_from adds first_non_zero and first_to_exit beside a named container, and is independent of exit_condition, whose default stays all_stopped. `docker compose up --help` (v5.5.0) gives --exit-code-from a service and says it implies --abort-on-container-exit."
+by = "claims:reading-agent (claude-opus-5-5), with Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "research/service-group-exit-option-names.md" = "2d82dca93271f6e9" }
 
 [[mark]]
 file = "decisions/0026-service-instances.md"
@@ -11854,9 +11878,10 @@ file = "decisions/0026-service-instances.md"
 mode = "claim-words-totalising"
 unit = "9f81c13fc65be3f8"
 copies = 1
-note = "Checked against the research file's Compose section (--exit-code-from takes a service and implies --abort-on-container-exit) and ExitCodeRule/condition_met in Ratect, which are independent."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "research/service-group-exit-option-names.md" = "4b9a6bc05c3016b1" }
+note = "Read against config.rs's ServiceGroup: exit_code_from adds first_non_zero and first_to_exit beside a named container, and is independent of exit_condition, whose default stays all_stopped. `docker compose up --help` (v5.5.0) gives --exit-code-from a service and says it implies --abort-on-container-exit."
+by = "claims:reading-agent (claude-opus-5-5), with Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "research/service-group-exit-option-names.md" = "2d82dca93271f6e9" }
 
 [[mark]]
 file = "decisions/0026-service-instances.md"
@@ -11893,6 +11918,17 @@ copies = 1
 note = "`services` here is the ratect services verb or the ratect.toml services table, not the engine::services module."
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = { "ratect-core/src/engine/services.rs" = "9919408711d7dad7" }
+
+[[mark]]
+file = "decisions/0026-service-instances.md"
+mode = "stale-claims"
+unit = "2fd895aefe4fe72b"
+copies = 1
+note = "Checked the exit options' names against config.rs (exit_condition any_stopped/all_stopped; exit_code_from first_non_zero/first_to_exit/{ container }) and the naming reasons against the research doc. Not checked: the section's network, replace-or-attach, take-down and naming bullets (engine sources not read), and #901."
+by = "claims:reading-agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+extent = "partial"
+subjects = { "ratect-core/src/exit_code.rs" = "c0539e1457ed4133", "research/service-group-exit-option-names.md" = "2d82dca93271f6e9" }
 
 [[mark]]
 file = "decisions/0026-service-instances.md"
