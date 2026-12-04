@@ -125,6 +125,14 @@ Ratect checks a config when the file loads, and the report is its own:
 - **A negative `health_check` duration, such as `-2s`, is rejected when the
   file loads.** Batect loads one, and the run fails only once Docker refuses it.
   A negative zero, such as `-0s`, is zero, and loads in both.
+- **A byte order mark (U+FEFF) is read as Batect reads it, except in two
+  places.** Inside a line it is text in a key, value or comment, as in Batect.
+  One at the very start of a line, other than the one that opens the file, is
+  refused, where Batect reads it as part of what follows, unless it opens a
+  document prefix, such as before a comment line that runs to the end of the
+  file: Ratect skips that one, and Batect reads it as text or refuses the
+  file. One in an anchor name is refused, where Batect keeps it as part of the
+  name. Both skip one that opens the file.
 - **The wording** is Ratect's, not Batect's — `Configuration file "batect.yml"
   not found.` rather than `The file '<absolute path>' does not exist.`, and
   likewise for malformed volumes, ports, devices and includes, expressions,

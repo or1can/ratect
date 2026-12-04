@@ -310,3 +310,98 @@ fn a_repeated_key_is_refused_in_a_document_with_a_tag() {
     let message = error::<HashMap<String, String>>("t: !!str a\nv: a\nv: b\n");
     assert!(message.contains("duplicate key \"v\""), "{message}");
 }
+
+/// A byte order mark inside a line is text, kept in an unquoted key, value
+/// or comment as in a quoted one: kaml's snakeyaml-engine counts U+FEFF as
+/// printable and skips one only where the stream opens, as here.
+#[test]
+fn a_byte_order_mark_inside_a_line_is_text() {
+    let Text { value } = from_str("value: x\u{feff}y\n").unwrap();
+    assert_eq!(value, "x\u{feff}y");
+
+    let Text { value } = from_str("value: |\n  x\u{feff}y\n").unwrap();
+    assert_eq!(value, "x\u{feff}y\n");
+
+    let Text { value } = from_str("# a\u{feff}b\nvalue: v\n").unwrap();
+    assert_eq!(value, "v");
+
+    let Text { value } = from_str("value: \u{feff}b\n").unwrap();
+    assert_eq!(value, "\u{feff}b");
+
+    let read: HashMap<String, HashMap<String, String>> = from_str("a:\n  \u{feff}b: v\n").unwrap();
+    assert_eq!(read["a"]["\u{feff}b"], "v");
+
+    let Text { value } = from_str("\u{feff}value: v\n").unwrap();
+    assert_eq!(value, "v");
+}
+
+/// Where `noyalib` still differs from Batect, which reads each as text:
+/// a byte order mark at the very start of a later line, and one in an
+/// anchor name, are refused.
+#[test]
+fn a_byte_order_mark_starting_a_line_or_in_an_anchor_is_refused() {
+    for yaml in ["a: x\n\u{feff}b: y\n", "a: &x\u{feff}y v\nb: *x\u{feff}y\n"] {
+        let message = error::<HashMap<String, String>>(yaml);
+        assert!(message.contains("byte order mark"), "{yaml:?}: {message}");
+    }
+}
+
+/// A byte order mark that opens a document prefix on a later line, such as
+/// one before comment lines that run to the end of the file, is skipped;
+/// Batect reads it as text or refuses the file.
+#[test]
+fn a_byte_order_mark_opening_a_later_document_prefix_is_skipped() {
+    let Text { value } = from_str("value: x\n\u{feff}# c\n").unwrap();
+    assert_eq!(value, "x");
+
+    let Text { value } = from_str("# h\n\u{feff}value: v\n").unwrap();
+    assert_eq!(value, "v");
+}
+
+/// A C0 control other than tab and the line breaks, DEL, a C1 control
+/// other than NEL, U+FFFE or U+FFFF outside a quoted scalar — in a value, a
+/// key, a comment or an anchor name — is refused, as snakeyaml-engine
+/// refuses it.
+#[test]
+fn a_non_printable_character_outside_a_quoted_scalar_is_refused() {
+    for character in [
+        '\u{1}', '\u{7f}', '\u{80}', '\u{9f}', '\u{fffe}', '\u{ffff}',
+    ] {
+        for yaml in [
+            format!("value: x{character}y\n"),
+            format!("value: |\n  x{character}y\n"),
+            format!("# a{character}b\nvalue: v\n"),
+            format!("va{character}lue: v\n"),
+            format!("value: &x{character}y v\nother: *x{character}y\n"),
+        ] {
+            let message = error::<HashMap<String, String>>(&yaml);
+            assert!(
+                message.contains("non-printable") || message.contains("control character"),
+                "{yaml:?}: {message}"
+            );
+        }
+    }
+
+    let Text { value } = from_str("value: x\u{85}y\n").unwrap();
+    assert_eq!(value, "x\u{85}y");
+}
+
+/// A block scalar that ends the file with no line break of its own gains
+/// none, as in snakeyaml-engine: clipping keeps only a break that's there.
+#[test]
+fn a_block_scalar_at_the_end_of_the_file_without_a_line_break_gains_none() {
+    let Text { value } = from_str("value: |\n  line").unwrap();
+    assert_eq!(value, "line");
+
+    let Text { value } = from_str("value: |\n  line\n").unwrap();
+    assert_eq!(value, "line\n");
+}
+
+/// A repeated key's path writes a sequence index in brackets, as every
+/// other error's path does.
+#[test]
+fn a_repeated_key_inside_a_list_item_is_located_by_its_index() {
+    let message =
+        error::<HashMap<String, Vec<HashMap<String, String>>>>("items:\n  - a: 1\n    a: 2\n");
+    assert!(message.contains("items[0].a"), "{message}");
+}

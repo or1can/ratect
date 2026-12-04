@@ -67,6 +67,18 @@
 //! repeating it, also as in kaml, and the same key in two mappings is two
 //! keys.
 //!
+//! **A byte order mark inside a line is text** (`noyalib`'s
+//! `byte_order_marks_in_text`). kaml's snakeyaml-engine counts U+FEFF as
+//! printable and skips one only where the stream opens, so Batect keeps one in
+//! an unquoted key, value or comment; `noyalib`'s default refuses it there, as
+//! YAML 1.2.2 does. Two edges still differ from Batect. One at the very start
+//! of a line, other than the one that opens the stream, is refused, or skipped
+//! where it opens a document prefix; Batect reads it as text, or refuses the
+//! file. One in an anchor name is refused; Batect keeps it in the name. Every
+//! non-printable character (a C0 control other than tab and the line breaks,
+//! DEL, a C1 control other than NEL, U+FFFE and U+FFFF) is refused outside a
+//! quoted scalar by both.
+//!
 //! **A field whose reading depends on the format.** Its reader asks
 //! [`reading_batect_format`] — true only inside [`from_str`], so the YAML file
 //! being read decides. `config::reading_batect_format`'s callers are the
@@ -114,9 +126,11 @@ pub(crate) fn load_all(text: &str) -> noyalib::Result<Vec<noyalib::Value>> {
 
 /// The one `noyalib` configuration — see the module notes.
 fn parser_config() -> noyalib::ParserConfig {
-    noyalib::ParserConfig::new()
+    let mut config = noyalib::ParserConfig::new()
         .plain_scalar_strings(true)
-        .duplicate_key_policy(noyalib::DuplicateKeyPolicy::Error)
+        .duplicate_key_policy(noyalib::DuplicateKeyPolicy::Error);
+    config.byte_order_marks_in_text = true;
+    config
 }
 
 /// Whether the text being read is Batect-format YAML. See the module notes.
