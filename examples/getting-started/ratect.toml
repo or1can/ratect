@@ -8,7 +8,7 @@ ratect_version = "0.13.0"
 project_name = "getting-started"
 
 [containers.build-env]
-image = "alpine:3.24"
+image = "alpine:3.25"
 volumes = [{ local = ".", container = "/code" }]
 
 [tasks.hello]

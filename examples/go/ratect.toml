@@ -2,7 +2,7 @@ ratect_version = "0.13.0"
 project_name = "example-go"
 
 [containers.build-env]
-image = "golang:1.23"
+image = "golang:1.27"
 working_directory = "/code"
 volumes = [
     { local = ".", container = "/code" },

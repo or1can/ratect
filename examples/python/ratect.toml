@@ -2,7 +2,7 @@ ratect_version = "0.13.0"
 project_name = "example-python"
 
 [containers.build-env]
-image = "python:3.12"
+image = "python:3.15"
 working_directory = "/code"
 volumes = [
     { local = ".", container = "/code" },
