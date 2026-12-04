@@ -187,9 +187,9 @@ TTY and no stdin, and every container gets `TERM=dumb` (matching Batect — a
 full-screen program can't render into line-prefixed output). That is why, next to `simple`'s capture, npm draws no
 spinner here.
 
-Nothing in `examples/` builds from a `Dockerfile` (every container uses a
-prebuilt `image`), so `Image build | ...` output has no real capture to
-point at here.
+The one example that builds from a `Dockerfile`, `examples/identity`, isn't
+the project these captures come from, so `Image build | ...` output has no
+capture here.
 
 ## Colour
 

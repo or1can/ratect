@@ -204,7 +204,7 @@ equivalent:
 
 ```toml
 [containers.app]
-image = "postgres:16"
+image = "postgres:19"
 
 # Inline tables — compact.
 volumes = [
@@ -455,7 +455,7 @@ use](includes.md#which-fields-a-file-may-use)). Setting it to false in a
 
 A `setup_commands` entry normally runs inside the container that declares it.
 Sometimes the tooling isn't there: seeding a database means running a client,
-and a `postgres:16` image is not where your migration tool lives. `run_in`
+and a `postgres:19` image is not where your migration tool lives. `run_in`
 names another container to run the command in, while leaving *when* it runs
 alone — it is still part of the declaring container's readiness gate, so
 nothing that depends on that container starts until the command has succeeded.
@@ -469,7 +469,7 @@ image = "my-org/db-tools:latest"
 command = "sleep infinity"
 
 [containers.db]
-image = "postgres:16"
+image = "postgres:19"
 dependencies = ["db-seed-client"]
 health_check = { command = "pg_isready -U postgres" }
 setup_commands = [
@@ -686,7 +686,7 @@ different behavior:
 
 ```toml
 [containers.database]
-image = "postgres:16"
+image = "postgres:19"
 stop_signal = "SIGINT"
 stop_grace_period = "30s"
 ```
@@ -796,7 +796,7 @@ Every container normally joins the task's own network — or `--use-network`'s
 
 ```toml
 [containers.database]
-image = "postgres:16"
+image = "postgres:19"
 
 [containers.metrics-agent]
 image = "otel/opentelemetry-collector:0.110.0"
@@ -1156,7 +1156,7 @@ dependencies = ["migrate"]
 ports = [{ local = 8080, container = 8080 }]
 
 [containers.db]
-image = "postgres:16"
+image = "postgres:19"
 
 [containers.migrate]
 image = "my-repo/migrate:latest"

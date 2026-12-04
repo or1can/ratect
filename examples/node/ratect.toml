@@ -2,7 +2,7 @@ ratect_version = "0.13.0"
 project_name = "example-node"
 
 [containers.build-env]
-image = "node:22"
+image = "node:26"
 working_directory = "/code"
 volumes = [
     { local = ".", container = "/code" },

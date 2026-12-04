@@ -3,7 +3,7 @@ ratect_version = "0.13.0"
 project_name = "ratect-full-stack"
 
 [containers.app]
-image = "node:22"
+image = "node:26"
 working_directory = "/code"
 enable_init_process = true
 ports = [{ local = 8080, container = 8080 }]
@@ -19,7 +19,7 @@ dependencies = ["db", "cache"]
 command = "sh -c 'npm ci && npm start'"
 # Checked from outside, over the project's own network, instead of by the
 # `node -e` one-liner this used to be — escaping quotes inside a TOML string
-# to make a single HTTP request. `node:22` is a full Debian image and could
+# to make a single HTTP request. `node:26` is a full Debian image and could
 # run that check itself; the field exists for images that can't (distroless,
 # `scratch`), and is used here because the declarative form says what is
 # actually meant. Nothing runs inside `app` to prove it is ready.
@@ -32,7 +32,7 @@ retries = 20
 
 # ANCHOR: readiness-db
 [containers.db]
-image = "postgres:16"
+image = "postgres:19"
 environment = { POSTGRES_HOST_AUTH_METHOD = "trust" }
 volumes = [{ local = "db/init", container = "/docker-entrypoint-initdb.d" }]
 health_check = { command = "pg_isready -h 127.0.0.1 -U postgres", interval = "1s", retries = 90 }
@@ -48,11 +48,11 @@ setup_commands = [
 # ANCHOR_END: readiness-db
 
 [containers.cache]
-image = "redis:7"
+image = "redis:8"
 health_check = { command = "redis-cli ping", interval = "1s", retries = 10 }
 
 [containers.journey-test]
-image = "node:22"
+image = "node:26"
 working_directory = "/code"
 environment = { REDIS_URL = "redis://cache:6379" }
 volumes = [
@@ -73,7 +73,7 @@ command = "sh -c 'npm ci && node test.js'"
 # now: nothing waits on a task's own container becoming ready, because
 # running it is the task.
 [containers.dev]
-image = "node:22"
+image = "node:26"
 working_directory = "/code"
 volumes = [
     { local = "app", container = "/code" },
