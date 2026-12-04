@@ -1099,11 +1099,11 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "4ca303a3bf7ddf7b"
 copies = 1
-note = "Checked: four crates, the 0.20.0 split, ratect 0.2.0 subcommands and 0.3.0's ratect.toml, ratect/src/main.rs's Command order, DockerArgs, mirror enums and config convert's write path, the four docs pages, and the ssh_agent.rs and connection.rs rows. Not checked: the other module rows' responsibilities, the dockerignore bullet and ratect-compat's main.rs. The change touches only the config reference's postgres snippets."
-by = "claims:reading-agent (claude-opus-5-5)"
+note = "The yaml.rs row still holds after this change, which adds byte_order_marks_in_text to the same one ParserConfig: an unquoted scalar read as a string keeps its text (plain_scalar_strings) and a null is still refused (Refusing). Not checked: the other module rows, which this change doesn't touch."
+by = "Claude Code agent (claude-opus-5-5)"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { "NOTICE" = "5438c04db2cde5e5", "decisions/0001-two-binaries.md" = "488c1f45582e5ed3", "decisions/0002-runtime-ownership-labels.md" = "c6ecf48326d11605", "decisions/0003-ratect-native-config-format.md" = "6ff871de354b4fd0", "decisions/0005-build-ssh-keyring-placement.md" = "1731835384b5aef7", "decisions/0011-container-identity.md" = "cca22d618942f0f6", "decisions/0015-native-project-records-its-written-for-version.md" = "34fe311ac30c1968", "decisions/0025-task-run-lock.md" = "5b9039361a52d57c", "decisions/0026-service-instances.md" = "b2344096d5bda05b", "dockerignore/src/lib.rs" = "5a65d0781c2da9e9", "dockerignore/src/pattern.rs" = "0857415a84f191ef", "docs/captures/doctor.ansi" = "233c1ab50cc7e71f", "docs/how-it-works.md" = "893a5840df601d71", "docs/includes.md" = "7327593788ec3ba8", "docs/ratect-cli.md" = "0069b8d8f7fad8dd", "docs/ratect-compat-cli.md" = "38f473844c48ef26", "docs/ratect-compat-config-reference.md" = "bdf423440bf31771", "docs/ratect-config-reference.md" = "b5a4fc12f1f5018c", "ratect-compat/src/main.rs" = "557c001313210eba", "ratect-compat/tests/fixtures/include.yml" = "3988a20460e08993", "ratect-core/src/container_spec.rs" = "a98f877b6456804e", "ratect-core/src/convert.rs" = "cf9c6752d1f95ef7", "ratect-core/src/daemon_class.rs" = "b79e527bce59c07e", "ratect-core/src/diagnostics.rs" = "c43133b202f1d054", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/docker/build_output.rs" = "0c1d2a00706baa7d", "ratect-core/src/docker/connection.rs" = "4567edb76b00a787", "ratect-core/src/docker/stdin.rs" = "1b9a7f2f9987d8fd", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/engine/services.rs" = "9919408711d7dad7", "ratect-core/src/exit_code.rs" = "c0539e1457ed4133", "ratect-core/src/expressions.rs" = "adc88736e829ea7b", "ratect-core/src/git_include.rs" = "1aa5717f7451484f", "ratect-core/src/image_reference.rs" = "1218fdb8352074a8", "ratect-core/src/include_trust.rs" = "50c5ced25f3b1a90", "ratect-core/src/panic_hook.rs" = "1cafb96c9bd654b0", "ratect-core/src/registry_auth.rs" = "b4f35ec291651338", "ratect-core/src/resource_names.rs" = "01b38bade831cda5", "ratect-core/src/run_lock.rs" = "fc32ea166bcf0a14", "ratect-core/src/schema.rs" = "57f5ceb73f085de1", "ratect-core/src/service_instances.rs" = "c4ecaba2a930521b", "ratect-core/src/ssh_agent.rs" = "cd4befee9f2c4d8b", "ratect-core/src/ui.rs" = "3ffc84bcb3bd3eaa", "ratect-core/src/written_for.rs" = "9f69f30a00185f2b", "ratect-core/src/yaml.rs" = "4051e9b0303db9d9", "ratect/src/main.rs" = "196ff8cf1312a81f" }
+subjects = { "NOTICE" = "5438c04db2cde5e5", "decisions/0001-two-binaries.md" = "488c1f45582e5ed3", "decisions/0002-runtime-ownership-labels.md" = "c6ecf48326d11605", "decisions/0003-ratect-native-config-format.md" = "6ff871de354b4fd0", "decisions/0005-build-ssh-keyring-placement.md" = "1731835384b5aef7", "decisions/0011-container-identity.md" = "cca22d618942f0f6", "decisions/0015-native-project-records-its-written-for-version.md" = "34fe311ac30c1968", "decisions/0025-task-run-lock.md" = "5b9039361a52d57c", "decisions/0026-service-instances.md" = "b2344096d5bda05b", "dockerignore/src/lib.rs" = "5a65d0781c2da9e9", "dockerignore/src/pattern.rs" = "0857415a84f191ef", "docs/captures/doctor.ansi" = "233c1ab50cc7e71f", "docs/how-it-works.md" = "893a5840df601d71", "docs/includes.md" = "7327593788ec3ba8", "docs/ratect-cli.md" = "0069b8d8f7fad8dd", "docs/ratect-compat-cli.md" = "38f473844c48ef26", "docs/ratect-compat-config-reference.md" = "bdf423440bf31771", "docs/ratect-config-reference.md" = "b5a4fc12f1f5018c", "ratect-compat/src/main.rs" = "557c001313210eba", "ratect-compat/tests/fixtures/include.yml" = "3988a20460e08993", "ratect-core/src/container_spec.rs" = "a98f877b6456804e", "ratect-core/src/convert.rs" = "cf9c6752d1f95ef7", "ratect-core/src/daemon_class.rs" = "b79e527bce59c07e", "ratect-core/src/diagnostics.rs" = "c43133b202f1d054", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/docker/build_output.rs" = "0c1d2a00706baa7d", "ratect-core/src/docker/connection.rs" = "4567edb76b00a787", "ratect-core/src/docker/stdin.rs" = "1b9a7f2f9987d8fd", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/engine/services.rs" = "9919408711d7dad7", "ratect-core/src/exit_code.rs" = "c0539e1457ed4133", "ratect-core/src/expressions.rs" = "adc88736e829ea7b", "ratect-core/src/git_include.rs" = "1aa5717f7451484f", "ratect-core/src/image_reference.rs" = "1218fdb8352074a8", "ratect-core/src/include_trust.rs" = "50c5ced25f3b1a90", "ratect-core/src/panic_hook.rs" = "1cafb96c9bd654b0", "ratect-core/src/registry_auth.rs" = "b4f35ec291651338", "ratect-core/src/resource_names.rs" = "01b38bade831cda5", "ratect-core/src/run_lock.rs" = "fc32ea166bcf0a14", "ratect-core/src/schema.rs" = "57f5ceb73f085de1", "ratect-core/src/service_instances.rs" = "c4ecaba2a930521b", "ratect-core/src/ssh_agent.rs" = "cd4befee9f2c4d8b", "ratect-core/src/ui.rs" = "3ffc84bcb3bd3eaa", "ratect-core/src/written_for.rs" = "9f69f30a00185f2b", "ratect-core/src/yaml.rs" = "79b5a43de9add637", "ratect/src/main.rs" = "196ff8cf1312a81f" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -13815,6 +13815,16 @@ subjects = { "decisions/0017-output-streams-and-styles.md" = "70eb1104a8c81374" 
 [[mark]]
 file = "docs/differences-from-batect.md"
 mode = "claim-words-counts"
+unit = "78693879fee9b121"
+copies = 1
+note = "The two places are a byte order mark at the start of a line other than the stream's first (refused, or skipped where noyalib 0.0.64's opens_document_prefix applies) and one in an anchor name (refused); probed against noyalib 0.0.64 with yaml.rs's config and read against snakeyaml-engine 2.6's isPrintable (0xE000-0xFFFD), ScannerImpl.java:1114 (skips only index 0) and scanAnchor. Pinned by yaml_tests.rs's three byte order mark tests."
+by = "Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "docs/differences-from-batect.md"
+mode = "claim-words-counts"
 unit = "7f5584e04599fa86"
 copies = 1
 note = "ratect-core/src/git_include.rs:422 STALE_AFTER = 30*24*60*60 s; Batect GitRepositoryCacheCleanupTask.kt:39-40 uses ZonedDateTime.now().minusDays(30), which is calendar days in the local zone"
@@ -14242,6 +14252,16 @@ unit = "b17f1a79c381c62d"
 copies = 1
 note = "checked: ratect-compat -o quiet --no-cleanup prints the notice on stderr (t28), and Batect's QuietEventLogger.kt:40,43 has empty onTaskFailed and onTaskFinishedWithCleanupDisabled. | prior note holds: ratect-compat -o quiet --no-cleanup still prints the report on stderr (re-run in scratch r2-docs/sig), and Batect QuietEventLogger.kt:40,43 has empty onTaskFailed and onTaskFinishedWithCleanupDisabled."
 by = "Claude Code agent, approved by Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "docs/differences-from-batect.md"
+mode = "claim-words-totalising"
+unit = "b1a88d678e937f43"
+copies = 1
+note = "Probed against noyalib 0.0.64 with yaml.rs's config: `a: x\\n<BOM>b: y` is refused, `value: x\\n<BOM># c` and `# h\\n<BOM>value: v` load with the BOM skipped (yaml_tests.rs pins both). snakeyaml-engine 2.6 skips a BOM only at index 0 (ScannerImpl.java:1114), so Batect reads a later one as text, or fails a key left with no ':'."
+by = "Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]

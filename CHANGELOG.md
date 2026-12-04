@@ -26,6 +26,8 @@ history, from when it was the only binary.
 
 ### Breaking
 
+- In a YAML file, a C1 control character other than NEL, or U+FFFE or U+FFFF, outside a quoted string, whether in a key, a value, a comment, an anchor name or a directive, is a parse error, as in Batect, as is a C0 control character or DEL in an anchor name. So is a byte order mark in a tag, as in Batect, and in an anchor name, where Batect reads it as part of the name.
+
 - **ratect only:** `ratect resources list` and `ratect resources clean` select only task runs whose process has ended, and never one still going. A task run Ratect can't tell about, such as one left by an older version or from before a reboot, needs the new `--all`. A task run's containers and network are selected together, and `--older-than` compares the task run's oldest resource rather than each resource's own age. A notice on stderr counts the task runs left out. `ratect doctor` warns about ended task runs only, and counts the ones Ratect can't tell about on a line of its own.
 
 - A Git include's checkout uses none of your Git configuration: `core.autocrlf` no longer changes its line endings, no hook runs, and a file stored in Git LFS is left as its pointer file. The include's own `.gitattributes` still applies. The clone still uses your configuration, except `init.templateDir` and `GIT_TEMPLATE_DIR`.
@@ -45,6 +47,7 @@ history, from when it was the only binary.
 
 ### Changed
 
+- Upgraded `noyalib` to 0.0.64. A repeated key inside a list item is reported at `volumes[0]`, as other errors already are, rather than `volumes.0`. A byte order mark at the start of a line in a YAML file is skipped, rather than refused, where it opens a document prefix, such as before comment lines that run to the end of the file.
 - `/ready` reviews a change against its issue's design record: each finding is classed as a bug, design gap, design flaw or dispute, a design gap is appended to the record, and only a confirmed design flaw stops the review. Its fix loop ends by fix round 3, followed by one two-axis review and at most one more bug pass. No effect on the released binaries; contributor-tooling only.
 - `/ready` and `/settle-design` brief their reviewers from `agents/review-brief.md`, which holds the checks a reviewer applies and classes what a reviewer raises as a bug, design gap, design flaw or dispute. No effect on the released binaries; contributor-tooling only.
 - A `services` key in a Batect-format (YAML) file is refused as a field only a native `ratect.toml` can declare.
@@ -53,6 +56,8 @@ history, from when it was the only binary.
 
 ### Fixed
 
+- A byte order mark that opens an unquoted value or an indented key in a YAML file, such as `image: <U+FEFF>alpine`, is read as part of it, as in Batect, rather than refused.
+- A `|` or `>` block value that ends a YAML file with no final line break no longer gains one, as in Batect.
 - A Git include cloned by two processes at once, such as a host and a container sharing `~/.ratect/incl`, is no longer left incomplete in the cache when both run this version or later. A clone's temporary directory is removed once unchanged for 30 days, by `ratect-compat`'s automatic sweep or by `ratect includes clean`. Releasing an include's lock no longer deletes a newer lock that has replaced it.
 - A container in a `.yml` that sets a native-only field to `false` or to nothing, such as `run_to_completion: false` or `stop_signal: ~`, is refused, as other values of those fields already were.
 - A native-only field in a `.yml` with a malformed value, such as `stop_grace_period: bogus`, is reported as a field that file may not use, rather than as an invalid value. Of several such fields, the first one the file declares is reported.
