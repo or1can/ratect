@@ -2822,11 +2822,11 @@ file = "README.md"
 mode = "stale-claims"
 unit = "caf9f906b16a91cb"
 copies = 1
-note = "The list matches docs/SUMMARY.md group for group and page for page, and all 23 links resolve. Not checked: that the docs are self-contained, and the published URL."
+note = "The list matches docs/SUMMARY.md group for group and page for page, and every link resolves. Not checked: that the docs are self-contained, and the published URL."
 by = "claims:reading-agent (claude-opus-5-5)"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { "docs/comparison.md" = "0eb7bb383099fed1", "docs/connecting-to-docker.md" = "3c5685291bc57cfa", "docs/dependency-readiness.md" = "f3180b4fb01601e1", "docs/faq.md" = "ab4df46c434b0e66", "docs/file-ownership.md" = "a0b4bff25d0273bd", "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/how-it-works.md" = "893a5840df601d71", "docs/includes.md" = "7327593788ec3ba8", "docs/index.md" = "44c68e79c054a6cf", "docs/installation.md" = "f090088ec7661efd", "docs/interactive-mode.md" = "62237e88d0ab158d", "docs/migrating-batect-project.md" = "e32ecb9a4e1c930a", "docs/output-styles.md" = "5349d598e5d0c602", "docs/proxies.md" = "b11bfa8c414314de", "docs/ratect-cli.md" = "0069b8d8f7fad8dd", "docs/ratect-compat-cli.md" = "38f473844c48ef26", "docs/ratect-compat-config-reference.md" = "bdf423440bf31771", "docs/ratect-config-reference.md" = "c1d1238db2d36a74", "docs/reusable-building-blocks.md" = "8f231568722de8b7", "docs/task-lifecycle.md" = "997c855099b026a7", "docs/troubleshooting.md" = "c8e426c4c33360b1", "docs/using-ratect-with.md" = "f67a23d7dbfe7a27", "docs/worked-examples.md" = "e78371101742f5a7" }
+subjects = { "docs/comparison.md" = "0eb7bb383099fed1", "docs/connecting-to-docker.md" = "3c5685291bc57cfa", "docs/dependency-readiness.md" = "f3180b4fb01601e1", "docs/faq.md" = "ab4df46c434b0e66", "docs/file-ownership.md" = "a0b4bff25d0273bd", "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/how-it-works.md" = "893a5840df601d71", "docs/includes.md" = "7327593788ec3ba8", "docs/index.md" = "44c68e79c054a6cf", "docs/installation.md" = "f090088ec7661efd", "docs/interactive-mode.md" = "62237e88d0ab158d", "docs/migrating-batect-project.md" = "e32ecb9a4e1c930a", "docs/output-styles.md" = "33fdc473c1c72309", "docs/proxies.md" = "b11bfa8c414314de", "docs/ratect-cli.md" = "0069b8d8f7fad8dd", "docs/ratect-compat-cli.md" = "38f473844c48ef26", "docs/ratect-compat-config-reference.md" = "bdf423440bf31771", "docs/ratect-config-reference.md" = "c1d1238db2d36a74", "docs/reusable-building-blocks.md" = "8f231568722de8b7", "docs/task-lifecycle.md" = "997c855099b026a7", "docs/troubleshooting.md" = "c8e426c4c33360b1", "docs/using-ratect-with.md" = "f67a23d7dbfe7a27", "docs/worked-examples.md" = "e78371101742f5a7" }
 
 [[mark]]
 file = "README.md"
@@ -3747,11 +3747,10 @@ file = "agents/docs.md"
 mode = "stale-claims"
 unit = "53f9fac61c746451"
 copies = 1
-note = "Checked the Getting Started parts: rule 6's anchored includes and Next steps, and the first-run capture, now recaptured on alpine:3.25. Not checked: capture-output.py's and mdbook-ansi.py's described behaviour and the other pages' captures."
+note = "Read against getting-started.md, output-styles.md, the native reference and capture-output.py: the three example kinds, the six rules and the captured-so-far list hold, output-styles' simple/quiet/all being one journey-test run in examples/full-stack. mdbook-ansi.py was read only as far as its docstring."
 by = "claims:reading-agent (claude-opus-5-5)"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { "book.toml" = "5be1237a684817bc", "docs/demo.cast" = "dea031efbde9ac70", "docs/file-ownership.md" = "a0b4bff25d0273bd", "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/migrating-batect-project.md" = "e32ecb9a4e1c930a", "docs/output-styles.md" = "5349d598e5d0c602", "docs/ratect-cli.md" = "0069b8d8f7fad8dd", "docs/ratect-config-reference.md" = "c1d1238db2d36a74", "docs/worked-examples.md" = "e78371101742f5a7", "tools/capture-output.py" = "90b2416bf81dab8d", "tools/mdbook-ansi.css" = "47064c78584b2e76", "tools/mdbook-ansi.py" = "044487bde4ba7725" }
+subjects = { "book.toml" = "5be1237a684817bc", "docs/demo.cast" = "dea031efbde9ac70", "docs/file-ownership.md" = "a0b4bff25d0273bd", "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/migrating-batect-project.md" = "e32ecb9a4e1c930a", "docs/output-styles.md" = "33fdc473c1c72309", "docs/ratect-cli.md" = "0069b8d8f7fad8dd", "docs/ratect-config-reference.md" = "c1d1238db2d36a74", "docs/worked-examples.md" = "e78371101742f5a7", "tools/capture-output.py" = "90b2416bf81dab8d", "tools/mdbook-ansi.css" = "47064c78584b2e76", "tools/mdbook-ansi.py" = "044487bde4ba7725" }
 
 [[mark]]
 file = "agents/docs.md"
@@ -7841,18 +7840,21 @@ file = "decisions/0017-output-streams-and-styles.md"
 mode = "stale-claims"
 unit = "c0ad0f32dac4156f"
 copies = 1
-note = "docs/output-styles.md says ratect-compat progress shares stdout unmarked, with -o quiet as the escape."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "docs/output-styles.md" = "5349d598e5d0c602", "ratect-core/src/ui/simple.rs" = "03b7005f1d755103" }
+note = "Read against output-styles.md:30-34 and simple.rs's module doc: ratect-compat's progress stays on stdout unmarked, as under Batect, with -o quiet and -o all as the escapes; ratect's progress is on stderr, so the question doesn't arise."
+by = "claims:reading-agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "docs/output-styles.md" = "33fdc473c1c72309", "ratect-core/src/ui/simple.rs" = "03b7005f1d755103" }
 
 [[mark]]
 file = "decisions/0017-output-streams-and-styles.md"
 mode = "stale-claims"
 unit = "de00163e80311042"
 copies = 1
-note = "Read Consequences in full against CHANGELOG.md's stream and notice entries, output-styles.md and CONTEXT.md; true."
-by = "Kevin Rogers"
-subjects = { "CHANGELOG.md" = "bcbd306cf3d3d8cd6e35ff279bc8dd06fc6f9e8d", "docs/output-styles.md" = "5349d598e5d0c602", "ratect-core/src/ui/fancy.rs" = "baab50f84e562245", "ratect-core/src/ui/simple.rs" = "03b7005f1d755103", "ratect-core/src/written_for.rs" = "9f69f30a00185f2b" }
+note = "Checked against CHANGELOG.md:151-185, written_for.rs's BREAKING_CHANGES (no output row) and output-styles.md: the ratect breaking entry, the observable changes in both binaries and fancy's stderr-based auto-selection hold. Not checked: the differences-page rows, CONTEXT.md's output terms, that the captures were regenerated then, and the issue-by-issue scheduling (tracker history)."
+by = "claims:reading-agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+extent = "partial"
+subjects = { "CHANGELOG.md" = "f95706ce45e45a3d6811d4158b8bad2335f7967d", "docs/output-styles.md" = "33fdc473c1c72309", "ratect-core/src/ui/fancy.rs" = "baab50f84e562245", "ratect-core/src/ui/simple.rs" = "03b7005f1d755103", "ratect-core/src/written_for.rs" = "9f69f30a00185f2b" }
 
 [[mark]]
 file = "decisions/0017-output-streams-and-styles.md"
@@ -15732,6 +15734,16 @@ subjects = {}
 
 [[mark]]
 file = "docs/output-styles.md"
+mode = "claim-words-counts"
+unit = "ec7e17661b63a18e"
+copies = 1
+note = "git grep for build_directory, dockerfile and Dockerfile over examples/ finds only examples/identity/ratect.toml:27 (build_directory = \"app-image\"); the page's simple, quiet and all captures come from examples/full-stack, and no capture includes an `Image build |` line."
+by = "Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "docs/output-styles.md"
 mode = "claim-words-totalising"
 unit = "368caa3eeda9b241"
 copies = 1
@@ -15863,6 +15875,16 @@ unit = "c1ea0d3c8efc6a99"
 copies = 1
 note = "quiet removes progress but keeps errors and notices, as in the runs above."
 by = "Claude Code agent, approved by Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "docs/output-styles.md"
+mode = "claim-words-totalising"
+unit = "ec7e17661b63a18e"
+copies = 1
+note = "git grep for build_directory, dockerfile and Dockerfile over examples/ finds only examples/identity/ratect.toml:27 (build_directory = \"app-image\"); the page's simple, quiet and all captures come from examples/full-stack, and no capture includes an `Image build |` line."
+by = "Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]
