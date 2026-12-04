@@ -282,7 +282,7 @@ and an exit-code rule" (`CONTEXT.md`, lines 148-151), and
 - `run_to_completion` (line 343) is a boolean verb phrase, the one field
   that describes a container *ending*.
 - Readiness uses Docker's health-check nouns: `interval`, `retries`,
-  `start_period`, `timeout` (lines 1897-1920), and
+  `start_period`, `timeout` (lines 1897-1927), and
   `external_health_check.kind`.
 - A container reference is spelled `container`: `run.container` on a task
   (line 3012), and `{ container = "<member>" }` in `ExitCodeRule` reuses it.

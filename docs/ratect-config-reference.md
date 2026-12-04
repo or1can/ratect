@@ -29,7 +29,7 @@ and a task `build` is `[tasks.build]`:
 project_name = "my-app"
 
 [containers.build-env]
-image = "rust:1.90"
+image = "rust:1.100"
 working_directory = "/code"
 volumes = [{ local = ".", container = "/code" }]
 environment = { CARGO_TERM_COLOR = "always" }
@@ -155,7 +155,7 @@ keys (`&base`/`*base`/`<<:`). Those are YAML syntax and don't exist in TOML, so
 
 ```toml
 [containers.base]
-image = "rust:1.90"
+image = "rust:1.100"
 environment = { CARGO_TERM_COLOR = "always" }
 
 [containers.build-env]
@@ -719,7 +719,7 @@ Docker's own `--ulimit`, per container:
 
 ```toml
 [containers.build-env]
-image = "rust:1.90"
+image = "rust:1.100"
 ulimits = [
     { name = "nofile", soft = 1024, hard = 2048 },
     { name = "core", soft = 0 },
@@ -764,7 +764,7 @@ container:
 
 ```toml
 [containers.build-env]
-image = "rust:1.90"
+image = "rust:1.100"
 dns = ["10.0.0.53"]
 dns_search = ["corp.example.com"]
 dns_options = ["ndots:2"]
@@ -859,7 +859,7 @@ Ratect hands them to the runtime verbatim and synthesizes nothing.
 
 ```toml
 [containers.build-env]
-image = "rust:1.90"
+image = "rust:1.100"
 user = "1000"
 group = "20"
 groups = ["docker", 999]

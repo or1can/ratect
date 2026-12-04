@@ -454,9 +454,10 @@ file = "AGENTS.md"
 mode = "claim-words-about-elsewhere"
 unit = "981b65869af5b212"
 copies = 1
-note = "Same reading: docs/worked-examples.md {{#include}}s each example's config, and its own note at line 28 says command is tokenized with no shell."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "docs/getting-started.md" = "c66d620dcac483dc", "docs/worked-examples.md" = "e78371101742f5a7" }
+note = "Read against ci.yml's worked-examples job: the loop runs build, test, run, lint and shell for go, jvm, node, python and rust, shell with -- -c; full-stack, getting-started and identity have their own sections, identity's asserting owners with stat on the host; docs/worked-examples.md includes the five configs directly."
+by = "claims:reading-agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/worked-examples.md" = "e78371101742f5a7" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -547,6 +548,16 @@ copies = 1
 note = "Checked with gh: open milestones are titled ratect 0.13.0 to 0.17.0, closed ones in full (ratect-compat 0.33.0 · ratect 0.12.0), so naming by version while open matches both. The rename at close is inferred from that."
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = { "CHANGELOG.md" = "6ac99a6fca5bf3d016b951e4ba7c69d53f5e9ff5", "decisions/0008-tracking-release-scope-with-github-issues.md" = "657042ecbcb3f9e6" }
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-counts"
+unit = "6108386e5e3e0203"
+copies = 1
+note = "Two fixture directories exist (ratect-compat/tests/fixtures, ratect/tests/fixtures), covered by the two bullets above; examples/ are standalone projects with their own README, and CI's worked-examples job runs each one's tasks."
+by = "claims:reading-agent (claude-opus-5-5), with Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = {}
 
 [[mark]]
 file = "AGENTS.md"
@@ -796,8 +807,9 @@ file = "AGENTS.md"
 mode = "claim-words-totalising"
 unit = "67937d8390ff1b45"
 copies = 1
-note = "The worked-examples job in .github/workflows/ci.yml runs examples/ against a daemon, and the Tests bullet is at line 286, above this one."
-by = "Claude Code agent, approved by Kevin Rogers"
+note = "Read against docs/worked-examples.md, getting-started.md and file-ownership.md: the five ecosystem configs, getting-started's three anchors and identity's slices are all {{#include}}d from examples/; the hand-typed tag quotes (getting-started.md:32, the config reference's rust snippets) agree with the examples after this change."
+by = "claims:reading-agent (claude-opus-5-5), with Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]
@@ -817,6 +829,16 @@ copies = 1
 note = "Checked against resource_names.rs (Batect-style task names, ServiceNames' fixed ones) and docker::NameInUse: the daemon's 409 on a taken container name stops up; the network's guard is 0026 Decision 3."
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = { "decisions/0026-service-instances.md" = "b2344096d5bda05b", "ratect-core/src/resource_names.rs" = "01b38bade831cda5" }
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-totalising"
+unit = "7bba31dc2ce1bc67"
+copies = 1
+note = "Read against ci.yml's worked-examples job: the loop runs build, test, run, lint and shell for go, jvm, node, python and rust, shell with -- -c; full-stack, getting-started and identity have their own sections, identity's asserting owners with stat on the host; docs/worked-examples.md includes the five configs directly."
+by = "claims:reading-agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = {}
 
 [[mark]]
 file = "AGENTS.md"
@@ -859,9 +881,10 @@ file = "AGENTS.md"
 mode = "claim-words-totalising"
 unit = "981b65869af5b212"
 copies = 1
-note = "Checked against ci.yml's worked-examples job: its loop runs build/test/run/lint/shell for every examples/* project except getting-started, full-stack and identity, which each have their own section; shell runs with -- -c; identity's section stats each out/ file's owner. docs/worked-examples.md:28 carries the note on command having no shell."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "docs/getting-started.md" = "c66d620dcac483dc", "docs/worked-examples.md" = "e78371101742f5a7" }
+note = "Read against ci.yml's worked-examples job: the loop runs build, test, run, lint and shell for go, jvm, node, python and rust, shell with -- -c; full-stack, getting-started and identity have their own sections, identity's asserting owners with stat on the host; docs/worked-examples.md includes the five configs directly."
+by = "claims:reading-agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/worked-examples.md" = "e78371101742f5a7" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -967,9 +990,10 @@ file = "AGENTS.md"
 mode = "claim-words-totalising"
 unit = "d43effae690b082c"
 copies = 1
-note = "Read against examples/: rust, go, node, python and jvm are the per-ecosystem projects worked-examples.md includes; getting-started.md includes examples/getting-started by anchor, and file-ownership.md includes examples/identity/ratect.toml and app-image/Dockerfile by anchor (mdbook build renders them)."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "docs/file-ownership.md" = "a0b4bff25d0273bd", "docs/getting-started.md" = "c66d620dcac483dc", "docs/worked-examples.md" = "e78371101742f5a7" }
+note = "Read against docs/worked-examples.md, getting-started.md and file-ownership.md: the five ecosystem configs, getting-started's three anchors and identity's slices are all {{#include}}d from examples/; the hand-typed tag quotes (getting-started.md:32, the config reference's rust snippets) agree with the examples after this change."
+by = "claims:reading-agent (claude-opus-5-5), with Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "docs/file-ownership.md" = "a0b4bff25d0273bd", "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/worked-examples.md" = "e78371101742f5a7" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -1075,11 +1099,11 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "4ca303a3bf7ddf7b"
 copies = 1
-note = "Read ssh_agent.rs's header and Keyring, all of docker/connection.rs, and ratect-compat-config-reference.md's build_ssh section: the ssh_agent row and the connection.rs row (no ContainerRuntime reference) hold. Not checked: the build_output.rs/stdin.rs contents and the sentences about main.rs files, other modules and the dockerignore crate. The rustls 0.23.48 allow and doc sentence in connection.rs touch none of these claims."
+note = "Checked: four workspace crates, the 0.20.0 split, ratect.toml since 0.3.0, the four docs pages, the ssh_agent.rs and connection.rs rows. Not checked: the other module rows' contents, the ratect/ratect-compat main.rs conventions and the dockerignore bullet. The change touched only the config reference's rust snippets, which the section doesn't mention."
 by = "claims:reading-agent (claude-opus-5-5)"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { "NOTICE" = "5438c04db2cde5e5", "decisions/0001-two-binaries.md" = "488c1f45582e5ed3", "decisions/0002-runtime-ownership-labels.md" = "c6ecf48326d11605", "decisions/0003-ratect-native-config-format.md" = "6ff871de354b4fd0", "decisions/0005-build-ssh-keyring-placement.md" = "1731835384b5aef7", "decisions/0011-container-identity.md" = "cca22d618942f0f6", "decisions/0015-native-project-records-its-written-for-version.md" = "34fe311ac30c1968", "decisions/0025-task-run-lock.md" = "5b9039361a52d57c", "decisions/0026-service-instances.md" = "b2344096d5bda05b", "dockerignore/src/lib.rs" = "5a65d0781c2da9e9", "dockerignore/src/pattern.rs" = "0857415a84f191ef", "docs/captures/doctor.ansi" = "233c1ab50cc7e71f", "docs/how-it-works.md" = "893a5840df601d71", "docs/includes.md" = "7327593788ec3ba8", "docs/ratect-cli.md" = "0069b8d8f7fad8dd", "docs/ratect-compat-cli.md" = "38f473844c48ef26", "docs/ratect-compat-config-reference.md" = "bdf423440bf31771", "docs/ratect-config-reference.md" = "5fe6b12262cd5073", "ratect-compat/src/main.rs" = "557c001313210eba", "ratect-compat/tests/fixtures/include.yml" = "3988a20460e08993", "ratect-core/src/container_spec.rs" = "a98f877b6456804e", "ratect-core/src/convert.rs" = "cf9c6752d1f95ef7", "ratect-core/src/daemon_class.rs" = "b79e527bce59c07e", "ratect-core/src/diagnostics.rs" = "c43133b202f1d054", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/docker/build_output.rs" = "0c1d2a00706baa7d", "ratect-core/src/docker/connection.rs" = "4567edb76b00a787", "ratect-core/src/docker/stdin.rs" = "1b9a7f2f9987d8fd", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/engine/services.rs" = "9919408711d7dad7", "ratect-core/src/exit_code.rs" = "c0539e1457ed4133", "ratect-core/src/expressions.rs" = "adc88736e829ea7b", "ratect-core/src/git_include.rs" = "1aa5717f7451484f", "ratect-core/src/image_reference.rs" = "1218fdb8352074a8", "ratect-core/src/include_trust.rs" = "50c5ced25f3b1a90", "ratect-core/src/panic_hook.rs" = "1cafb96c9bd654b0", "ratect-core/src/registry_auth.rs" = "b4f35ec291651338", "ratect-core/src/resource_names.rs" = "01b38bade831cda5", "ratect-core/src/run_lock.rs" = "fc32ea166bcf0a14", "ratect-core/src/schema.rs" = "57f5ceb73f085de1", "ratect-core/src/service_instances.rs" = "c4ecaba2a930521b", "ratect-core/src/ssh_agent.rs" = "cd4befee9f2c4d8b", "ratect-core/src/ui.rs" = "3ffc84bcb3bd3eaa", "ratect-core/src/written_for.rs" = "9f69f30a00185f2b", "ratect-core/src/yaml.rs" = "4051e9b0303db9d9", "ratect/src/main.rs" = "196ff8cf1312a81f" }
+subjects = { "NOTICE" = "5438c04db2cde5e5", "decisions/0001-two-binaries.md" = "488c1f45582e5ed3", "decisions/0002-runtime-ownership-labels.md" = "c6ecf48326d11605", "decisions/0003-ratect-native-config-format.md" = "6ff871de354b4fd0", "decisions/0005-build-ssh-keyring-placement.md" = "1731835384b5aef7", "decisions/0011-container-identity.md" = "cca22d618942f0f6", "decisions/0015-native-project-records-its-written-for-version.md" = "34fe311ac30c1968", "decisions/0025-task-run-lock.md" = "5b9039361a52d57c", "decisions/0026-service-instances.md" = "b2344096d5bda05b", "dockerignore/src/lib.rs" = "5a65d0781c2da9e9", "dockerignore/src/pattern.rs" = "0857415a84f191ef", "docs/captures/doctor.ansi" = "233c1ab50cc7e71f", "docs/how-it-works.md" = "893a5840df601d71", "docs/includes.md" = "7327593788ec3ba8", "docs/ratect-cli.md" = "0069b8d8f7fad8dd", "docs/ratect-compat-cli.md" = "38f473844c48ef26", "docs/ratect-compat-config-reference.md" = "bdf423440bf31771", "docs/ratect-config-reference.md" = "c1d1238db2d36a74", "ratect-compat/src/main.rs" = "557c001313210eba", "ratect-compat/tests/fixtures/include.yml" = "3988a20460e08993", "ratect-core/src/container_spec.rs" = "a98f877b6456804e", "ratect-core/src/convert.rs" = "cf9c6752d1f95ef7", "ratect-core/src/daemon_class.rs" = "b79e527bce59c07e", "ratect-core/src/diagnostics.rs" = "c43133b202f1d054", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/docker/build_output.rs" = "0c1d2a00706baa7d", "ratect-core/src/docker/connection.rs" = "4567edb76b00a787", "ratect-core/src/docker/stdin.rs" = "1b9a7f2f9987d8fd", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/engine/services.rs" = "9919408711d7dad7", "ratect-core/src/exit_code.rs" = "c0539e1457ed4133", "ratect-core/src/expressions.rs" = "adc88736e829ea7b", "ratect-core/src/git_include.rs" = "1aa5717f7451484f", "ratect-core/src/image_reference.rs" = "1218fdb8352074a8", "ratect-core/src/include_trust.rs" = "50c5ced25f3b1a90", "ratect-core/src/panic_hook.rs" = "1cafb96c9bd654b0", "ratect-core/src/registry_auth.rs" = "b4f35ec291651338", "ratect-core/src/resource_names.rs" = "01b38bade831cda5", "ratect-core/src/run_lock.rs" = "fc32ea166bcf0a14", "ratect-core/src/schema.rs" = "57f5ceb73f085de1", "ratect-core/src/service_instances.rs" = "c4ecaba2a930521b", "ratect-core/src/ssh_agent.rs" = "cd4befee9f2c4d8b", "ratect-core/src/ui.rs" = "3ffc84bcb3bd3eaa", "ratect-core/src/written_for.rs" = "9f69f30a00185f2b", "ratect-core/src/yaml.rs" = "4051e9b0303db9d9", "ratect/src/main.rs" = "196ff8cf1312a81f" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -1120,11 +1144,23 @@ subjects = { "decisions/0007-where-agent-process-docs-live.md" = "3ad12b72630d25
 [[mark]]
 file = "AGENTS.md"
 mode = "stale-claims"
+unit = "acec0e5a5304cd93"
+copies = 1
+note = "Read the section against ci.yml and .cargo/audit.toml: the claims grant list matches ci.yml's, fmt/clippy/audit/test/docker-integration/windows-check/coverage jobs run what it says, the worked-examples paragraph holds now that it says pull requests into main and pushes to it. Not checked: format_twins.rs and written_for_fields.rs internals, the ignored e2e tests' per-feature list, that coverage is non-gating, and the fixture counts beyond file counts."
+by = "claims:reading-agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+extent = "partial"
+subjects = { ".cargo/audit.toml" = "109a49049f151f6a", ".claude/settings.json" = "5b5e46e2df738119", ".github/workflows/ci.yml" = "ae3bf2c164f8ba4e", "ROADMAP.md" = "25955ca943036063", "agents/claims.md" = "ae1b764bde531ed3", "docs/file-ownership.md" = "a0b4bff25d0273bd", "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/worked-examples.md" = "e78371101742f5a7", "examples/getting-started/ratect.toml" = "0593307c5f3522fd", "examples/jvm/batect.yml" = "f39af5512ce9fc96", "examples/rust/ratect.toml" = "2b0f499c7d6d1a08", "ratect-compat/src/main_tests.rs" = "a953dcba3a1e0700", "ratect-compat/tests/cli.rs" = "fde4bf7929eef88b", "ratect-compat/tests/fixtures/manual-terminal-resize.yml" = "b6c87d2ca7b54067", "ratect-compat/tests/fixtures/smoke.yml" = "3beca31cc4731323", "ratect-core/src/schema.rs" = "57f5ceb73f085de1", "ratect-core/tests/format_twins.rs" = "e7928d63cfd38531", "ratect-core/tests/written_for_fields.rs" = "726584c3a6108e5a", "ratect/tests/cli.rs" = "cf4e3fc27db852a9", "tools/changelog-section.py" = "45082c17a3944098", "tools/check-windows-build.py" = "f595fdaa44a0a1d8" }
+
+[[mark]]
+file = "AGENTS.md"
+mode = "stale-claims"
 unit = "b8f51c8bb848e6ed"
 copies = 1
-note = "Read in full against agents/docs.md's sections (deferral rule, three kinds of example, captured-output rules, Ownership); CHANGELOG.md and ROADMAP.md sit outside docs/."
-by = "Kevin Rogers"
-subjects = { "CHANGELOG.md" = "bcbd306cf3d3d8cd6e35ff279bc8dd06fc6f9e8d", "ROADMAP.md" = "25955ca943036063", "agents/docs.md" = "252e6e2722865b23" }
+note = "agents/docs.md holds the docs/ versus contributor-files split, the two config references' deferral, the three kinds of example, the captured-output rules and the six ownership rules."
+by = "claims:reading-agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "CHANGELOG.md" = "f95706ce45e45a3d6811d4158b8bad2335f7967d", "ROADMAP.md" = "25955ca943036063", "agents/docs.md" = "77b3a60361a0d264" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -2786,10 +2822,11 @@ file = "README.md"
 mode = "stale-claims"
 unit = "caf9f906b16a91cb"
 copies = 1
-note = "Re-read against this change, one clause added to the compat reference's build_ssh paths paragraph: the list still matches docs/SUMMARY.md and every linked page exists. The published URL and the self-contained claim were not re-checked."
-by = "Kevin Rogers"
+note = "The list matches docs/SUMMARY.md group for group and page for page, and all 23 links resolve. Not checked: that the docs are self-contained, and the published URL."
+by = "claims:reading-agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { "docs/comparison.md" = "0eb7bb383099fed1", "docs/connecting-to-docker.md" = "3c5685291bc57cfa", "docs/dependency-readiness.md" = "f3180b4fb01601e1", "docs/faq.md" = "ab4df46c434b0e66", "docs/file-ownership.md" = "a0b4bff25d0273bd", "docs/getting-started.md" = "c66d620dcac483dc", "docs/how-it-works.md" = "893a5840df601d71", "docs/includes.md" = "7327593788ec3ba8", "docs/index.md" = "44c68e79c054a6cf", "docs/installation.md" = "f090088ec7661efd", "docs/interactive-mode.md" = "62237e88d0ab158d", "docs/migrating-batect-project.md" = "e32ecb9a4e1c930a", "docs/output-styles.md" = "5349d598e5d0c602", "docs/proxies.md" = "b11bfa8c414314de", "docs/ratect-cli.md" = "0069b8d8f7fad8dd", "docs/ratect-compat-cli.md" = "38f473844c48ef26", "docs/ratect-compat-config-reference.md" = "bdf423440bf31771", "docs/ratect-config-reference.md" = "5fe6b12262cd5073", "docs/reusable-building-blocks.md" = "8f231568722de8b7", "docs/task-lifecycle.md" = "997c855099b026a7", "docs/troubleshooting.md" = "c8e426c4c33360b1", "docs/using-ratect-with.md" = "f67a23d7dbfe7a27", "docs/worked-examples.md" = "e78371101742f5a7" }
+subjects = { "docs/comparison.md" = "0eb7bb383099fed1", "docs/connecting-to-docker.md" = "3c5685291bc57cfa", "docs/dependency-readiness.md" = "f3180b4fb01601e1", "docs/faq.md" = "ab4df46c434b0e66", "docs/file-ownership.md" = "a0b4bff25d0273bd", "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/how-it-works.md" = "893a5840df601d71", "docs/includes.md" = "7327593788ec3ba8", "docs/index.md" = "44c68e79c054a6cf", "docs/installation.md" = "f090088ec7661efd", "docs/interactive-mode.md" = "62237e88d0ab158d", "docs/migrating-batect-project.md" = "e32ecb9a4e1c930a", "docs/output-styles.md" = "5349d598e5d0c602", "docs/proxies.md" = "b11bfa8c414314de", "docs/ratect-cli.md" = "0069b8d8f7fad8dd", "docs/ratect-compat-cli.md" = "38f473844c48ef26", "docs/ratect-compat-config-reference.md" = "bdf423440bf31771", "docs/ratect-config-reference.md" = "c1d1238db2d36a74", "docs/reusable-building-blocks.md" = "8f231568722de8b7", "docs/task-lifecycle.md" = "997c855099b026a7", "docs/troubleshooting.md" = "c8e426c4c33360b1", "docs/using-ratect-with.md" = "f67a23d7dbfe7a27", "docs/worked-examples.md" = "e78371101742f5a7" }
 
 [[mark]]
 file = "README.md"
@@ -3667,6 +3704,16 @@ subjects = { "CONTEXT.md" = "f74756a356e23afd" }
 [[mark]]
 file = "agents/docs.md"
 mode = "claim-words-totalising"
+unit = "ad877050b3833141"
+copies = 1
+note = "Grepped docs/faq.md and docs/reusable-building-blocks.md for \"yet\", \"used to\", \"first version\", \"since <n>\" and x.y.z version numbers: the only hit is ref = \"v2.1.0\", a Git ref in an include example, not a Ratect version."
+by = "Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "docs/faq.md" = "ab4df46c434b0e66", "docs/reusable-building-blocks.md" = "8f231568722de8b7" }
+
+[[mark]]
+file = "agents/docs.md"
+mode = "claim-words-totalising"
 unit = "ed7bca8ba959f90e"
 copies = 1
 note = "Listed docs/captures against {{#include captures/...}}: each of the ten identity-*.ansi files is included exactly once on docs/file-ownership.md, captured on OrbStack's desktop daemon and an OrbStack Ubuntu machine's rootful Linux daemon; the ownership and clean captures include host ls output. Earlier entries unchanged by this diff."
@@ -3678,28 +3725,33 @@ file = "agents/docs.md"
 mode = "stale-claims"
 unit = "01b8016fdce455c4"
 copies = 1
-note = "Read the Ownership section in full against ratect-config-reference.md#field-reference, includes.md, installation.md and the other pages it names; every claim holds."
-by = "Kevin Rogers"
-subjects = { "CHANGELOG.md" = "bcbd306cf3d3d8cd6e35ff279bc8dd06fc6f9e8d", "ROADMAP.md" = "25955ca943036063", "decisions/0001-two-binaries.md" = "488c1f45582e5ed3", "decisions/0004-git-include-host-path-trust.md" = "3959f8c321ae3d2d", "decisions/0010-release-binary-distribution.md" = "0ec24c8a1226ce64", "docs/SUMMARY.md" = "7da083d464908433", "docs/comparison.md" = "0eb7bb383099fed1", "docs/dependency-readiness.md" = "f3180b4fb01601e1", "docs/faq.md" = "ab4df46c434b0e66", "docs/getting-started.md" = "c66d620dcac483dc", "docs/includes.md" = "7327593788ec3ba8", "docs/installation.md" = "f090088ec7661efd", "docs/ratect-config-reference.md" = "5fe6b12262cd5073", "docs/ratect-config-reference.md#field-reference" = "ee1c9a7a72561f02", "docs/reusable-building-blocks.md" = "8f231568722de8b7", "docs/task-lifecycle.md" = "997c855099b026a7", "docs/using-ratect-with.md" = "f67a23d7dbfe7a27", "tools/check-readme-docs-list.py" = "ad94f1bb9f2d89b9" }
+note = "Read the Ownership section against the model pages it names: the field reference's Semantics column is links, includes.md and getting-started.md model rule 2, installation.md and includes.md link ADRs for the why, dependency-readiness, comparison and task-lifecycle fit rule 5, the Next steps models and the README/SUMMARY check exist; rule 3's model now says what faq.md and reusable-building-blocks.md lack. Not checked: the #158 audit, and decisions/0001's text behind rule 1."
+by = "claims:reading-agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+extent = "partial"
+subjects = { "CHANGELOG.md" = "f95706ce45e45a3d6811d4158b8bad2335f7967d", "ROADMAP.md" = "25955ca943036063", "decisions/0001-two-binaries.md" = "488c1f45582e5ed3", "decisions/0004-git-include-host-path-trust.md" = "3959f8c321ae3d2d", "decisions/0010-release-binary-distribution.md" = "0ec24c8a1226ce64", "docs/SUMMARY.md" = "7da083d464908433", "docs/comparison.md" = "0eb7bb383099fed1", "docs/dependency-readiness.md" = "f3180b4fb01601e1", "docs/faq.md" = "ab4df46c434b0e66", "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/includes.md" = "7327593788ec3ba8", "docs/installation.md" = "f090088ec7661efd", "docs/ratect-config-reference.md" = "c1d1238db2d36a74", "docs/ratect-config-reference.md#field-reference" = "ee1c9a7a72561f02", "docs/reusable-building-blocks.md" = "8f231568722de8b7", "docs/task-lifecycle.md" = "997c855099b026a7", "docs/using-ratect-with.md" = "f67a23d7dbfe7a27", "tools/check-readme-docs-list.py" = "ad94f1bb9f2d89b9" }
 
 [[mark]]
 file = "agents/docs.md"
 mode = "stale-claims"
 unit = "25e8a1870e46a028"
 copies = 1
-note = "Re-read against this change, one clause added to the compat reference's build_ssh paths paragraph: the deferral, the ~30 links (29 lines) and the Where the semantics differ rule hold, and the clause is the same in both formats, so no row is needed. The past claim about 0.25.0's image-source validation was not re-checked."
-by = "Kevin Rogers"
+note = "The native reference defers to the compat one (29 links), its \"applies, with the same meaning\" sentence and the Where the semantics differ table exist, and the compat reference carries the markers. Not checked: that 0.25.0's image-source validation was the first divergence."
+by = "claims:reading-agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { "docs/ratect-compat-config-reference.md" = "bdf423440bf31771", "docs/ratect-config-reference.md" = "5fe6b12262cd5073" }
+subjects = { "docs/ratect-compat-config-reference.md" = "bdf423440bf31771", "docs/ratect-config-reference.md" = "c1d1238db2d36a74" }
 
 [[mark]]
 file = "agents/docs.md"
 mode = "stale-claims"
 unit = "53f9fac61c746451"
 copies = 1
-note = "Read in full against tools/capture-output.py, book.toml's ansi preprocessor, docs/captures/, every include site's provenance line, config.rs's task listing and ci.yml's worked-examples job. True; the includes-list and includes-clean-leftovers captures come from a conformance project and a scratch HOME rather than a checked-in example, and dependency-readiness.md's reuse of output-styles-simple is missing from Captured so far."
-by = "Kevin Rogers"
-subjects = { "book.toml" = "5be1237a684817bc", "docs/demo.cast" = "dea031efbde9ac70", "docs/file-ownership.md" = "a0b4bff25d0273bd", "docs/getting-started.md" = "c66d620dcac483dc", "docs/migrating-batect-project.md" = "e32ecb9a4e1c930a", "docs/output-styles.md" = "5349d598e5d0c602", "docs/ratect-cli.md" = "0069b8d8f7fad8dd", "docs/ratect-config-reference.md" = "5fe6b12262cd5073", "docs/worked-examples.md" = "e78371101742f5a7", "tools/capture-output.py" = "90b2416bf81dab8d", "tools/mdbook-ansi.css" = "47064c78584b2e76", "tools/mdbook-ansi.py" = "044487bde4ba7725" }
+note = "Checked the Getting Started parts: rule 6's anchored includes and Next steps, and the first-run capture, now recaptured on alpine:3.25. Not checked: capture-output.py's and mdbook-ansi.py's described behaviour and the other pages' captures."
+by = "claims:reading-agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+extent = "partial"
+subjects = { "book.toml" = "5be1237a684817bc", "docs/demo.cast" = "dea031efbde9ac70", "docs/file-ownership.md" = "a0b4bff25d0273bd", "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/migrating-batect-project.md" = "e32ecb9a4e1c930a", "docs/output-styles.md" = "5349d598e5d0c602", "docs/ratect-cli.md" = "0069b8d8f7fad8dd", "docs/ratect-config-reference.md" = "c1d1238db2d36a74", "docs/worked-examples.md" = "e78371101742f5a7", "tools/capture-output.py" = "90b2416bf81dab8d", "tools/mdbook-ansi.css" = "47064c78584b2e76", "tools/mdbook-ansi.py" = "044487bde4ba7725" }
 
 [[mark]]
 file = "agents/docs.md"
@@ -3751,9 +3803,11 @@ file = "agents/domain.md"
 mode = "stale-claims"
 unit = "57c8e234debc95bb"
 copies = 1
-note = "Read in full against CONTEXT.md, decisions/README.md and agents/docs.md; true."
-by = "Kevin Rogers"
-subjects = { "CHANGELOG.md" = "bcbd306cf3d3d8cd6e35ff279bc8dd06fc6f9e8d", "agents/docs.md" = "252e6e2722865b23", "decisions/README.md" = "d60c5818ead7728c" }
+note = "CONTEXT.md and decisions/README.md exist at the root, agents/docs.md gives the decisions/ location's reason, and dockerignore/Cargo.toml depends on no ratect crate. Not checked: the /domain-modeling skill's lazy creation, and the contents of CONTEXT.md and decisions/README.md."
+by = "claims:reading-agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+extent = "partial"
+subjects = { "CHANGELOG.md" = "f95706ce45e45a3d6811d4158b8bad2335f7967d", "agents/docs.md" = "77b3a60361a0d264", "decisions/README.md" = "d60c5818ead7728c" }
 
 [[mark]]
 file = "agents/domain.md"
@@ -5803,9 +5857,11 @@ file = "decisions/0011-container-identity.md"
 mode = "stale-claims"
 unit = "de00163e80311042"
 copies = 1
-note = "Read in full; present-tense facts checked against user.rs, identity.rs, daemon_class.rs, docker.rs, diagnostics.rs, CONTEXT.md, the schemas and the 0.13.0 milestone. True, except that the hand-over also takes root-owned directories between a home and a mount below it, as identity.rs's own doc comment says; the probed daemon behaviours aren't checkable in the tree."
-by = "Kevin Rogers"
-subjects = { "docs/captures/doctor.ansi" = "233c1ab50cc7e71f", "docs/ratect-config-reference.md" = "5fe6b12262cd5073", "ratect-compat/tests/fixtures/tmpfs.yml" = "600721b2e9076c63" }
+note = "The accepted-edge bullets agree with the config reference's identity section. Not checked: ratect-core's user.rs/identity.rs and schemas, the doctor wording, CONTEXT.md's glossary, and the effects on #107/#225/#226. The alpine bump touches none of it."
+by = "claims:reading-agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+extent = "partial"
+subjects = { "docs/captures/doctor.ansi" = "233c1ab50cc7e71f", "docs/ratect-config-reference.md" = "c1d1238db2d36a74", "ratect-compat/tests/fixtures/tmpfs.yml" = "600721b2e9076c63" }
 
 [[mark]]
 file = "decisions/0012-native-task-container-has-no-readiness-gate.md"
@@ -11557,9 +11613,10 @@ file = "decisions/0026-service-instances.md"
 mode = "claim-words-counts"
 unit = "9f81c13fc65be3f8"
 copies = 1
-note = "Checked against the research file's Compose section (--exit-code-from takes a service and implies --abort-on-container-exit) and ExitCodeRule/condition_met in Ratect, which are independent."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "research/service-group-exit-option-names.md" = "4b9a6bc05c3016b1" }
+note = "Read against config.rs's ServiceGroup: exit_code_from adds first_non_zero and first_to_exit beside a named container, and is independent of exit_condition, whose default stays all_stopped. `docker compose up --help` (v5.5.0) gives --exit-code-from a service and says it implies --abort-on-container-exit."
+by = "claims:reading-agent (claude-opus-5-5), with Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "research/service-group-exit-option-names.md" = "2d82dca93271f6e9" }
 
 [[mark]]
 file = "decisions/0026-service-instances.md"
@@ -11854,9 +11911,10 @@ file = "decisions/0026-service-instances.md"
 mode = "claim-words-totalising"
 unit = "9f81c13fc65be3f8"
 copies = 1
-note = "Checked against the research file's Compose section (--exit-code-from takes a service and implies --abort-on-container-exit) and ExitCodeRule/condition_met in Ratect, which are independent."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "research/service-group-exit-option-names.md" = "4b9a6bc05c3016b1" }
+note = "Read against config.rs's ServiceGroup: exit_code_from adds first_non_zero and first_to_exit beside a named container, and is independent of exit_condition, whose default stays all_stopped. `docker compose up --help` (v5.5.0) gives --exit-code-from a service and says it implies --abort-on-container-exit."
+by = "claims:reading-agent (claude-opus-5-5), with Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "research/service-group-exit-option-names.md" = "2d82dca93271f6e9" }
 
 [[mark]]
 file = "decisions/0026-service-instances.md"
@@ -11893,6 +11951,17 @@ copies = 1
 note = "`services` here is the ratect services verb or the ratect.toml services table, not the engine::services module."
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = { "ratect-core/src/engine/services.rs" = "9919408711d7dad7" }
+
+[[mark]]
+file = "decisions/0026-service-instances.md"
+mode = "stale-claims"
+unit = "2fd895aefe4fe72b"
+copies = 1
+note = "Checked the exit options' names against config.rs (exit_condition any_stopped/all_stopped; exit_code_from first_non_zero/first_to_exit/{ container }) and the naming reasons against the research doc. Not checked: the section's network, replace-or-attach, take-down and naming bullets (engine sources not read), and #901."
+by = "claims:reading-agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+extent = "partial"
+subjects = { "ratect-core/src/exit_code.rs" = "c0539e1457ed4133", "research/service-group-exit-option-names.md" = "2d82dca93271f6e9" }
 
 [[mark]]
 file = "decisions/0026-service-instances.md"
@@ -14605,6 +14674,76 @@ by = "Claude Code agent, approved by Kevin Rogers"
 subjects = {}
 
 [[mark]]
+file = "docs/file-ownership.md"
+mode = "stale-claims"
+unit = "5ca33ab06f47f1ed"
+copies = 1
+note = "Read the whole section and the as-you anchor (now alpine:3.25); the daemon-class prose doesn't depend on the image. alpine:3.25 was compared with 3.24 by hand: no USER, no uid 1001 in /etc/passwd, the same root groups, adduser -u 1000 gives uid 1000, the same busybox ls colours; so the captures taken on 3.24 still hold."
+by = "claims:reading-agent (claude-opus-5-5), with Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "examples/identity/ratect.toml" = "e53e5053e67e14a5" }
+
+[[mark]]
+file = "docs/file-ownership.md"
+mode = "stale-claims"
+unit = "6a60ba83b797d5cd"
+copies = 1
+note = "Read against examples/identity/ratect.toml, identity-show-home-rootful.ansi and the reference's identity rules; alpine:3.25 has no uid 1001 entry and the same root groups as 3.24, its users group is gid 100, checked by hand."
+by = "claims:reading-agent (claude-opus-5-5), with Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "docs/captures/identity-show-home-desktop.ansi" = "23ffcefed82fbd05", "docs/captures/identity-show-home-rootful.ansi" = "44d5568d64d20954", "examples/identity/ratect.toml" = "e53e5053e67e14a5" }
+
+[[mark]]
+file = "docs/file-ownership.md"
+mode = "stale-claims"
+unit = "c499559382ae4061"
+copies = 1
+note = "Read against examples/identity/ratect.toml, identity-ownership-rootful.ansi and identity-ownership-desktop.ansi (uid 501 on both): alpine:3.25 has no USER, checked by hand against 3.24; out/.gitignore is the one tracked file under examples/identity/out."
+by = "claims:reading-agent (claude-opus-5-5), with Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "docs/captures/identity-ownership-desktop.ansi" = "67a98bcf3f6e4daa", "docs/captures/identity-ownership-rootful.ansi" = "8dea3aabfa664c1c", "examples/identity/ratect.toml" = "e53e5053e67e14a5" }
+
+[[mark]]
+file = "docs/file-ownership.md"
+mode = "stale-claims"
+unit = "f3b452ceeb78fa89"
+copies = 1
+note = "The app-image Dockerfile (FROM alpine:3.25) adds app with uid 1000, ENV HOME and USER app; adduser -D -u 1000 on 3.25 gives uid 1000 as on 3.24 (checked by hand); the app container has identity and the two caches; the rootful capture matches."
+by = "claims:reading-agent (claude-opus-5-5), with Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "docs/captures/identity-show-app-home-desktop.ansi" = "6721b8fe3e7b1869", "docs/captures/identity-show-app-home-rootful.ansi" = "3a6bd7dab4786042", "examples/identity/ratect.toml" = "e53e5053e67e14a5" }
+
+[[mark]]
+file = "docs/file-ownership.md"
+mode = "stale-claims"
+unit = "f57c59e3bbaf04d5"
+copies = 1
+note = "show-home-override sets HOME=/code on as-you and CI asserts HOME: /code; the reference says an environment HOME wins over identity's while passwd keeps home."
+by = "claims:reading-agent (claude-opus-5-5), with Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "docs/captures/identity-show-home-override.ansi" = "30190847fa774ddf", "examples/identity/ratect.toml" = "e53e5053e67e14a5" }
+
+[[mark]]
+file = "docs/file-ownership.md"
+mode = "stale-claims"
+unit = "f9914a9ed5106b4f"
+copies = 1
+note = "The prepared cache's mode 777 comes from the Dockerfile; the desktop capture shows the unprepared write refused; CI asserts the rootful run reaches unprepared: written; the rules match the reference. None depends on the alpine tag."
+by = "claims:reading-agent (claude-opus-5-5), with Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "docs/captures/identity-fill-caches-desktop.ansi" = "5130b70b377436fe", "docs/captures/identity-fill-caches-rootful.ansi" = "d1843770cc2c0e91", "examples/identity/ratect.toml" = "e53e5053e67e14a5" }
+
+[[mark]]
+file = "docs/getting-started.md"
+mode = "claim-words-counts"
+unit = "93649db117b339e9"
+copies = 1
+note = "The minimal anchor of examples/getting-started/ratect.toml has exactly one container, build-env on alpine:3.25 with . mounted at /code, and one task, hello, running ls /code."
+by = "claims:reading-agent (claude-opus-5-5), with Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
 file = "docs/getting-started.md"
 mode = "claim-words-totalising"
 unit = "3c1d66721132d13a"
@@ -14636,27 +14775,32 @@ file = "docs/getting-started.md"
 mode = "stale-claims"
 unit = "0655b557a2f7d03a"
 copies = 1
-note = "ran ratect run hello -o simple in examples/getting-started: the first run pulls alpine:3.24 and the second skips the pull; the output lines match docs/captures/getting-started-first-run.ansi (columns on a terminal, one name per line when piped)."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "docs/captures/getting-started-first-run.ansi" = "d4235c8417351440" }
+note = "Read section 2 against the recaptured docs/captures/getting-started-first-run.ansi (a real run pulling alpine:3.25) and ratect-core/src/ui/simple.rs: the capture's lines are the simple logger's milestones with names in bold, ls's own output in columns; engine.rs skips a pull of a local image silently, and ui.rs defaults to fancy on a terminal."
+by = "claims:reading-agent (claude-opus-5-5), with Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "docs/captures/getting-started-first-run.ansi" = "7060f9dc77f2a4ed" }
 
 [[mark]]
 file = "docs/getting-started.md"
 mode = "stale-claims"
 unit = "11406c2777c32c69"
 copies = 1
-note = "Only link is the version bump in another anchor; the expressions anchor (greet, environment_name) is unchanged, and this diff's expression-field change (home_directory out, identity.home kept) doesn't touch 'a few other fields'."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "examples/getting-started/ratect.toml" = "ab6c1c8f5f922dd5" }
+note = "The expressions anchor's greet task gives hello-world in dev, and staging with --config-var. Not checked: that command has no shell and where expressions resolve (code and the linked FAQ not read)."
+by = "claims:reading-agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+extent = "partial"
+subjects = { "examples/getting-started/ratect.toml" = "0593307c5f3522fd" }
 
 [[mark]]
 file = "docs/getting-started.md"
 mode = "stale-claims"
 unit = "55f057bd78a109d3"
 copies = 1
-note = "Ran tasks list on examples/getting-started/ratect.toml after its version bump: build, greet, hello, test, matching the page's listing and 'four tasks'."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "examples/getting-started/ratect.toml" = "ab6c1c8f5f922dd5" }
+note = "Four tasks, listed as the verify block shows for project getting-started. Not checked: that description and group make a grouped listing."
+by = "claims:reading-agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+extent = "partial"
+subjects = { "examples/getting-started/ratect.toml" = "0593307c5f3522fd" }
 
 [[mark]]
 file = "docs/getting-started.md"
@@ -14672,9 +14816,10 @@ file = "docs/getting-started.md"
 mode = "stale-claims"
 unit = "b75629b314084c33"
 copies = 1
-note = "Only link is the getting-started version bump, which sits in the minimal anchor rather than this one; the prerequisites anchor's build/test tasks are unchanged and engine.rs isn't in the diff."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "examples/getting-started/ratect.toml" = "ab6c1c8f5f922dd5" }
+note = "The prerequisites anchor holds build and test with prerequisites = [\"build\"]; task-lifecycle.md states run-once and cycle detection; engine.rs keeps executed_tasks and pulled_images per invocation."
+by = "claims:reading-agent (claude-opus-5-5), with Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "examples/getting-started/ratect.toml" = "0593307c5f3522fd" }
 
 [[mark]]
 file = "docs/how-it-works.md"
@@ -18991,6 +19136,16 @@ subjects = {}
 [[mark]]
 file = "docs/ratect-config-reference.md"
 mode = "stale-claims"
+unit = "4b8ef69d79952b04"
+copies = 1
+note = "Read the identity section in full: version-independent prose; the as-you include matches examples/identity/ratect.toml; ratect/tests/fixtures/identity.toml's additional-users container is the snippet's (alpine:3.18.2, svc 1500/1600)."
+by = "claims:reading-agent (claude-opus-5-5), with Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "examples/identity/ratect.toml" = "e53e5053e67e14a5" }
+
+[[mark]]
+file = "docs/ratect-config-reference.md"
+mode = "stale-claims"
 unit = "526a48ec4f117c85"
 copies = 1
 note = "Re-read against this change, one clause added to the compat reference's build_ssh paths paragraph, which the table doesn't touch: the compat-side cells checked hold against the compat page and config.rs. The readiness timing row and native-only cells were not re-checked."
@@ -19356,27 +19511,30 @@ file = "docs/worked-examples.md"
 mode = "stale-claims"
 unit = "11a4a60b518bf249"
 copies = 1
-note = "Only link is examples/python/ratect.toml's ratect_version bump; build is still compileall, test/lint still pip install with the pip-cache mount, and the file loads under the 0.13.0-dev binary."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "examples/python/ratect.toml" = "d5e3b480d02b909f" }
+note = "Read the Python section against examples/python/ratect.toml (python:3.15): build runs `python -m compileall .` over a plain script with no packaging files; test and lint each pip install with a pip-cache volume, as the Node section's reasoning says."
+by = "claims:reading-agent (claude-opus-5-5), with Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "examples/python/ratect.toml" = "100bfe05963e7a42" }
 
 [[mark]]
 file = "docs/worked-examples.md"
 mode = "stale-claims"
 unit = "4cd0e21a9a0795a1"
 copies = 1
-note = "Only link is examples/go/ratect.toml's ratect_version bump; lint is still 'go vet ./...' in build-env, and the file loads under the 0.13.0-dev binary."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "examples/go/ratect.toml" = "095711b13cd1a765" }
+note = "Read the Go section against examples/go/ratect.toml (golang:1.27): lint runs `go vet ./...` in build-env, the file's only container."
+by = "claims:reading-agent (claude-opus-5-5), with Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "examples/go/ratect.toml" = "2371c3e1ea71554e" }
 
 [[mark]]
 file = "docs/worked-examples.md"
 mode = "stale-claims"
 unit = "521fe5c9ece1aa1f"
 copies = 1
-note = "Only link is examples/rust/ratect.toml's ratect_version bump to 0.13.0; re-read the included file (cargo registry and target caches) and it loads under the 0.13.0-dev binary via tasks list."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "examples/rust/ratect.toml" = "963811667c430cb8" }
+note = "Read the Rust section against examples/rust/ratect.toml (rust:1.100): the two separate cache volumes (cargo-registry, cargo-target) hold, and lint adds clippy first; `rustup component list --installed` in rust:1.100 lists only cargo, rust-std and rustc, so the image still lacks clippy. The include shows the file as on disk."
+by = "claims:reading-agent (claude-opus-5-5), with Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "examples/rust/ratect.toml" = "2b0f499c7d6d1a08" }
 
 [[mark]]
 file = "docs/worked-examples.md"
@@ -19392,9 +19550,10 @@ file = "docs/worked-examples.md"
 mode = "stale-claims"
 unit = "a8b81981ee4e0dc4"
 copies = 1
-note = "Ran tasks list on examples/rust/ratect.toml after the version bump and diffed it against the page's listing: identical; only link to this diff is that bump."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "examples/rust/ratect.toml" = "963811667c430cb8" }
+note = "Read Try it against examples/rust/ratect.toml: the listing block's project name, tasks, descriptions and groups match the file (its verify marker re-runs it), all five tasks exist and CI's worked-examples loop runs each; the getting-started.md#2-run-a-task anchor resolves."
+by = "claims:reading-agent (claude-opus-5-5), with Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "examples/rust/ratect.toml" = "2b0f499c7d6d1a08" }
 
 [[mark]]
 file = "examples/getting-started/README.md"
@@ -19410,9 +19569,10 @@ file = "examples/getting-started/README.md"
 mode = "stale-claims"
 unit = "f15a83d68c942ca6"
 copies = 1
-note = "Copied the project to /tmp/shardF/gs. `ratect tasks list` lists build, greet, hello, test. `ratect run greet` prints 'hello-world in dev', and with --config-var environment_name=staging prints 'hello-world in staging'. `ratect run test` runs build first and prints 'testing...'. `hello` runs `ls /code` with the bind mount (ratect.toml). docs/getting-started.md includes 3 anchored slices of this file."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "docs/getting-started.md" = "c66d620dcac483dc" }
+note = "Read the README against examples/getting-started/ratect.toml and docs/getting-started.md: the four tasks match, the page includes the file's three anchors, and the file has a bind mount, a prerequisite and expressions and nothing more."
+by = "claims:reading-agent (claude-opus-5-5), with Claude Code agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+subjects = { "docs/getting-started.md" = "0f3f3c2a52cf89ce" }
 
 [[mark]]
 file = "examples/identity/README.md"
@@ -20895,9 +21055,13 @@ file = "research/service-group-exit-option-names.md"
 mode = "stale-claims"
 unit = "2c2bc34ada1e23f7"
 copies = 1
-note = "Read in full. A snapshot pinned at its own commit (research/README.md: never revised to follow its sources); the fields have since shipped as exit_condition and exit_code_from, which the section, true at its commit, doesn't claim otherwise."
-by = "Kevin Rogers"
-subjects = { "docs/ratect-cli.md" = "0069b8d8f7fad8dd", "docs/ratect-config-reference.md" = "5fe6b12262cd5073", "ratect-core/src/config.rs" = "1adef80de57f99d5" }
+note = "Read section 8 at the pinned commit 80972f0c: ServiceGroup's exit_trigger/exit_code and ExitCodeRule at config.rs 2813-2862, the CONTEXT.md and ratect-cli.md quotes, run_to_completion, container/run_in, enum casing, the table settings and the naming-pattern greps hold; the health-check range now ends at timeout's line 1927. Not checked: that Compose's service fields are named stop_signal and stop_grace_period."
+by = "claims:reading-agent (claude-opus-5-5)"
+approved_by = "Kevin Rogers"
+extent = "partial"
+kind = "past"
+text = "a7358f5b987f300a"
+subjects = { "docs/ratect-cli.md" = "0069b8d8f7fad8dd", "docs/ratect-config-reference.md" = "c1d1238db2d36a74", "ratect-core/src/config.rs" = "1adef80de57f99d5" }
 
 [[mark]]
 file = "research/service-group-exit-option-names.md"

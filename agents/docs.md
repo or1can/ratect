@@ -137,7 +137,7 @@ not restated here:
    picker, so a reader can't check "since 0.21.0" against the binary they
    have, and a "yet" rots silently once the thing lands. Model:
    `docs/faq.md` and `docs/reusable-building-blocks.md`, which carry no
-   version or temporal wording at all.
+   Ratect version number and none of those words.
 4. **A user page links out of `docs/` for reasoning, never for the fact.**
    An ADR link for the why is fine; a `ROADMAP.md`/`RELEASES.md` link for
    what the tool is, is not. Purpose: `docs/` is self-contained, and

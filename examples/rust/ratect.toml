@@ -2,7 +2,7 @@ ratect_version = "0.13.0"
 project_name = "example-rust"
 
 [containers.build-env]
-image = "rust:1.90"
+image = "rust:1.100"
 working_directory = "/code"
 volumes = [
     { local = ".", container = "/code" },

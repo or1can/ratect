@@ -29,7 +29,7 @@ The smallest file that runs something:
 {{#include ../examples/getting-started/ratect.toml:minimal}}
 ```
 
-This defines one container (`build-env`, based on the `alpine:3.24` image, with the
+This defines one container (`build-env`, based on the `alpine:3.25` image, with the
 current directory mounted at `/code`) and one task (`hello`, which runs `ls /code`
 inside that container). `ratect_version` records which Ratect the file was written
 for, so a later Ratect can tell you when one of its changes affects it — see
