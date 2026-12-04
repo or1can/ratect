@@ -61,7 +61,7 @@
     "**/__fixtures__/**"
   ],
   // No built-in manager reads a `ratect.toml`, so without this the images
-  // the examples' tasks run (`image = "node:22"`) are never updated. The
+  // the examples' tasks run (`image = "<name>:<tag>"`) are never updated. The
   // root `ratect.toml` builds its image from dev-env/Dockerfile, which the
   // dockerfile manager covers, and the fixtures under `tests/` are ignored
   // above. `custom.regex` is in the workflow's RENOVATE_ENABLED_MANAGERS for

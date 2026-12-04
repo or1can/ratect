@@ -13,7 +13,7 @@ two binaries differ — see [The task's own container](#the-tasks-own-container)
 
 That example, throughout, is
 [`examples/full-stack`](https://github.com/or1can/ratect/tree/main/examples/full-stack)'s
-`db` container — a real `postgres:16` gated on `pg_isready`, whose init script
+`db` container — a real `postgres:19` gated on `pg_isready`, whose init script
 bulk-seeds a million-row table, and which then runs a real `setup_commands`
 entry once it's healthy:
 
@@ -21,7 +21,7 @@ entry once it's healthy:
 {{#include ../examples/full-stack/ratect.toml:readiness-db}}
 ```
 
-`app` depends on `db` and on `cache` (a `redis:7` with its own health check),
+`app` depends on `db` and on `cache` (a `redis:8` with its own health check),
 and the `journey-test` task depends on `app` and, again, on `cache`. `app`
 itself is checked a third way — an
 [`external_health_check`](ratect-config-reference.md#external_health_check-checking-a-container-from-outside-it)
@@ -176,11 +176,11 @@ image = "my-app"
 dependencies = ["database"]
 
 [containers.database]
-image = "postgres:16"
+image = "postgres:19"
 dependencies = ["cache"]
 
 [containers.cache]
-image = "redis:7-alpine"
+image = "redis:8-alpine"
 ```
 
 ```mermaid

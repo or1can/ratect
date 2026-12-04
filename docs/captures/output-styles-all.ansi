@@ -1,8 +1,53 @@
 [1mjourney-test[0m | Running [1mjourney-test[0m...
-[1;32mdb          [0m | Starting container...
 [1;33mcache       [0m | Starting container...
-[1;32mdb          [0m | Container started.
+[1;32mdb          [0m | Starting container...
 [1;33mcache       [0m | Container started.
+[1;33mcache       [0m | Starting Redis Server
+[1;32mdb          [0m | Container started.
+[1;33mcache       [0m | 1:C 04 Dec 2026 15:31:48.690 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+[1;33mcache       [0m | 1:C 04 Dec 2026 15:31:48.690 * Redis version=8.12.0, bits=64, commit=00000000, modified=1, pid=1, just started
+[1;33mcache       [0m | 1:C 04 Dec 2026 15:31:48.690 * Configuration loaded
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.690 * monotonic clock: ARM CNTVCT @ 24 ticks/us
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.691 * Running mode=standalone, port=6379.
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.691 * <bf> RedisBloom version 8.12.0 (Git=unknown)
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.691 * <bf> Registering configuration options: [
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.691 * <bf> 	{ bf-error-rate       :      0.01 }
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.691 * <bf> 	{ bf-initial-size     :       100 }
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.691 * <bf> 	{ bf-expansion-factor :         2 }
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.691 * <bf> 	{ cf-bucket-size      :         2 }
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.691 * <bf> 	{ cf-initial-size     :      1024 }
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.691 * <bf> 	{ cf-max-iterations   :        20 }
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.691 * <bf> 	{ cf-expansion-factor :         1 }
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.691 * <bf> 	{ cf-max-expansions   :        32 }
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.691 * <bf> ]
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.691 * Module 'bf' loaded from /usr/local/lib/redis/modules//redisbloom.so
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.693 * <search> search-workers default: 6 (min of MAX_WORKER_THREADS=16 and CPU cores)
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.693 * <search> Redis version found by RedisSearch : 8.12.0 - oss
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.693 * <search> RediSearch version 8.12.1 (Git=)
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.693 * <search> gc: ON, prefix min length: 2, min word length to stem: 4, prefix max expansions: 200, query timeout (ms): 500, timeout policy: return, oom policy: return, cursor read size: 1000, cursor max idle (ms): 300000, max doctable size: 1000000, max number of search results:  1000000, default scorer: BM25STD, 
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.693 * <search> Initialized thread pools!
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.693 * <search> Enabled workers threadpool of size 6
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.693 * <search> Subscribe to config changes
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.693 * <search> Subscribe to cluster slot migration events
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.693 * <search> Subscribe to cluster topology change events
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.693 * <search> Enabled role change notification
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.693 * <search> Cluster configuration: AUTO partitions, type: 0, coordinator timeout: 0ms
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.694 * Module 'search' loaded from /usr/local/lib/redis/modules//redisearch.so
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.694 * <timeseries> RedisTimeSeries version 81200, git_sha=
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.694 * <timeseries> Redis version found by RedisTimeSeries : 8.12.0 - oss
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.694 * <timeseries> Registering configuration options: [
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.694 * <timeseries> 	{ ts-compaction-policy   :              }
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.694 * <timeseries> 	{ ts-num-threads         :            3 }
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.694 * <timeseries> 	{ ts-libmr-protocol      :     INTERNAL }
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.694 * <timeseries> 	{ ts-retention-policy    :            0 }
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.694 * <timeseries> 	{ ts-duplicate-policy    :        block }
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.694 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.694 * <timeseries> 	{ ts-encoding            :   compressed }
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.694 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.694 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.694 * <timeseries> 	{ ts-topology-events     :         true }
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.694 * <timeseries> ]
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.694 * <timeseries> Detected redis oss (cluster-enabled=no)
 [1;32mdb          [0m | ********************************************************************************
 [1;32mdb          [0m | WARNING: POSTGRES_HOST_AUTH_METHOD has been set to "trust". This will allow
 [1;32mdb          [0m |          anyone with access to the Postgres port to access your database without
@@ -16,13 +61,29 @@
 [1;32mdb          [0m |          it with "-e POSTGRES_PASSWORD=password" instead to set a password in
 [1;32mdb          [0m |          "docker run".
 [1;32mdb          [0m | ********************************************************************************
-[1;33mcache       [0m | 1:C 28 Oct 2026 19:12:43.874 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
-[1;33mcache       [0m | 1:C 28 Oct 2026 19:12:43.874 * Redis version=7.4.11, bits=64, commit=00000000, modified=0, pid=1, just started
-[1;33mcache       [0m | 1:C 28 Oct 2026 19:12:43.874 # Warning: no config file specified, using the default config. In order to specify a config file use redis-server /path/to/redis.conf
-[1;33mcache       [0m | 1:M 28 Oct 2026 19:12:43.874 * monotonic clock: POSIX clock_gettime
-[1;33mcache       [0m | 1:M 28 Oct 2026 19:12:43.874 * Running mode=standalone, port=6379.
-[1;33mcache       [0m | 1:M 28 Oct 2026 19:12:43.874 * Server initialized
-[1;33mcache       [0m | 1:M 28 Oct 2026 19:12:43.874 * Ready to accept connections tcp
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.694 * <timeseries> Subscribe to ASM events
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.694 * <timeseries> Subscribe to topology changes events
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.694 * <timeseries> Enabled diskless replication
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.694 * Module 'timeseries' loaded from /usr/local/lib/redis/modules//redistimeseries.so
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.695 * <ReJSON> Created new data type 'ReJSON-RL'
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.695 * <ReJSON> version: 81200 git sha: unknown branch: unknown
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.695 * <ReJSON> Exported RedisJSON_V1 API
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.695 * <ReJSON> Exported RedisJSON_V2 API
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.695 * <ReJSON> Exported RedisJSON_V3 API
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.695 * <ReJSON> Exported RedisJSON_V4 API
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.695 * <ReJSON> Exported RedisJSON_V5 API
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.695 * <ReJSON> Exported RedisJSON_V6 API
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.695 * <ReJSON> Exported RedisJSON_V7 API
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.695 * <ReJSON> Exported RedisJSON_V8 API
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.695 * <ReJSON> Exported RedisJSON_V9 API
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.695 * <ReJSON> Exported RedisJSON_V10 API
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.695 * <ReJSON> Enabled diskless replication
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.695 * <ReJSON> Initialized shared string cache, thread safe: true.
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.695 * Module 'ReJSON' loaded from /usr/local/lib/redis/modules//rejson.so
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.695 * <search> Acquired RedisJSON_V10 API
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.695 * Server initialized
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.695 * Ready to accept connections tcp
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:48.695 # WARNING: Redis does not require authentication and is not protected by network restrictions. Redis will accept connections from any IP address on any network interface.
 [1;32mdb          [0m | The files belonging to this database system will be owned by user "postgres".
 [1;32mdb          [0m | This user must also own the server process.
 [1;32mdb          [0m | 
@@ -30,13 +91,13 @@
 [1;32mdb          [0m | The default database encoding has accordingly been set to "UTF8".
 [1;32mdb          [0m | The default text search configuration will be set to "english".
 [1;32mdb          [0m | 
-[1;32mdb          [0m | Data page checksums are disabled.
+[1;32mdb          [0m | Data page checksums are enabled.
 [1;32mdb          [0m | 
-[1;32mdb          [0m | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+[1;32mdb          [0m | fixing permissions on existing directory /var/lib/postgresql/19/docker ... ok
 [1;32mdb          [0m | creating subdirectories ... ok
 [1;32mdb          [0m | selecting dynamic shared memory implementation ... posix
-[1;32mdb          [0m | selecting default max_connections ... 100
-[1;32mdb          [0m | selecting default shared_buffers ... 128MB
+[1;32mdb          [0m | selecting default "max_connections" ... 100
+[1;32mdb          [0m | selecting default "shared_buffers" ... 128MB
 [1;32mdb          [0m | selecting default time zone ... Etc/UTC
 [1;32mdb          [0m | creating configuration files ... ok
 [1;32mdb          [0m | running bootstrap script ... ok
@@ -47,14 +108,14 @@
 [1;32mdb          [0m | 
 [1;32mdb          [0m | Success. You can now start the database server using:
 [1;32mdb          [0m | 
-[1;32mdb          [0m |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+[1;32mdb          [0m |     pg_ctl -D /var/lib/postgresql/19/docker -l logfile start
 [1;32mdb          [0m | 
 [1;32mdb          [0m | initdb: warning: enabling "trust" authentication for local connections
 [1;32mdb          [0m | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
-[1;32mdb          [0m | waiting for server to start....2026-10-28 19:12:44.910 UTC [54] LOG:  starting PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
-[1;32mdb          [0m | 2026-10-28 19:12:44.911 UTC [54] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
-[1;32mdb          [0m | 2026-10-28 19:12:44.913 UTC [57] LOG:  database system was shut down at 2026-10-28 19:12:44 UTC
-[1;32mdb          [0m | 2026-10-28 19:12:44.915 UTC [54] LOG:  database system is ready to accept connections
+[1;32mdb          [0m | waiting for server to start....2026-12-04 15:31:49.992 UTC [59] LOG:  starting PostgreSQL 19.0 (Debian 19.0-2.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+[1;32mdb          [0m | 2026-12-04 15:31:49.993 UTC [59] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+[1;32mdb          [0m | 2026-12-04 15:31:49.995 UTC [64] LOG:  database system was shut down at 2026-12-04 15:31:48 UTC
+[1;32mdb          [0m | 2026-12-04 15:31:49.997 UTC [59] LOG:  database system is ready to accept connections
 [1;32mdb          [0m |  done
 [1;32mdb          [0m | server started
 [1;32mdb          [0m | 
@@ -64,24 +125,24 @@
 [1;32mdb          [0m | CREATE INDEX
 [1;32mdb          [0m | 
 [1;32mdb          [0m | 
-[1;32mdb          [0m | waiting for server to shut down....2026-10-28 19:12:46.289 UTC [54] LOG:  received fast shutdown request
-[1;32mdb          [0m | 2026-10-28 19:12:46.290 UTC [54] LOG:  aborting any active transactions
-[1;32mdb          [0m | 2026-10-28 19:12:46.291 UTC [54] LOG:  background worker "logical replication launcher" (PID 60) exited with exit code 1
-[1;32mdb          [0m | 2026-10-28 19:12:46.291 UTC [55] LOG:  shutting down
-[1;32mdb          [0m | 2026-10-28 19:12:46.292 UTC [55] LOG:  checkpoint starting: shutdown immediate
-[1;32mdb          [0m | 2026-10-28 19:12:46.435 UTC [55] LOG:  checkpoint complete: wrote 10152 buffers (62.0%); 0 WAL file(s) added, 0 removed, 10 recycled; write=0.057 s, sync=0.071 s, total=0.144 s; sync files=45, longest=0.028 s, average=0.002 s; distance=174130 kB, estimate=174130 kB; lsn=0/BEFF470, redo lsn=0/BEFF470
-[1;32mdb          [0m | 2026-10-28 19:12:46.440 UTC [54] LOG:  database system is shut down
+[1;32mdb          [0m | waiting for server to shut down....2026-12-04 15:31:51.300 UTC [59] LOG:  received fast shutdown request
+[1;32mdb          [0m | 2026-12-04 15:31:51.300 UTC [59] LOG:  aborting any active transactions
+[1;32mdb          [0m | 2026-12-04 15:31:51.301 UTC [59] LOG:  background worker "logical replication launcher" (PID 67) exited with exit code 1
+[1;32mdb          [0m | 2026-12-04 15:31:51.301 UTC [62] LOG:  shutting down
+[1;32mdb          [0m | 2026-12-04 15:31:51.302 UTC [62] LOG:  checkpoint starting: shutdown fast
+[1;32mdb          [0m | 2026-12-04 15:31:51.415 UTC [62] LOG:  checkpoint complete: shutdown fast: wrote 10147 buffers (61.9%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 11 recycled; write=0.050 s, sync=0.049 s, total=0.114 s; sync files=45, longest=0.023 s, average=0.002 s; distance=174100 kB, estimate=174100 kB; lsn=0/0C164590, redo lsn=0/0C164590
+[1;32mdb          [0m | 2026-12-04 15:31:51.422 UTC [59] LOG:  database system is shut down
 [1;32mdb          [0m |  done
 [1;32mdb          [0m | server stopped
 [1;32mdb          [0m | 
 [1;32mdb          [0m | PostgreSQL init process complete; ready for start up.
 [1;32mdb          [0m | 
-[1;32mdb          [0m | 2026-10-28 19:12:46.509 UTC [1] LOG:  starting PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
-[1;32mdb          [0m | 2026-10-28 19:12:46.510 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
-[1;32mdb          [0m | 2026-10-28 19:12:46.510 UTC [1] LOG:  listening on IPv6 address "::", port 5432
-[1;32mdb          [0m | 2026-10-28 19:12:46.513 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
-[1;32mdb          [0m | 2026-10-28 19:12:46.517 UTC [77] LOG:  database system was shut down at 2026-10-28 19:12:46 UTC
-[1;32mdb          [0m | 2026-10-28 19:12:46.521 UTC [1] LOG:  database system is ready to accept connections
+[1;32mdb          [0m | 2026-12-04 15:31:51.518 UTC [1] LOG:  starting PostgreSQL 19.0 (Debian 19.0-2.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+[1;32mdb          [0m | 2026-12-04 15:31:51.518 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+[1;32mdb          [0m | 2026-12-04 15:31:51.518 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+[1;32mdb          [0m | 2026-12-04 15:31:51.519 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+[1;32mdb          [0m | 2026-12-04 15:31:51.521 UTC [86] LOG:  database system was shut down at 2026-12-04 15:31:51 UTC
+[1;32mdb          [0m | 2026-12-04 15:31:51.522 UTC [1] LOG:  database system is ready to accept connections
 [1;32mdb          [0m | Container became healthy.
 [1;32mdb          [0m | Running setup command [1mpsql -U postgres -c "ANALYZE visits;"[0m (1 of 1)...
 [1;32mdb          [0m | Setup command 1 | ANALYZE
@@ -89,17 +150,12 @@
 [1;36mapp         [0m | Starting container...
 [1;36mapp         [0m | Container started.
 [1;36mapp         [0m | 
-[1;36mapp         [0m | added 99 packages, and audited 100 packages in 993ms
+[1;36mapp         [0m | added 100 packages, and audited 101 packages in 1s
 [1;36mapp         [0m | 
 [1;36mapp         [0m | 18 packages are looking for funding
 [1;36mapp         [0m |   run `npm fund` for details
 [1;36mapp         [0m | 
 [1;36mapp         [0m | found 0 vulnerabilities
-[1;36mapp         [0m | npm notice
-[1;36mapp         [0m | npm notice New major version of npm available! 10.9.8 -> 12.2.1
-[1;36mapp         [0m | npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.1
-[1;36mapp         [0m | npm notice To update run: npm install -g npm@12.2.1
-[1;36mapp         [0m | npm notice
 [1;36mapp         [0m | 
 [1;36mapp         [0m | > full-stack-app@1.0.0 start
 [1;36mapp         [0m | > node server.js
@@ -108,7 +164,7 @@
 [1;36mapp         [0m | Container became healthy.
 [1;35mjourney-test[0m | Running [1msh -c 'npm ci && node test.js'[0m...
 [1;35mjourney-test[0m | 
-[1;35mjourney-test[0m | added 6 packages, and audited 7 packages in 906ms
+[1;35mjourney-test[0m | added 6 packages, and audited 7 packages in 1s
 [1;35mjourney-test[0m | 
 [1;35mjourney-test[0m | found 0 vulnerabilities
 [1;35mjourney-test[0m | app responded: {"message":"Hello from Ratect!","visit_id":1000001,"total_visits":1000001,"count_source":"database"}
@@ -119,22 +175,23 @@
 [1;35mjourney-test[0m | Container removed.
 [1;36mapp         [0m | Container stopped.
 [1;36mapp         [0m | Container removed.
-[1;32mdb          [0m | 2026-10-28 19:12:50.860 UTC [1] LOG:  received fast shutdown request
-[1;33mcache       [0m | 1:signal-handler (1793214770) Received SIGTERM scheduling shutdown...
-[1;32mdb          [0m | 2026-10-28 19:12:50.861 UTC [1] LOG:  aborting any active transactions
-[1;32mdb          [0m | 2026-10-28 19:12:50.862 UTC [1] LOG:  background worker "logical replication launcher" (PID 80) exited with exit code 1
-[1;32mdb          [0m | 2026-10-28 19:12:50.862 UTC [75] LOG:  shutting down
-[1;32mdb          [0m | 2026-10-28 19:12:50.864 UTC [75] LOG:  checkpoint starting: shutdown immediate
-[1;32mdb          [0m | 2026-10-28 19:12:50.883 UTC [75] LOG:  checkpoint complete: wrote 14 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.013 s, total=0.021 s; sync files=12, longest=0.002 s, average=0.002 s; distance=20 kB, estimate=20 kB; lsn=0/BF044A8, redo lsn=0/BF044A8
-[1;32mdb          [0m | 2026-10-28 19:12:50.884 UTC [1] LOG:  database system is shut down
-[1;33mcache       [0m | 1:M 28 Oct 2026 19:12:50.933 * User requested shutdown...
-[1;33mcache       [0m | 1:M 28 Oct 2026 19:12:50.933 * Saving the final RDB snapshot before exiting.
-[1;33mcache       [0m | 1:M 28 Oct 2026 19:12:50.936 * DB saved on disk
-[1;33mcache       [0m | 1:M 28 Oct 2026 19:12:50.936 # Redis is now ready to exit, bye bye...
+[1;33mcache       [0m | 1:signal-handler (1796398315) Received SIGTERM scheduling shutdown...
+[1;32mdb          [0m | 2026-12-04 15:31:55.766 UTC [1] LOG:  received fast shutdown request
+[1;32mdb          [0m | 2026-12-04 15:31:55.768 UTC [1] LOG:  aborting any active transactions
+[1;32mdb          [0m | 2026-12-04 15:31:55.769 UTC [1] LOG:  background worker "logical replication launcher" (PID 89) exited with exit code 1
+[1;32mdb          [0m | 2026-12-04 15:31:55.769 UTC [84] LOG:  shutting down
+[1;32mdb          [0m | 2026-12-04 15:31:55.771 UTC [84] LOG:  checkpoint starting: shutdown fast
+[1;32mdb          [0m | 2026-12-04 15:31:55.825 UTC [84] LOG:  checkpoint complete: shutdown fast: wrote 7368 buffers (45.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 2 removed, 1 recycled; write=0.040 s, sync=0.008 s, total=0.056 s; sync files=15, longest=0.001 s, average=0.001 s; distance=59533 kB, estimate=59533 kB; lsn=0/0FB87D08, redo lsn=0/0FB87D08
+[1;32mdb          [0m | 2026-12-04 15:31:55.832 UTC [1] LOG:  database system is shut down
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:55.838 * User requested shutdown...
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:55.838 * Saving the final RDB snapshot before exiting.
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:55.838 * BGSAVE done, 1 keys saved, 0 keys skipped, 122 bytes written.
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:55.856 * DB saved on disk
+[1;33mcache       [0m | 1:M 04 Dec 2026 15:31:55.856 # Redis is now ready to exit, bye bye...
 [1;32mdb          [0m | Container stopped.
 [1;32mdb          [0m | Container removed.
 [1;33mcache       [0m | Container stopped.
 [1;33mcache       [0m | Container removed.
 [1mjourney-test[0m | Removing task network...
 [1mjourney-test[0m | Task network removed.
-[1mjourney-test[0m | [1mjourney-test[0m finished with exit code [1;32m0[0m in 7.6s.
+[1mjourney-test[0m | [1mjourney-test[0m finished with exit code [1;32m0[0m in 7.4s.
