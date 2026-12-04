@@ -675,10 +675,13 @@ fn tls_enabled(
 /// crate ever turning on a second). Idempotent: a later call after the first is a no-op
 /// (`install_default` only errors if something else already installed a
 /// provider, which never happens here — nothing else in `ratect-core`
-/// installs one).
+/// installs one). `rustls` 0.23.48 deprecates `ring::default_provider()`,
+/// since `ring` has no post-quantum key exchange; which provider replaces it
+/// is ratect#961's to decide.
 fn ensure_crypto_provider_installed() {
     static INSTALLED: std::sync::Once = std::sync::Once::new();
     INSTALLED.call_once(|| {
+        #[allow(deprecated)]
         let _ = rustls::crypto::ring::default_provider().install_default();
     });
 }
