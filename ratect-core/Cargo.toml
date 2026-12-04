@@ -195,7 +195,7 @@ rustls-native-certs = "0.8"
 # above is unconditional. Feature `indexmap2` gives `indexmap`'s map (see
 # above) the same schema as a `HashMap`.
 schemars = { version = "1.2", optional = true, features = ["indexmap2"] }
-jsonschema = { version = "0.61", optional = true, default-features = false }
+jsonschema = { version = "0.64", optional = true, default-features = false }
 # **`ssh-key`** (`default-features = false`, features
 # `std`/`p256`/`p384`/`p521`), plus **`ssh-encoding`**, **`signature`**,
 # **`rsa`** and **`ed25519-dalek`**: parse OpenSSH private key files and sign
