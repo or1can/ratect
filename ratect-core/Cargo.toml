@@ -270,7 +270,7 @@ signature = "2"
 # graph in `ratect-compat`'s dev-dependencies); adding it directly to
 # `ratect-core` was a low-risk addition, not a new unknown quantity.
 [target.'cfg(unix)'.dependencies]
-nix = { version = "0.31.3", features = ["user"] }
+nix = { version = "0.32.0", features = ["user"] }
 
 # **`libc`**: `sysctlbyname("kern.bootsessionuuid")`, macOS's kernel boot
 # identity, which a task run lock file records (`src/run_lock.rs`,
@@ -348,4 +348,4 @@ ssh-key = { version = "0.6.7", default-features = false, features = ["rand_core"
 # feature stays out of the shipped binaries' build; Unix-only, like the
 # normal dependency, and so is the test that uses it.
 [target.'cfg(unix)'.dev-dependencies]
-nix = { version = "0.31.3", features = ["fs"] }
+nix = { version = "0.32.0", features = ["fs"] }
