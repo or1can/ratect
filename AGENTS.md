@@ -486,16 +486,13 @@ per issue — why three, and what each must not do, is
 `settle-design` and `ready` brief their reviewers with
 [`agents/review-brief.md`](agents/review-brief.md). The `mattpocock-skills`
 plugin's `triage`, `implement` and `implement-spec` skills can't call any
-of them, so `.claude/hooks/settle-design-reminder.py` adds a reminder when
-a prompt starts one of them.
+of them, so `.claude/hooks/design-review-reminder.py` adds a reminder when
+a prompt starts one of them: `triage` to run `settle-design`, and
+`implement` or `implement-spec` to run `check-design`.
 
-The tools are being built in ratect#924's sub-issues. `settle-design`
-runs at triage only, so until ratect#930 adds `check-design`, the reminder
-at implementation says to read the design record with
-`tools/design-record.py` and check the brief against it, and a ticket with
-no record goes back to `needs-triage`. Until ratect#929 settles review
-coverage, `ready`'s step 1 finds what's unreviewed as it did before
-ratect#928.
+The tools are being built in ratect#924's sub-issues. Until ratect#929
+settles review coverage, `ready`'s step 1 finds what's unreviewed as it
+did before ratect#928.
 
 ### Domain docs
 

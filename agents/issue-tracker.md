@@ -82,8 +82,7 @@ reader picks one.
   A quick state override to `ready-for-agent` still runs `settle-design`
   first (AGENTS.md, "Settling design"), so there is a record to cite.
   Checking that a brief written before its record still agrees with it
-  is `check-design`'s job once ratect#930 adds it; until then, the agent
-  implementing the ticket checks it.
+  is `check-design`'s, before implementation starts.
 - **Resuming triage**: read the record too; a decision in it is settled.
   Don't ask it again; a reason to reopen one goes to the maintainer as
   "reopen Dn?".

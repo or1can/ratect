@@ -21,7 +21,12 @@ and asks after every pass whether its findings point at a simpler design
 (#924's D13 and D22 amended, D24, D25 and D27 added; D25's design order
 stays in the skill): Decision 1, Decision 2's record contents, Decision
 3's routing of a design gap, the "Two design passes, then a decision"
-consequence, and the end of the interim review rule.
+consequence, and the end of the interim review rule. Amended while
+implementing [#930](https://github.com/or1can/ratect/issues/930):
+Decision 2 now says that `check-design` may also mark a decision
+doubted, as #924's D8 and D14 already did, and the "tools land one
+sub-issue at a time" consequence no longer says `check-design` doesn't
+exist.
 
 ## Context
 
@@ -87,7 +92,8 @@ each with an id (D1, D2…), what was decided and why, the alternatives
 rejected and why, and its accepted cost; the mechanisms it covers; its
 open points; and an amendment log. `settle-design` writes it, and the
 maintainer confirms each decision. `check-design` and `ready` read it,
-and may append a design gap; neither changes a decision. Changing one goes
+and may append a design gap, and `check-design` may mark a decision
+doubted; neither changes a decision. Changing one goes
 back to `settle-design`, through the maintainer.
 
 The record outranks the agent brief, acceptance criteria included. The
@@ -204,10 +210,8 @@ are defined in [CONTEXT.md](../CONTEXT.md)'s "Design review" section.
 - **Process terms enter a product glossary.** [`agents/domain.md`](../agents/domain.md)
   makes CONTEXT.md the single glossary, so they go there, named so that
   "gap" never collides with **Parity gap**.
-- **The tools land one sub-issue at a time.** Until #930 lands,
-  `check-design` doesn't exist, and until #929 does, `ready` finds what's
-  unreviewed as it did before #928;
-  [AGENTS.md](../AGENTS.md)'s "Settling design" section says how the
-  interim works now that #927 has made `settle-design` triage-only. Work
+- **The tools land one sub-issue at a time.** Until #929 lands, `ready`
+  finds what's unreviewed as it did before #928;
+  [AGENTS.md](../AGENTS.md)'s "Settling design" section says so. Work
   on #924 itself is reviewed under its interim rule until the new tools
   exist: once both #929 and #930 have landed.
