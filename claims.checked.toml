@@ -1136,9 +1136,11 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "7189cc442a4a7479"
 copies = 1
-note = "agents/ directory and decisions/0007 link; issue-tracker.md exists"
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "decisions/0007-where-agent-process-docs-live.md" = "3ad12b72630d25fa" }
+note = "Read the opening paragraph that names decisions/0007: contributor/agent-process reference docs live in agents/, not docs/, which 0007 decides and agents/ holds (claims.md, docs.md, domain.md, issue-tracker.md, review-brief.md and others). The subsections below were read only for the User docs rewording, which now says CHANGELOG.md holds the user-facing release notes (decisions/0008:97-100)."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+extent = "partial"
+subjects = { "decisions/0007-where-agent-process-docs-live.md" = "f121c902cd218321" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -3816,10 +3818,10 @@ file = "agents/domain.md"
 mode = "stale-claims"
 unit = "57c8e234debc95bb"
 copies = 1
-note = "CONTEXT.md is the one root glossary (no per-crate CONTEXT.md, no CONTEXT-MAP.md); dockerignore depends only on regex and path-clean and the glossary doesn't name it; decisions/ holds the ADRs with decisions/README.md and agents/docs.md explaining the location, and there is no docs/adr."
-by = "claims:reading-agent (claude-opus-5-5)"
+note = "Read the whole section: one root CONTEXT.md (no per-crate or CONTEXT-MAP.md), dockerignore depends on no Ratect crate and CONTEXT.md never names it, decisions/README.md explains the ADR convention and agents/docs.md:188-192 still says why decisions/ is not docs/adr/. Not checked: that /domain-modeling creates the files lazily (external plugin)."
+by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { "CHANGELOG.md" = "6af2cdf40c03d561aa63fe4c7384a6b9958f3ff6", "agents/docs.md" = "77b3a60361a0d264", "decisions/README.md" = "d60c5818ead7728c" }
+subjects = { "CHANGELOG.md" = "6af2cdf40c03d561aa63fe4c7384a6b9958f3ff6", "agents/docs.md" = "df26afcc1c975abd", "decisions/README.md" = "d60c5818ead7728c" }
 
 [[mark]]
 file = "agents/domain.md"
@@ -4804,12 +4806,35 @@ subjects = { "ratect-core/src/config.rs" = "82e4d7074d22afe6" }
 
 [[mark]]
 file = "decisions/0007-where-agent-process-docs-live.md"
+mode = "claim-words-counts"
+unit = "a35cf7d145b0f140"
+copies = 1
+note = "\"counts\" here is the verb (the Context classes CHANGELOG.md as non-user content), not a tally; checked against the Context at 0007:23-25 and decisions/0008:97-100, which calls CHANGELOG.md user-facing release-body prose."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = { "CHANGELOG.md" = "6af2cdf40c03d561aa63fe4c7384a6b9958f3ff6" }
+
+[[mark]]
+file = "decisions/0007-where-agent-process-docs-live.md"
 mode = "claim-words-totalising"
 unit = "5fcec2db73c02165"
 copies = 1
 note = "ls .claude: settings.json, settings.local.json, hooks/, skills/ (and an untracked worktrees/)"
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = {}
+
+[[mark]]
+file = "decisions/0007-where-agent-process-docs-live.md"
+mode = "restatement-ngram"
+unit = "79041fd538b716f8-7318dfc4311fe26c"
+copies = 1
+note = "The Context is a shipped ADR, left as written; its listing of CHANGELOG.md among non-user content is corrected by the Status note at 0007:11-14, which cites decisions/0008."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "superseded"
+text = "79041fd538b716f8"
+evidence = { "decisions/0007-where-agent-process-docs-live.md#status" = "cd9f996a1789327c" }
+subjects = { "ROADMAP.md" = "25955ca943036063", "TODO.md" = "030b1657f32ac695" }
 
 [[mark]]
 file = "decisions/0007-where-agent-process-docs-live.md"

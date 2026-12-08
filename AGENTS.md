@@ -524,7 +524,8 @@ runs on a Mac.
 ### User docs
 
 The `docs/` directory is the user-facing documentation tree, as distinct
-from `ROADMAP.md`, `RELEASES.md`, `CHANGELOG.md`, `decisions/` and this
-file, which are for contributors. How to write a page there — the two
-config references' deferral rule, the three kinds of example, the
-captured-output rules, the ownership guidelines — is `agents/docs.md`.
+from `ROADMAP.md`, `RELEASES.md`, `decisions/` and this file, which are
+for contributors, and from `CHANGELOG.md`, which holds the user-facing
+release notes. How to write a page there — the two config references'
+deferral rule, the three kinds of example, the captured-output rules,
+the ownership guidelines — is `agents/docs.md`.
