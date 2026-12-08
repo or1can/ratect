@@ -25,13 +25,16 @@ serde_json = "1.0"
 # plain scalar's text in a document with a tag (noyalib#494), which the
 # tagged tests in `config_tests.rs` and `yaml_tests.rs` pin; and 0.0.62
 # the first with `byte_order_marks_in_text`, which `yaml.rs` sets to read a
-# byte order mark inside a line as Batect does. A `0.0.x` requirement
-# matches only that exact release, so every upgrade is an explicit bump.
+# byte order mark inside a line as Batect does; and 0.0.65 the first that
+# reports a non-printable character in a value followed by a line break,
+# or in a comment, at the character, which `yaml_tests.rs` pins. A `0.0.x`
+# requirement matches only that exact release, so every upgrade is an
+# explicit bump.
 # Every read goes through `ratect-core/src/yaml.rs`'s one `ParserConfig`,
 # whose module notes say why each setting is on — including
 # `DuplicateKeyPolicy::Error`, since the default keeps a repeated key's last
 # value where Batect refuses it (ratect#372).
-noyalib = { version = "0.0.64", features = ["compat-serde-yaml"] }
+noyalib = { version = "0.0.65", features = ["compat-serde-yaml"] }
 # **`bollard`** (`features = ["buildkit_providerless", "chrono", "ssl"]`,
 # **consumed via a `[patch.crates-io]` fork** — see the root `Cargo.toml`):
 # Asynchronous Docker API client. Which branch is pinned (upstream `master` or a

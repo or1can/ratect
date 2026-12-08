@@ -386,6 +386,17 @@ fn a_non_printable_character_outside_a_quoted_scalar_is_refused() {
     assert_eq!(value, "x\u{85}y");
 }
 
+/// The refusal names the non-printable character's own line and column in a
+/// plain value followed by a line break and in a comment.
+#[test]
+fn a_non_printable_character_in_a_value_ending_its_line_or_a_comment_is_reported_where_it_is() {
+    let message = error::<HashMap<String, String>>("value: x\u{80}y\nother: z\n");
+    assert!(message.contains("line 1, column 9:"), "{message}");
+
+    let message = error::<HashMap<String, String>>("value: v\n# a\u{80}b\n");
+    assert!(message.contains("line 2, column 4:"), "{message}");
+}
+
 /// A block scalar that ends the file with no line break of its own gains
 /// none, as in snakeyaml-engine: clipping keeps only a break that's there.
 #[test]

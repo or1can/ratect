@@ -8,6 +8,11 @@ Corrected since (ratect#844): `.claude/` then held only
 `settings.json`/`settings.local.json`; it now also holds `hooks/` and
 `skills/`.
 
+Corrected since (found 2026-12-08 by a `claims` stale-claims reading): the
+Context counts `CHANGELOG.md` as non-user content, but it holds the
+user-facing release notes
+([0008](0008-tracking-release-scope-with-github-issues.md)).
+
 ## Context
 
 [0006](0006-code-and-documentation-locality.md) settled where code's own

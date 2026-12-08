@@ -30,11 +30,10 @@ file = ".claude/skills/ready/SKILL.md"
 mode = "stale-claims"
 unit = "124b860dce9f3508"
 copies = 1
-note = "The sweep rules agree with ready's steps 3 and 4 and guidelines 9 and 16. Not checked: the ratect#911 and ratect#906 measurements (past issues)."
-by = "claims:reading-agent (claude-opus-5-5)"
+note = "Read The sweep against the ready skill's steps, guidelines 9 and 16: sweeping every round, the git grep for renamed terms, shipped CHANGELOG/RELEASES entries standing, and the restatement check's limits hold. Not checked: the ratect#911 and ratect#906 measurements (issue content)."
+by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { "CHANGELOG.md" = "6af2cdf40c03d561aa63fe4c7384a6b9958f3ff6" }
+subjects = { "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35" }
 
 [[mark]]
 file = ".claude/skills/ready/SKILL.md"
@@ -115,11 +114,10 @@ file = ".claude/skills/settle-design/SKILL.md"
 mode = "stale-claims"
 unit = "b7595e2a863957fc"
 copies = 1
-note = "Read the Steps against design-record.py in full, issue-tracker.md, review-brief.md and 0028: get's trust and exit-1 cases, --all, create/amend/rewrite, the record's headings and the brief citing decision ids hold. Not checked: the mattpocock-skills and built-in code-review details, the triage skill's disclaimer and #924's decision numbers."
-by = "claims:reading-agent (claude-opus-5-5)"
+note = "Read Steps in full against tools/design-record.py, agents/issue-tracker.md, agents/review-brief.md and CHANGELOG.md's release headings: get's refusals and --all, pointers, the record format, create/amend/rewrite routing, the separate record comment and the sibling window all hold. Not checked: external skills and code-review behaviour, the triage disclaimer, #924/#938 citations, gh and mktemp."
+by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { "CHANGELOG.md" = "6af2cdf40c03d561aa63fe4c7384a6b9958f3ff6", "agents/issue-tracker.md" = "c02b68ef1e294227", "agents/review-brief.md" = "b001a5ef04a01887", "tools/design-record.py" = "6905d101be65b6c3" }
+subjects = { "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35", "agents/issue-tracker.md" = "c02b68ef1e294227", "agents/review-brief.md" = "b001a5ef04a01887", "tools/design-record.py" = "6905d101be65b6c3" }
 
 [[mark]]
 file = ".github/workflows/ci.yml"
@@ -1087,11 +1085,11 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "2f519634b0b93218"
 copies = 1
-note = "Read against 0028, review-brief.md, settings.json's ask and deny lists, unfiltered-check-output.py, the named tests and BREAKING_CHANGES, changelog-section.py, release.yml and the Python minimum's homes: all hold. Not checked: the GitHub ruleset and merge settings, check-doc-links.py's deletion behaviour, and guideline 11's main.rs printing."
-by = "claims:reading-agent (claude-opus-5-5)"
+note = "Read guidelines 1-16 against 0028, .claude/settings.json and CHANGELOG.md: guideline 7 markers and both changelog tests, guideline 8 pipeline steps and the Python-minimum check, guideline 14 ADR shape, guideline 15 ready, and guideline 16 classes, settings.json ask/deny lists and the unfiltered-check hook hold. Not checked: the verify-marker output, the written-for refusal behind the worked-examples job, the_two_root_dev_configs_agree and check-doc-links internals, GitHub ruleset and squash settings, the REST 403 rule, the restatement check internals, and issue citations."
+by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { ".claude/hooks/unfiltered-check-output.py" = "2669bb63e517912b", ".claude/settings.json" = "3f20d7b22c49c17e", ".github/workflows/ci.yml" = "6f0b996318920526", ".github/workflows/release.yml" = "b6792a8571c0bd61", "CHANGELOG.md" = "6af2cdf40c03d561aa63fe4c7384a6b9958f3ff6", "CONTRIBUTING.md" = "6358148c87e0d64d", "ROADMAP.md" = "25955ca943036063", "agents/releasing.md" = "f4bbda4dc76cc0b1", "agents/review-brief.md" = "b001a5ef04a01887", "decisions/0001-two-binaries.md#consequences" = "8eba7eb5478a489d", "decisions/0008-tracking-release-scope-with-github-issues.md" = "c0ca83a9e98e7a0a", "decisions/0010-release-binary-distribution.md" = "0ec24c8a1226ce64", "decisions/0015-native-project-records-its-written-for-version.md" = "34fe311ac30c1968", "decisions/0017-output-streams-and-styles.md" = "7f8603dfa9e1662c", "decisions/0028-design-and-implementation-review.md" = "888710d1051bf407", "decisions/README.md" = "d60c5818ead7728c", "docs/worked-examples.md" = "e78371101742f5a7", "ratect-compat/tests/fixtures/smoke.yml" = "3beca31cc4731323", "ratect-core/src/config.rs" = "1adef80de57f99d5", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/ui.rs" = "3ffc84bcb3bd3eaa", "tools/changelog-section.py" = "45082c17a3944098", "tools/check-doc-links.py" = "bd4bfeb573196e1f", "tools/check-windows-build.py" = "f595fdaa44a0a1d8", "tools/test_python_minimum.py" = "59f30e135461f62a" }
+subjects = { ".claude/hooks/unfiltered-check-output.py" = "2669bb63e517912b", ".claude/settings.json" = "3f20d7b22c49c17e", ".github/workflows/ci.yml" = "6f0b996318920526", ".github/workflows/release.yml" = "b6792a8571c0bd61", "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35", "CONTRIBUTING.md" = "6358148c87e0d64d", "ROADMAP.md" = "25955ca943036063", "agents/releasing.md" = "f4bbda4dc76cc0b1", "agents/review-brief.md" = "b001a5ef04a01887", "decisions/0001-two-binaries.md#consequences" = "8eba7eb5478a489d", "decisions/0008-tracking-release-scope-with-github-issues.md" = "c0ca83a9e98e7a0a", "decisions/0010-release-binary-distribution.md" = "0ec24c8a1226ce64", "decisions/0015-native-project-records-its-written-for-version.md" = "34fe311ac30c1968", "decisions/0017-output-streams-and-styles.md" = "7f8603dfa9e1662c", "decisions/0028-design-and-implementation-review.md" = "888710d1051bf407", "decisions/README.md" = "d60c5818ead7728c", "docs/worked-examples.md" = "e78371101742f5a7", "ratect-compat/tests/fixtures/smoke.yml" = "3beca31cc4731323", "ratect-core/src/config.rs" = "1adef80de57f99d5", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/ui.rs" = "3ffc84bcb3bd3eaa", "tools/changelog-section.py" = "45082c17a3944098", "tools/check-doc-links.py" = "bd4bfeb573196e1f", "tools/check-windows-build.py" = "f595fdaa44a0a1d8", "tools/test_python_minimum.py" = "59f30e135461f62a" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -1136,9 +1134,11 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "7189cc442a4a7479"
 copies = 1
-note = "agents/ directory and decisions/0007 link; issue-tracker.md exists"
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "decisions/0007-where-agent-process-docs-live.md" = "3ad12b72630d25fa" }
+note = "Read the opening paragraph that names decisions/0007: contributor/agent-process reference docs live in agents/, not docs/, which 0007 decides and agents/ holds (claims.md, docs.md, domain.md, issue-tracker.md, review-brief.md and others). The subsections below were read only for the User docs rewording, which now says CHANGELOG.md holds the user-facing release notes (decisions/0008:97-100)."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+extent = "partial"
+subjects = { "decisions/0007-where-agent-process-docs-live.md" = "f121c902cd218321" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -1156,10 +1156,10 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "b8f51c8bb848e6ed"
 copies = 1
-note = "docs/ is the user-facing tree (SUMMARY.md) and ROADMAP.md, CHANGELOG.md and decisions/ are contributor-facing (decisions/README.md); agents/docs.md holds the two config references' deferral, the three kinds of example with the captured-output rules, and Ownership."
-by = "claims:reading-agent (claude-opus-5-5)"
+note = "Read the User docs section after this branch's fcc3f293: docs/ is the user-facing tree (agents/docs.md:7-9); ROADMAP.md, RELEASES.md, decisions/ and AGENTS.md are for contributors, and CHANGELOG.md holds the user-facing release notes (decisions/0008:97-100); agents/docs.md has the deferral rule, the three kinds of example, the captured-output rules and Ownership."
+by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { "CHANGELOG.md" = "6af2cdf40c03d561aa63fe4c7384a6b9958f3ff6", "ROADMAP.md" = "25955ca943036063", "agents/docs.md" = "77b3a60361a0d264" }
+subjects = { "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35", "ROADMAP.md" = "25955ca943036063", "agents/docs.md" = "df26afcc1c975abd" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -3738,11 +3738,10 @@ file = "agents/docs.md"
 mode = "stale-claims"
 unit = "01b8016fdce455c4"
 copies = 1
-note = "The six ownership rules' models hold: the field reference's Semantics links, includes.md and getting-started.md, faq.md and reusable-building-blocks.md (searched, no version or listed word), the 0010 and 0004 links, the Coming from Batect closings, Next steps, and the README/SUMMARY check run by Tools Tests. Not checked: the #158 audit and the list's past drift."
-by = "claims:reading-agent (claude-opus-5-5)"
+note = "Read Ownership in full against the model pages it cites (ratect-config-reference's field table, includes.md, getting-started.md, faq.md, reusable-building-blocks.md, installation.md, comparison.md, task-lifecycle.md, dependency-readiness.md, using-ratect-with.md) and tools/check-readme-docs-list.py with ci.yml's Tools Tests: all six rules and the README mirror hold. Not checked: the #158 audit comment."
+by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { "CHANGELOG.md" = "6af2cdf40c03d561aa63fe4c7384a6b9958f3ff6", "ROADMAP.md" = "25955ca943036063", "decisions/0001-two-binaries.md" = "488c1f45582e5ed3", "decisions/0004-git-include-host-path-trust.md" = "3959f8c321ae3d2d", "decisions/0010-release-binary-distribution.md" = "0ec24c8a1226ce64", "docs/SUMMARY.md" = "7da083d464908433", "docs/comparison.md" = "0eb7bb383099fed1", "docs/dependency-readiness.md" = "f603facc4dc1e845", "docs/faq.md" = "ab4df46c434b0e66", "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/includes.md" = "7327593788ec3ba8", "docs/installation.md" = "f090088ec7661efd", "docs/ratect-config-reference.md" = "b5a4fc12f1f5018c", "docs/ratect-config-reference.md#field-reference" = "ee1c9a7a72561f02", "docs/reusable-building-blocks.md" = "8f231568722de8b7", "docs/task-lifecycle.md" = "997c855099b026a7", "docs/using-ratect-with.md" = "f67a23d7dbfe7a27", "tools/check-readme-docs-list.py" = "ad94f1bb9f2d89b9" }
+subjects = { "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35", "ROADMAP.md" = "25955ca943036063", "decisions/0001-two-binaries.md" = "488c1f45582e5ed3", "decisions/0004-git-include-host-path-trust.md" = "3959f8c321ae3d2d", "decisions/0010-release-binary-distribution.md" = "0ec24c8a1226ce64", "docs/SUMMARY.md" = "7da083d464908433", "docs/comparison.md" = "0eb7bb383099fed1", "docs/dependency-readiness.md" = "f603facc4dc1e845", "docs/faq.md" = "ab4df46c434b0e66", "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/includes.md" = "7327593788ec3ba8", "docs/installation.md" = "f090088ec7661efd", "docs/ratect-config-reference.md" = "b5a4fc12f1f5018c", "docs/ratect-config-reference.md#field-reference" = "ee1c9a7a72561f02", "docs/reusable-building-blocks.md" = "8f231568722de8b7", "docs/task-lifecycle.md" = "997c855099b026a7", "docs/using-ratect-with.md" = "f67a23d7dbfe7a27", "tools/check-readme-docs-list.py" = "ad94f1bb9f2d89b9" }
 
 [[mark]]
 file = "agents/docs.md"
@@ -3788,10 +3787,10 @@ file = "agents/docs.md"
 mode = "stale-claims"
 unit = "f2571114ef32d2be"
 copies = 1
-note = "docs/SUMMARY.md lists installation, getting started, how-it-works, both CLI and config references and differences from Batect; ROADMAP.md, CHANGELOG.md and decisions/ are contributor docs; README.md states the docs are self-contained and don't assume Batect's."
-by = "claims:reading-agent (claude-opus-5-5)"
+note = "Read the section after this branch's fcc3f293: docs/ holds the listed kinds of page (docs/SUMMARY.md), ROADMAP.md, RELEASES.md, AGENTS.md and decisions/ are contributor docs and CHANGELOG.md holds the user-facing release notes (decisions/0008:97-100), and docs/ is self-contained (README.md:100-101)."
+by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { "CHANGELOG.md" = "6af2cdf40c03d561aa63fe4c7384a6b9958f3ff6", "ROADMAP.md" = "25955ca943036063" }
+subjects = { "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35", "ROADMAP.md" = "25955ca943036063" }
 
 [[mark]]
 file = "agents/domain.md"
@@ -3816,10 +3815,10 @@ file = "agents/domain.md"
 mode = "stale-claims"
 unit = "57c8e234debc95bb"
 copies = 1
-note = "CONTEXT.md is the one root glossary (no per-crate CONTEXT.md, no CONTEXT-MAP.md); dockerignore depends only on regex and path-clean and the glossary doesn't name it; decisions/ holds the ADRs with decisions/README.md and agents/docs.md explaining the location, and there is no docs/adr."
-by = "claims:reading-agent (claude-opus-5-5)"
+note = "Re-read after this commit's CHANGELOG.md edit: one root CONTEXT.md, dockerignore outside its domain, decisions/README.md for the ADR convention and agents/docs.md:188-192 for why decisions/ is not docs/adr/ all hold; the CHANGELOG.md edit is a new Unreleased entry and leaves the append-only released sections as they were. Not checked: /domain-modeling creating the files lazily (external plugin)."
+by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { "CHANGELOG.md" = "6af2cdf40c03d561aa63fe4c7384a6b9958f3ff6", "agents/docs.md" = "77b3a60361a0d264", "decisions/README.md" = "d60c5818ead7728c" }
+subjects = { "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35", "agents/docs.md" = "df26afcc1c975abd", "decisions/README.md" = "d60c5818ead7728c" }
 
 [[mark]]
 file = "agents/domain.md"
@@ -4387,11 +4386,10 @@ file = "decisions/0001-two-binaries.md"
 mode = "stale-claims"
 unit = "de00163e80311042"
 copies = 1
-note = "The fixture-by-layer rule, independent version lines, the label's version from the binary, the shared CHANGELOG with the 0.22.0 anonymous-volume fix, and per-crate -dev versions hold. Not checked: the git tag history, and the \"(ratect only)\" marker spelling, which the Status (lines 5-8) records as superseded."
-by = "claims:reading-agent (claude-opus-5-5)"
+note = "Read Consequences in full: separate crates and version lines (ratect-compat 0.35.0-dev, ratect 0.14.0-dev), binary-prefixed tags (guideline 8, release.yml), the version label from the binary (0002), one shared CHANGELOG.md with unmarked entries reaching both (CHANGELOG.md:8-16, changelog-section.py) all hold. The \"(ratect only)\" spelling is superseded per 0001's Status by the leading marker. Not checked: the bare v0.1.0-v0.21.0 tag range, the per-crate bump practice, and \"nearly every other decision leans on this ADR\"."
+by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { "CHANGELOG.md" = "6af2cdf40c03d561aa63fe4c7384a6b9958f3ff6", "CLAUDE.md" = "b5338c2c1d2ef8b1" }
+subjects = { "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35", "CLAUDE.md" = "b30ebc5820a7a661" }
 
 [[mark]]
 file = "decisions/0002-runtime-ownership-labels.md"
@@ -4804,12 +4802,45 @@ subjects = { "ratect-core/src/config.rs" = "82e4d7074d22afe6" }
 
 [[mark]]
 file = "decisions/0007-where-agent-process-docs-live.md"
+mode = "claim-words-counts"
+unit = "a35cf7d145b0f140"
+copies = 1
+note = "Re-read after this commit's CHANGELOG.md edit: \"counts\" is the verb (the Context classes CHANGELOG.md as non-user content), not a tally; CHANGELOG.md still holds the user-facing release notes (decisions/0008:97-100)."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = { "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35" }
+
+[[mark]]
+file = "decisions/0007-where-agent-process-docs-live.md"
 mode = "claim-words-totalising"
 unit = "5fcec2db73c02165"
 copies = 1
 note = "ls .claude: settings.json, settings.local.json, hooks/, skills/ (and an untracked worktrees/)"
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = {}
+
+[[mark]]
+file = "decisions/0007-where-agent-process-docs-live.md"
+mode = "restatement-ngram"
+unit = "79041fd538b716f8-7318dfc4311fe26c"
+copies = 1
+note = "The Context is a shipped ADR, left as written; its listing of CHANGELOG.md among non-user content is corrected by the Status note at 0007:11-14, which cites decisions/0008."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+kind = "superseded"
+text = "79041fd538b716f8"
+evidence = { "decisions/0007-where-agent-process-docs-live.md#status" = "cd9f996a1789327c" }
+subjects = { "ROADMAP.md" = "25955ca943036063", "TODO.md" = "030b1657f32ac695" }
+
+[[mark]]
+file = "decisions/0007-where-agent-process-docs-live.md"
+mode = "stale-claims"
+unit = "073c1634c496cdb6"
+copies = 1
+note = "Read the Status in full: accepted; .claude/ now holds settings.json, settings.local.json, hooks/ and skills/ (ls .claude); and CHANGELOG.md holds the user-facing release notes, per decisions/0008:97-100, which this commit's CHANGELOG.md edit (a new Unreleased entry) leaves true."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = { "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35" }
 
 [[mark]]
 file = "decisions/0007-where-agent-process-docs-live.md"
@@ -4845,11 +4876,10 @@ file = "decisions/0008-tracking-release-scope-with-github-issues.md"
 mode = "stale-claims"
 unit = "86ae35d58a6aa3b5"
 copies = 1
-note = "The Milestone-per-release, close-before-bump, short RELEASES.md entry and inline version-scoped decision bullets hold against guidelines 8, 9 and 14 and decisions/README.md. Not checked: the first bullet's ready-for-agent label, which the Status (lines 17-22) records as superseded by ratect#926."
-by = "claims:reading-agent (claude-opus-5-5)"
+note = "Read the Decision in full against agents/issue-tracker.md, AGENTS.md guidelines 8, 9 and 14, and CHANGELOG.md's headings: one Milestone per release named for its CHANGELOG heading, the bump only after every Milestone issue closes, and version-scoped decisions inline in the release issue all hold. Bullet 1's ready-for-agent label is history, amended in 0008's Status (to-spec issues now take needs-triage, issue-tracker.md:89-91). Not checked: that RELEASES.md's pre-0008 entries stayed untouched."
+by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { "CHANGELOG.md" = "6af2cdf40c03d561aa63fe4c7384a6b9958f3ff6", "agents/issue-tracker.md" = "c02b68ef1e294227" }
+subjects = { "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35", "agents/issue-tracker.md" = "c02b68ef1e294227" }
 
 [[mark]]
 file = "decisions/0008-tracking-release-scope-with-github-issues.md"
@@ -5105,11 +5135,10 @@ file = "decisions/0010-release-binary-distribution.md"
 mode = "stale-claims"
 unit = "86ae35d58a6aa3b5"
 copies = 1
-note = "Read against dist-workspace.toml, release.yml, ci.yml and changelog-section.py: the trigger, five-target native matrix, create-draft-release job, SBOM and attestation settings and the Release Pipeline Config job hold. \"It reports today rather than blocks\" is superseded, as the Status (lines 14-16) records and Consequences says it now gates. Not checked: the three dist generate runs and the #36 rc-tag rollout (history)."
-by = "claims:reading-agent (claude-opus-5-5)"
+note = "Read the Decision in full against dist-workspace.toml, release.yml, ci.yml and tools/changelog-section.py: cargo-dist with allow-dirty ci and three hand-added customizations, Singular tags, the five native targets, the draft-release job, the fail-closed CycloneDX 1.5 SBOM, attestations at host over archives, SBOM and sha256.sum, the smoke test and the Release Pipeline Config job all hold. \"Reports rather than blocks\" is superseded per 0010's Status (ci.yml:521-523: now required). Not checked: the past dist-generate experiment and the ratect#36 rc-tag rollout."
+by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { ".github/workflows/ci.yml" = "6f0b996318920526", ".github/workflows/release.yml" = "b6792a8571c0bd61", "CHANGELOG.md" = "6af2cdf40c03d561aa63fe4c7384a6b9958f3ff6", "dist-workspace.toml" = "17839d788f79ca82", "tools/changelog-section.py" = "45082c17a3944098" }
+subjects = { ".github/workflows/ci.yml" = "6f0b996318920526", ".github/workflows/release.yml" = "b6792a8571c0bd61", "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35", "dist-workspace.toml" = "17839d788f79ca82", "tools/changelog-section.py" = "45082c17a3944098" }
 
 [[mark]]
 file = "decisions/0010-release-binary-distribution.md"
@@ -6949,11 +6978,10 @@ file = "decisions/0016-exit-codes.md"
 mode = "stale-claims"
 unit = "de00163e80311042"
 copies = 1
-note = "The six Breaking entries, no written_for row, INVOCATION_ERROR and for_invocation_error in both mains, and both CLI pages' exit-code sections hold; the differences-page rows were found by search. Not checked: the issue closures and brief corrections (#339, #458, #338, #330, #441, #450, #461, #539)."
-by = "claims:reading-agent (claude-opus-5-5)"
+note = "Read Consequences in full against exit_code.rs, CHANGELOG.md's 0.33.0 Breaking entries, written_for.rs (no exit-code row), CONTEXT.md, the differences page, both CLI pages' exit-code sections and both mains (try_parse_from, for_invocation_error): every code and doc claim holds. Not checked: issue states (#339, #458, #338, #330, #654, the corrected briefs)."
+by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { "CHANGELOG.md" = "6af2cdf40c03d561aa63fe4c7384a6b9958f3ff6", "docs/captures/doctor.ansi" = "233c1ab50cc7e71f", "ratect-core/src/written_for.rs" = "9f69f30a00185f2b" }
+subjects = { "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35", "docs/captures/doctor.ansi" = "233c1ab50cc7e71f", "ratect-core/src/written_for.rs" = "9f69f30a00185f2b" }
 
 [[mark]]
 file = "decisions/0017-output-streams-and-styles.md"
@@ -7879,11 +7907,10 @@ file = "decisions/0017-output-streams-and-styles.md"
 mode = "stale-claims"
 unit = "de00163e80311042"
 copies = 1
-note = "The ratect Breaking entry with no written_for row, the observable changes in both binaries, fancy's stderr-based selection, output-styles.md's stream rule and CONTEXT.md's output terms hold. Not checked: the issue-by-issue scheduling (tracker history)."
-by = "claims:reading-agent (claude-opus-5-5)"
+note = "Read Consequences in full against CHANGELOG.md:157 (ratect-only Breaking, no written_for row), docs/output-styles.md, docs/how-it-works.md, CONTEXT.md's output terms and the differences page: the stream move, printed notices, per-stream colour, fancy auto-selection on stderr and guideline 11's general rule hold. Not checked in UI code: the all-prefix order and shared wording; issue states (#369-#535, #479)."
+by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { "CHANGELOG.md" = "6af2cdf40c03d561aa63fe4c7384a6b9958f3ff6", "docs/output-styles.md" = "33fdc473c1c72309", "ratect-core/src/ui/fancy.rs" = "baab50f84e562245", "ratect-core/src/ui/simple.rs" = "03b7005f1d755103", "ratect-core/src/written_for.rs" = "9f69f30a00185f2b" }
+subjects = { "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35", "docs/output-styles.md" = "33fdc473c1c72309", "ratect-core/src/ui/fancy.rs" = "baab50f84e562245", "ratect-core/src/ui/simple.rs" = "03b7005f1d755103", "ratect-core/src/written_for.rs" = "9f69f30a00185f2b" }
 
 [[mark]]
 file = "decisions/0017-output-streams-and-styles.md"
@@ -8781,11 +8808,10 @@ file = "decisions/0019-readiness-gates-starting-only.md"
 mode = "stale-claims"
 unit = "de00163e80311042"
 copies = 1
-note = "Read against how-it-works.md, dependency-readiness.md, CONTEXT.md's Readiness gate, the --max-parallelism row, fancy.rs's creation stages and the engine tests' names: all hold today. Not checked: the #500/#505 sequencing (tracker)."
-by = "claims:reading-agent (claude-opus-5-5)"
+note = "Read Consequences in full against docs/how-it-works.md, docs/dependency-readiness.md, CONTEXT.md, the differences page and CHANGELOG.md:195: the event order, the unmarked non-breaking changelog entry, the docs saying the gate gates starting, and create and start as separate capped steps all hold. Not checked: the engine tests and fake runtime rewrite (not opened), and the #500/#505 ordering (issue state)."
+by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { "CHANGELOG.md" = "6af2cdf40c03d561aa63fe4c7384a6b9958f3ff6", "docs/dependency-readiness.md" = "f603facc4dc1e845", "docs/how-it-works.md" = "893a5840df601d71", "ratect-core/src/ui/fancy.rs" = "baab50f84e562245" }
+subjects = { "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35", "docs/dependency-readiness.md" = "f603facc4dc1e845", "docs/how-it-works.md" = "893a5840df601d71", "ratect-core/src/ui/fancy.rs" = "baab50f84e562245" }
 
 [[mark]]
 file = "decisions/0020-bundle-records-its-written-for-version.md"
@@ -19276,11 +19302,10 @@ file = "docs/ratect-config-reference.md"
 mode = "stale-claims"
 unit = "9d67410bcb6185a0"
 copies = 1
-note = "Read against written_for.rs (check order, release line, BREAKING_CHANGES' eleven rows, none NotChecked), diagnostics.rs's load_failure_findings, config.rs's misplaced-field refusal, convert.rs and the written-for capture and fixture: all hold. Not checked: the whole of CHANGELOG.md beyond the Breaking sections the table mirrors."
-by = "claims:reading-agent (claude-opus-5-5)"
+note = "Read the ratect_version section in full against written_for.rs, config.rs's misplaced-field check, diagnostics' load_failure_findings, the written-for-refusal capture and fixture, and CHANGELOG.md's ratect.toml: Breaking entries: every claim holds. convert.rs was grepped for the write."
+by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { "CHANGELOG.md" = "6af2cdf40c03d561aa63fe4c7384a6b9958f3ff6", "docs/captures/written-for-refusal.ansi" = "3ae8730f1b5399f7" }
+subjects = { "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35", "docs/captures/written-for-refusal.ansi" = "3ae8730f1b5399f7" }
 
 [[mark]]
 file = "docs/ratect-config-reference.md"

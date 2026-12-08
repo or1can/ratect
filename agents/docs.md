@@ -6,7 +6,7 @@ file is what to follow once you are there.
 
 ## What `docs/` is
 
-The `docs/` directory is user-facing documentation (installation, getting started, architecture, CLI reference, config reference, differences from Batect) — **not** `ROADMAP.md`, `RELEASES.md`, `AGENTS.md`, `CHANGELOG.md`, or `decisions/`, which are project-management/contributor docs. `docs/` deliberately does not assume familiarity with Batect's own documentation, since Ratect's behavior is a subset of and sometimes diverges from it.
+The `docs/` directory is user-facing documentation (installation, getting started, architecture, CLI reference, config reference, differences from Batect) — **not** `ROADMAP.md`, `RELEASES.md`, `AGENTS.md` or `decisions/`, which are project-management/contributor docs, nor `CHANGELOG.md`, which holds the user-facing release notes. `docs/` deliberately does not assume familiarity with Batect's own documentation, since Ratect's behavior is a subset of and sometimes diverges from it.
 
 ## The two config references
 
