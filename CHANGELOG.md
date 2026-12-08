@@ -48,7 +48,7 @@ history, from when it was the only binary.
 
 ### Changed
 
-- Upgraded `noyalib` to 0.0.64. A repeated key inside a list item is reported at `volumes[0]`, as other errors already are, rather than `volumes.0`. A byte order mark at the start of a line in a YAML file is skipped, rather than refused, where it opens a document prefix, such as before comment lines that run to the end of the file.
+- Upgraded `noyalib` to 0.0.65. A YAML parse error for a non-printable character in a value or a comment usually gives the character's own line and column. A repeated key inside a list item is reported at `volumes[0]`, as other errors already are, rather than `volumes.0`. A byte order mark at the start of a line in a YAML file is skipped, rather than refused, where it opens a document prefix, such as before comment lines that run to the end of the file.
 - `/ready` reviews a change against its issue's design record: each finding is classed as a bug, design gap, design flaw or dispute, a design gap is appended to the record, and only a confirmed design flaw stops the review. Its fix loop ends by fix round 3, followed by one two-axis review and at most one more bug pass. No effect on the released binaries; contributor-tooling only.
 - `/ready` and `/settle-design` brief their reviewers from `agents/review-brief.md`, which holds the checks a reviewer applies and classes what a reviewer raises as a bug, design gap, design flaw or dispute. No effect on the released binaries; contributor-tooling only.
 - A `services` key in a Batect-format (YAML) file is refused as a field only a native `ratect.toml` can declare.
