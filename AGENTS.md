@@ -494,6 +494,11 @@ The tools are being built in ratect#924's sub-issues. Until ratect#929
 settles review coverage, `ready`'s step 1 finds what's unreviewed as it
 did before ratect#928.
 
+### Writing skills and agent docs
+
+Before writing or changing a skill under `.claude/skills/`, a doc under
+`agents/`, or this file, load `mattpocock-skills:writing-for-agents`.
+
 ### Domain docs
 
 Single-context: `CONTEXT.md` at the repo root; ADRs in `decisions/` (this
