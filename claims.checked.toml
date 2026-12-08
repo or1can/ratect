@@ -1096,11 +1096,11 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "4ca303a3bf7ddf7b"
 copies = 1
-note = "The yaml.rs row still holds after this change, which adds byte_order_marks_in_text to the same one ParserConfig: an unquoted scalar read as a string keeps its text (plain_scalar_strings) and a null is still refused (Refusing). Not checked: the other module rows, which this change doesn't touch."
-by = "Claude Code agent (claude-opus-5-5)"
+note = "Read the Architecture section: the four crates and both loaders, the config.rs and yaml.rs rows and every module in the table exist and hold. Not checked: the other module descriptions, the ADR links, the dependency notes and the Tooling and CI statements."
+by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { "NOTICE" = "5438c04db2cde5e5", "decisions/0001-two-binaries.md" = "488c1f45582e5ed3", "decisions/0002-runtime-ownership-labels.md" = "c6ecf48326d11605", "decisions/0003-ratect-native-config-format.md" = "6ff871de354b4fd0", "decisions/0005-build-ssh-keyring-placement.md" = "1731835384b5aef7", "decisions/0011-container-identity.md" = "cca22d618942f0f6", "decisions/0015-native-project-records-its-written-for-version.md" = "34fe311ac30c1968", "decisions/0025-task-run-lock.md" = "5b9039361a52d57c", "decisions/0026-service-instances.md" = "b2344096d5bda05b", "dockerignore/src/lib.rs" = "5a65d0781c2da9e9", "dockerignore/src/pattern.rs" = "0857415a84f191ef", "docs/captures/doctor.ansi" = "233c1ab50cc7e71f", "docs/how-it-works.md" = "893a5840df601d71", "docs/includes.md" = "7327593788ec3ba8", "docs/ratect-cli.md" = "0069b8d8f7fad8dd", "docs/ratect-compat-cli.md" = "38f473844c48ef26", "docs/ratect-compat-config-reference.md" = "bdf423440bf31771", "docs/ratect-config-reference.md" = "b5a4fc12f1f5018c", "ratect-compat/src/main.rs" = "557c001313210eba", "ratect-compat/tests/fixtures/include.yml" = "3988a20460e08993", "ratect-core/src/container_spec.rs" = "a98f877b6456804e", "ratect-core/src/convert.rs" = "cf9c6752d1f95ef7", "ratect-core/src/daemon_class.rs" = "b79e527bce59c07e", "ratect-core/src/diagnostics.rs" = "c43133b202f1d054", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/docker/build_output.rs" = "0c1d2a00706baa7d", "ratect-core/src/docker/connection.rs" = "4567edb76b00a787", "ratect-core/src/docker/stdin.rs" = "1b9a7f2f9987d8fd", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/engine/services.rs" = "9919408711d7dad7", "ratect-core/src/exit_code.rs" = "c0539e1457ed4133", "ratect-core/src/expressions.rs" = "adc88736e829ea7b", "ratect-core/src/git_include.rs" = "1aa5717f7451484f", "ratect-core/src/image_reference.rs" = "1218fdb8352074a8", "ratect-core/src/include_trust.rs" = "50c5ced25f3b1a90", "ratect-core/src/panic_hook.rs" = "1cafb96c9bd654b0", "ratect-core/src/registry_auth.rs" = "b4f35ec291651338", "ratect-core/src/resource_names.rs" = "01b38bade831cda5", "ratect-core/src/run_lock.rs" = "fc32ea166bcf0a14", "ratect-core/src/schema.rs" = "57f5ceb73f085de1", "ratect-core/src/service_instances.rs" = "c4ecaba2a930521b", "ratect-core/src/ssh_agent.rs" = "cd4befee9f2c4d8b", "ratect-core/src/ui.rs" = "3ffc84bcb3bd3eaa", "ratect-core/src/written_for.rs" = "9f69f30a00185f2b", "ratect-core/src/yaml.rs" = "79b5a43de9add637", "ratect/src/main.rs" = "196ff8cf1312a81f" }
+subjects = { "NOTICE" = "5438c04db2cde5e5", "decisions/0001-two-binaries.md" = "488c1f45582e5ed3", "decisions/0002-runtime-ownership-labels.md" = "c6ecf48326d11605", "decisions/0003-ratect-native-config-format.md" = "6ff871de354b4fd0", "decisions/0005-build-ssh-keyring-placement.md" = "1731835384b5aef7", "decisions/0011-container-identity.md" = "cca22d618942f0f6", "decisions/0015-native-project-records-its-written-for-version.md" = "34fe311ac30c1968", "decisions/0025-task-run-lock.md" = "5b9039361a52d57c", "decisions/0026-service-instances.md" = "b2344096d5bda05b", "dockerignore/src/lib.rs" = "5a65d0781c2da9e9", "dockerignore/src/pattern.rs" = "0857415a84f191ef", "docs/captures/doctor.ansi" = "233c1ab50cc7e71f", "docs/how-it-works.md" = "893a5840df601d71", "docs/includes.md" = "7327593788ec3ba8", "docs/ratect-cli.md" = "0069b8d8f7fad8dd", "docs/ratect-compat-cli.md" = "38f473844c48ef26", "docs/ratect-compat-config-reference.md" = "bdf423440bf31771", "docs/ratect-config-reference.md" = "2d05fa7c66111656", "ratect-compat/src/main.rs" = "557c001313210eba", "ratect-compat/tests/fixtures/include.yml" = "3988a20460e08993", "ratect-core/src/container_spec.rs" = "a98f877b6456804e", "ratect-core/src/convert.rs" = "cf9c6752d1f95ef7", "ratect-core/src/daemon_class.rs" = "b79e527bce59c07e", "ratect-core/src/diagnostics.rs" = "c43133b202f1d054", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/docker/build_output.rs" = "0c1d2a00706baa7d", "ratect-core/src/docker/connection.rs" = "4567edb76b00a787", "ratect-core/src/docker/stdin.rs" = "1b9a7f2f9987d8fd", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/engine/services.rs" = "9919408711d7dad7", "ratect-core/src/exit_code.rs" = "c0539e1457ed4133", "ratect-core/src/expressions.rs" = "adc88736e829ea7b", "ratect-core/src/git_include.rs" = "1aa5717f7451484f", "ratect-core/src/image_reference.rs" = "1218fdb8352074a8", "ratect-core/src/include_trust.rs" = "50c5ced25f3b1a90", "ratect-core/src/panic_hook.rs" = "1cafb96c9bd654b0", "ratect-core/src/registry_auth.rs" = "b4f35ec291651338", "ratect-core/src/resource_names.rs" = "01b38bade831cda5", "ratect-core/src/run_lock.rs" = "fc32ea166bcf0a14", "ratect-core/src/schema.rs" = "57f5ceb73f085de1", "ratect-core/src/service_instances.rs" = "c4ecaba2a930521b", "ratect-core/src/ssh_agent.rs" = "cd4befee9f2c4d8b", "ratect-core/src/ui.rs" = "3ffc84bcb3bd3eaa", "ratect-core/src/written_for.rs" = "9f69f30a00185f2b", "ratect-core/src/yaml.rs" = "79b5a43de9add637", "ratect/src/main.rs" = "196ff8cf1312a81f" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -2823,11 +2823,10 @@ file = "README.md"
 mode = "stale-claims"
 unit = "caf9f906b16a91cb"
 copies = 1
-note = "The list matches docs/SUMMARY.md group for group and page for page, and every link resolves. Not checked: that the docs are self-contained, and the published URL."
-by = "claims:reading-agent (claude-opus-5-5)"
+note = "Read the Documentation section: every linked page exists under docs/, and the list mirrors docs/SUMMARY.md group for group. Not checked: the published site URL."
+by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { "docs/comparison.md" = "0eb7bb383099fed1", "docs/connecting-to-docker.md" = "3c5685291bc57cfa", "docs/dependency-readiness.md" = "f603facc4dc1e845", "docs/faq.md" = "ab4df46c434b0e66", "docs/file-ownership.md" = "a0b4bff25d0273bd", "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/how-it-works.md" = "893a5840df601d71", "docs/includes.md" = "7327593788ec3ba8", "docs/index.md" = "44c68e79c054a6cf", "docs/installation.md" = "f090088ec7661efd", "docs/interactive-mode.md" = "62237e88d0ab158d", "docs/migrating-batect-project.md" = "e32ecb9a4e1c930a", "docs/output-styles.md" = "33fdc473c1c72309", "docs/proxies.md" = "b11bfa8c414314de", "docs/ratect-cli.md" = "0069b8d8f7fad8dd", "docs/ratect-compat-cli.md" = "38f473844c48ef26", "docs/ratect-compat-config-reference.md" = "bdf423440bf31771", "docs/ratect-config-reference.md" = "b5a4fc12f1f5018c", "docs/reusable-building-blocks.md" = "8f231568722de8b7", "docs/task-lifecycle.md" = "997c855099b026a7", "docs/troubleshooting.md" = "c8e426c4c33360b1", "docs/using-ratect-with.md" = "f67a23d7dbfe7a27", "docs/worked-examples.md" = "e78371101742f5a7" }
+subjects = { "docs/comparison.md" = "0eb7bb383099fed1", "docs/connecting-to-docker.md" = "3c5685291bc57cfa", "docs/dependency-readiness.md" = "f603facc4dc1e845", "docs/faq.md" = "ab4df46c434b0e66", "docs/file-ownership.md" = "a0b4bff25d0273bd", "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/how-it-works.md" = "893a5840df601d71", "docs/includes.md" = "7327593788ec3ba8", "docs/index.md" = "44c68e79c054a6cf", "docs/installation.md" = "f090088ec7661efd", "docs/interactive-mode.md" = "62237e88d0ab158d", "docs/migrating-batect-project.md" = "e32ecb9a4e1c930a", "docs/output-styles.md" = "33fdc473c1c72309", "docs/proxies.md" = "b11bfa8c414314de", "docs/ratect-cli.md" = "0069b8d8f7fad8dd", "docs/ratect-compat-cli.md" = "38f473844c48ef26", "docs/ratect-compat-config-reference.md" = "bdf423440bf31771", "docs/ratect-config-reference.md" = "2d05fa7c66111656", "docs/reusable-building-blocks.md" = "8f231568722de8b7", "docs/task-lifecycle.md" = "997c855099b026a7", "docs/troubleshooting.md" = "c8e426c4c33360b1", "docs/using-ratect-with.md" = "f67a23d7dbfe7a27", "docs/worked-examples.md" = "e78371101742f5a7" }
 
 [[mark]]
 file = "README.md"
@@ -3738,31 +3737,30 @@ file = "agents/docs.md"
 mode = "stale-claims"
 unit = "01b8016fdce455c4"
 copies = 1
-note = "Read Ownership in full against the model pages it cites (ratect-config-reference's field table, includes.md, getting-started.md, faq.md, reusable-building-blocks.md, installation.md, comparison.md, task-lifecycle.md, dependency-readiness.md, using-ratect-with.md) and tools/check-readme-docs-list.py with ci.yml's Tools Tests: all six rules and the README mirror hold. Not checked: the #158 audit comment."
+note = "Read Ownership against its model pages (the native reference's Field reference table still links each field, with only native-only qualifiers), includes.md, getting-started.md, faq.md, reusable-building-blocks.md, installation.md, comparison.md, task-lifecycle.md, dependency-readiness.md, using-ratect-with.md, and check-readme-docs-list.py: all six rules and the README mirror hold. Not checked: the #158 audit comment. Re-marked after the rebase onto #976, whose CHANGELOG.md bullet bears on none of it."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35", "ROADMAP.md" = "25955ca943036063", "decisions/0001-two-binaries.md" = "488c1f45582e5ed3", "decisions/0004-git-include-host-path-trust.md" = "3959f8c321ae3d2d", "decisions/0010-release-binary-distribution.md" = "0ec24c8a1226ce64", "docs/SUMMARY.md" = "7da083d464908433", "docs/comparison.md" = "0eb7bb383099fed1", "docs/dependency-readiness.md" = "f603facc4dc1e845", "docs/faq.md" = "ab4df46c434b0e66", "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/includes.md" = "7327593788ec3ba8", "docs/installation.md" = "f090088ec7661efd", "docs/ratect-config-reference.md" = "b5a4fc12f1f5018c", "docs/ratect-config-reference.md#field-reference" = "ee1c9a7a72561f02", "docs/reusable-building-blocks.md" = "8f231568722de8b7", "docs/task-lifecycle.md" = "997c855099b026a7", "docs/using-ratect-with.md" = "f67a23d7dbfe7a27", "tools/check-readme-docs-list.py" = "ad94f1bb9f2d89b9" }
+subjects = { "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35", "ROADMAP.md" = "25955ca943036063", "decisions/0001-two-binaries.md" = "488c1f45582e5ed3", "decisions/0004-git-include-host-path-trust.md" = "3959f8c321ae3d2d", "decisions/0010-release-binary-distribution.md" = "0ec24c8a1226ce64", "docs/SUMMARY.md" = "7da083d464908433", "docs/comparison.md" = "0eb7bb383099fed1", "docs/dependency-readiness.md" = "f603facc4dc1e845", "docs/faq.md" = "ab4df46c434b0e66", "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/includes.md" = "7327593788ec3ba8", "docs/installation.md" = "f090088ec7661efd", "docs/ratect-config-reference.md" = "2d05fa7c66111656", "docs/ratect-config-reference.md#field-reference" = "2d400ff66bb3acee", "docs/reusable-building-blocks.md" = "8f231568722de8b7", "docs/task-lifecycle.md" = "997c855099b026a7", "docs/using-ratect-with.md" = "f67a23d7dbfe7a27", "tools/check-readme-docs-list.py" = "ad94f1bb9f2d89b9" }
 
 [[mark]]
 file = "agents/docs.md"
 mode = "stale-claims"
 unit = "25e8a1870e46a028"
 copies = 1
-note = "The native reference defers to the compat one (29 links), its \"applies, with the same meaning\" sentence and the Where the semantics differ table exist, and the compat reference carries the markers. Not checked: that 0.25.0's image-source validation was the first divergence (history)."
-by = "claims:reading-agent (claude-opus-5-5)"
+note = "Re-read after the native reference's intro change: ratect-config-reference.md still defers field semantics to the compat reference (intro, and Field reference's \"applies, with the same meaning except where Where the semantics differ says otherwise\" at about l.1201), still links into it from about 30 places, and the Where the semantics differ table and the compat-end markers exist. Not checked: the 0.25.0 first-divergence history."
+by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { "docs/ratect-compat-config-reference.md" = "bdf423440bf31771", "docs/ratect-config-reference.md" = "b5a4fc12f1f5018c" }
+subjects = { "docs/ratect-compat-config-reference.md" = "bdf423440bf31771", "docs/ratect-config-reference.md" = "2d05fa7c66111656" }
 
 [[mark]]
 file = "agents/docs.md"
 mode = "stale-claims"
 unit = "53f9fac61c746451"
 copies = 1
-note = "Read against getting-started.md, output-styles.md, the native reference and capture-output.py: the three example kinds, the six rules and the captured-so-far list hold, output-styles' simple/quiet/all being one journey-test run in examples/full-stack, now recaptured on node:26, postgres:19 and redis:8. mdbook-ansi.py was read only as far as its docstring."
-by = "claims:reading-agent (claude-opus-5-5)"
+note = "Read the section against book.toml, output-styles.md, capture-output.py, mdbook-ansi.py and the pages it names: the three kinds of example, rules 2-6 and the captured-so-far list hold. Not checked: that every output block carries provenance (not every block read), the CI job's behaviour, and the #158/#161 provenance."
+by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { "book.toml" = "5be1237a684817bc", "docs/demo.cast" = "dea031efbde9ac70", "docs/file-ownership.md" = "a0b4bff25d0273bd", "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/migrating-batect-project.md" = "e32ecb9a4e1c930a", "docs/output-styles.md" = "33fdc473c1c72309", "docs/ratect-cli.md" = "0069b8d8f7fad8dd", "docs/ratect-config-reference.md" = "b5a4fc12f1f5018c", "docs/worked-examples.md" = "e78371101742f5a7", "tools/capture-output.py" = "90b2416bf81dab8d", "tools/mdbook-ansi.css" = "47064c78584b2e76", "tools/mdbook-ansi.py" = "044487bde4ba7725" }
+subjects = { "book.toml" = "5be1237a684817bc", "docs/demo.cast" = "dea031efbde9ac70", "docs/file-ownership.md" = "a0b4bff25d0273bd", "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/migrating-batect-project.md" = "e32ecb9a4e1c930a", "docs/output-styles.md" = "33fdc473c1c72309", "docs/ratect-cli.md" = "0069b8d8f7fad8dd", "docs/ratect-config-reference.md" = "2d05fa7c66111656", "docs/worked-examples.md" = "e78371101742f5a7", "tools/capture-output.py" = "90b2416bf81dab8d", "tools/mdbook-ansi.css" = "47064c78584b2e76", "tools/mdbook-ansi.py" = "044487bde4ba7725" }
 
 [[mark]]
 file = "agents/docs.md"
@@ -5912,11 +5910,10 @@ file = "decisions/0011-container-identity.md"
 mode = "stale-claims"
 unit = "de00163e80311042"
 copies = 1
-note = "The accepted-edge bullets agree with the native reference's identity, user and daemon sections and the doctor capture. Not checked: the #107/#225/#226 and 0.10.0 sentence (history), schema regeneration, and the daemon-class and identity code itself. The image bump touches none of it."
-by = "claims:reading-agent (claude-opus-5-5)"
+note = "Read Consequences against user.rs (grep), identity.rs:1-200, the native reference's user/group/groups and identity sections and doctor.ansi: the dual identity paths, the reference's four fields, the home-field edge, the working_directory/tmpfs/entrypoint edges and the Docker Desktop on Linux classification hold. Not checked: the probed fresh-cache-volume owner edge and the remote-daemon pre-creation skip."
+by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { "docs/captures/doctor.ansi" = "233c1ab50cc7e71f", "docs/ratect-config-reference.md" = "b5a4fc12f1f5018c", "ratect-compat/tests/fixtures/tmpfs.yml" = "600721b2e9076c63" }
+subjects = { "docs/captures/doctor.ansi" = "233c1ab50cc7e71f", "docs/ratect-config-reference.md" = "2d05fa7c66111656", "ratect-compat/tests/fixtures/tmpfs.yml" = "600721b2e9076c63" }
 
 [[mark]]
 file = "decisions/0012-native-task-container-has-no-readiness-gate.md"
@@ -6095,9 +6092,10 @@ file = "decisions/0015-native-project-records-its-written-for-version.md"
 mode = "stale-claims"
 unit = "86ae35d58a6aa3b5"
 copies = 1
-note = "BreakingChange fields; the two 0.13.0 CHANGELOG ratect.toml entries match the two 0.13.0 rows"
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "CHANGELOG.md" = "b1b1fcfacb4e76414fbe61ec6d0f2247a2d3d707", "docs/ratect-config-reference.md#where-the-semantics-differ" = "6a5deb32604f6a3a" }
+note = "Read the Decision against the native reference and main_tests.rs: native-only, the table following the file (Where the semantics differ, anchor intact), the top-level major/minor field, 0.3.0 default, two refusals, the amended YAML-root rule and the tagged-entry test hold. \"Only the root may set it\" and the per-row CHANGELOG entry are superseded per the Status; the validate/doctor suggestion is retired. Not checked: the #462 row. Re-marked after the rebase onto #976, whose CHANGELOG.md bullet bears on none of it."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = { "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35", "docs/ratect-config-reference.md#where-the-semantics-differ" = "ceff2683162336b4" }
 
 [[mark]]
 file = "decisions/0016-exit-codes.md"
@@ -18280,10 +18278,11 @@ subjects = { "schema/batect-config.schema.json" = "19c8a4ec25eef8cd" }
 [[mark]]
 file = "docs/ratect-config-reference.md"
 mode = "claim-words-about-elsewhere"
-unit = "02f09da8b7984ff0"
+unit = "0e2f6a86f3a82663"
 copies = 1
-note = "Read make_native and the Field reference table: same containers and tasks, native additions marked, identity in place of run_as_current_user; ran a TOML using the field and it is refused"
-by = "Claude Code agent, approved by Kevin Rogers"
+note = "The Configuration Reference link is docs/ratect-compat-config-reference.md, which documents the same containers, tasks and fields (its Container and Task sections); the native page's Field reference links into it field by field."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]
@@ -18292,15 +18291,6 @@ mode = "claim-words-about-elsewhere"
 unit = "21a34138f769ff48"
 copies = 1
 note = "Ran `ratect config validate` with no daemon involvement: it reports a task lacking run/prerequisites and \"The container 'a' has a cyclic 'extends': a -> b -> a\" as problems, exit 1."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = {}
-
-[[mark]]
-file = "docs/ratect-config-reference.md"
-mode = "claim-words-about-elsewhere"
-unit = "236df344b028f948"
-copies = 1
-note = "Table beneath read: home_directory rows removed, run_as_current_user row added; image and string-form volumes are the two remaining expression rows"
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = {}
 
@@ -18427,15 +18417,6 @@ mode = "claim-words-counts"
 unit = "0fa7d54af786b2df"
 copies = 1
 note = "Checked against config.rs's merge loop: a group in two files bails with 'defined in multiple files'."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = {}
-
-[[mark]]
-file = "docs/ratect-config-reference.md"
-mode = "claim-words-counts"
-unit = "236df344b028f948"
-copies = 1
-note = "Table beneath read: home_directory rows removed, run_as_current_user row added; image and string-form volumes are the two remaining expression rows"
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = {}
 
@@ -18622,19 +18603,20 @@ subjects = {}
 [[mark]]
 file = "docs/ratect-config-reference.md"
 mode = "claim-words-totalising"
-unit = "02f09da8b7984ff0"
+unit = "06181553f185ad5a"
 copies = 1
-note = "Read make_native and the Field reference table: same containers and tasks, native additions marked, identity in place of run_as_current_user; ran a TOML using the field and it is refused"
+note = "Probed on Docker 29.9.3 rootless and userns-remap (#237): id-guest matched user-guest result for result on both daemons; identity::image_user_warning posts it."
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = {}
 
 [[mark]]
 file = "docs/ratect-config-reference.md"
 mode = "claim-words-totalising"
-unit = "06181553f185ad5a"
+unit = "0e2f6a86f3a82663"
 copies = 1
-note = "Probed on Docker 29.9.3 rootless and userns-remap (#237): id-guest matched user-guest result for result on both daemons; identity::image_user_warning posts it."
-by = "Claude Code agent, approved by Kevin Rogers"
+note = "The same schema as the compat reference: both formats parse into one model (config.rs:15-28); the native additions, ratect.local.toml, removed YAML-isms and identity are named in the same sentence and each has its own section on the page."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]
@@ -18670,15 +18652,6 @@ mode = "claim-words-totalising"
 unit = "1d0742a72bf9abdb"
 copies = 1
 note = "Checked against bring_up_service: only member ids feed watch_members and select_exit_code; others get the dependency-exit watcher."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = {}
-
-[[mark]]
-file = "docs/ratect-config-reference.md"
-mode = "claim-words-totalising"
-unit = "236df344b028f948"
-copies = 1
-note = "Table beneath read: home_directory rows removed, run_as_current_user row added; image and string-form volumes are the two remaining expression rows"
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = {}
 
@@ -20374,6 +20347,16 @@ unit = "aa0fb43b7eef961f-2d44d9a8008cf774"
 copies = 1
 note = "Only a phrase is shared, with a deleted engine.rs cleanup comment. ungated_task_container_checks (diagnostics.rs:555-597) emits UngatedTaskContainer for a run.container that has a health_check or non-empty setup_commands. task_container_readiness_gate(Native) = false (engine.rs:1363-1367)."
 by = "Claude Code agent, approved by Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "ratect-core/src/diagnostics.rs"
+mode = "restatement-ngram"
+unit = "aa0fb43b7eef961f-5a04d2da2916ebe3"
+copies = 1
+note = "The doc comment's \"a task's own container has\" no readiness gate in the native format still holds: the native reference's table row says a task's own container's health_check and setup_commands are inert (dependency-readiness.md#the-tasks-own-container). The deleted group list restated the row; the row stays."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]
