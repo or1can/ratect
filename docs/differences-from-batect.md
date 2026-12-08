@@ -147,8 +147,9 @@ Ratect checks a config when the file loads, and the report is its own:
   `<repo>@<ref>: 1.yml` or `1.yml from <repo>@<ref>`.
 - **A check made once the file has parsed names what it's about** — the
   container or task — rather than giving Batect's YAML path, line and column.
-- **An error raised while the file is parsed gives its line, column and YAML
-  path in Ratect's own layout** — `deserialization error at line 8, column 23:
+- **An error raised while the file is parsed is in Ratect's own layouts.**
+  One about a field or its value gives its line, column and YAML path —
+  `deserialization error at line 8, column 23:
   containers.build-env.not_a_real_field: unknown field: not_a_real_field`,
   under the `Failed to parse config file "<path>"` line of the cause chain
   below — where Batect prints `<file> (at <path> on line L, column C):

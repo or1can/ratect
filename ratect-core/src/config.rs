@@ -41,13 +41,14 @@
 //! and both applying to *either* format's YAML: a top-level key starting with `.`
 //! is an **extension** (it exists only to hold a YAML anchor and is skipped
 //! before the schema sees it — `parse_yaml_config_file` reads the file straight
-//! into `ConfigFile` through a key filter, so every error keeps its line, column
-//! and path, and the parser has resolved anchors before any key is skipped), and
-//! a **leading `~`** in a host path expands to the home
-//! directory (component-wise, matching Batect's `PathResolver.resolveHomeDir`, so
-//! `~user/…` stays literal). `task_names_for_completion` is a deliberate
-//! *non*-load for shell completion: names only, follows local and
-//! already-cached-git includes, never clones or errors.
+//! into `ConfigFile` through a key filter, so every error the deserializer
+//! raises keeps its line, column and path, and the parser has resolved
+//! anchors before any key is skipped), and a **leading `~`** in a host path
+//! expands to the home directory (component-wise, matching Batect's
+//! `PathResolver.resolveHomeDir`, so `~user/…` stays literal).
+//! `task_names_for_completion` is a deliberate *non*-load for shell
+//! completion: names only, follows local and already-cached-git includes,
+//! never clones or errors.
 //! `Config::load_from_file` parses the root file and resolves
 //! `include` (local files and Git bundles — see
 //! [Includes](https://github.com/or1can/ratect/blob/main/docs/includes.md)), merging every loaded
@@ -4101,14 +4102,14 @@ const EXTENSION_KEY_PREFIX: char = '.';
 /// Deserialized straight from the text, through [`ExtensibleConfigFile`],
 /// rather than text to [`noyalib::Value`] and `Value` to [`ConfigFile`] with
 /// the extension keys removed in between: only the direct path gives every
-/// error its line, column and YAML path, since the spans belong to the
-/// text and a `Value` has none (#415). The parser resolves anchors, aliases
-/// and merge keys before the deserializer sees a single entry, so by the
-/// time an extension entry is skipped its content has already been inlined
-/// everywhere it was aliased — which is exactly what makes skipping it
-/// safe. Only *top-level* keys are considered, matching kaml, so a
-/// `.`-prefixed key nested anywhere else still reaches the schema (and is
-/// still rejected if it isn't a real field).
+/// error the deserializer raises its line, column and YAML path, since the
+/// spans belong to the text and a `Value` has none (#415). The parser
+/// resolves anchors, aliases and merge keys before the deserializer sees a
+/// single entry, so by the time an extension entry is skipped its content
+/// has already been inlined everywhere it was aliased — which is exactly
+/// what makes skipping it safe. Only *top-level* keys are considered,
+/// matching kaml, so a `.`-prefixed key nested anywhere else still reaches
+/// the schema (and is still rejected if it isn't a real field).
 ///
 /// A file holding no YAML document, or only null ones (`---`, `~`) — empty,
 /// whitespace or comments — is refused, as Batect refuses it, root or

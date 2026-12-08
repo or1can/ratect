@@ -1357,10 +1357,10 @@ fn yaml_config_file_error(yaml: &str) -> String {
     message
 }
 
-/// Every error raised while deserializing a YAML config file says where
+/// Every error the deserializer raises for a YAML config file says where
 /// the bad value is — its line, column and YAML path in the file as
-/// written (#415). The cases below are the error kinds the loader raises:
-/// a custom validation (a port range), a type mismatch, a scalar-only
+/// written (#415). The cases below are the error kinds the deserializer
+/// raises: a custom validation (a port range), a type mismatch, a scalar-only
 /// map's null, an unknown field (at the top level, in a derived struct, in
 /// a hand-written visitor's mapping) and a missing field. An unknown
 /// field's location is its entry's — the column is the value's — and its
