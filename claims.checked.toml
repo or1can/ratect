@@ -1085,11 +1085,11 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "2f519634b0b93218"
 copies = 1
-note = "Read guidelines 1-16 against decisions/0028, .claude/settings.json and .github/workflows/ci.yml: guideline 16's classes (0028 Decision 3), the settings.json ask/deny lists and the unfiltered-check hook hold, and ci.yml runs the jobs guidelines 6, 8 and 12 name (Rustdoc running check-doc-links.py, Windows Check, Tools Tests, Release Pipeline Config, Worked Examples). Not checked: the verify-marker output, the GitHub ruleset and squash settings, and issue citations. Re-marked after the rebase onto #976, whose CHANGELOG.md bullet bears on none of it."
+note = "Read guidelines 1-16 against decisions/0028, .claude/settings.json, .github/workflows/ci.yml and decisions/README.md: guideline 14 still defers to decisions/README.md for the full ADR convention, which this commit extends with the Corrected since form; guideline 16's classes, settings.json's ask/deny lists and ci.yml's named jobs hold. Not checked: the verify-marker output, the GitHub ruleset and squash settings, and issue citations. Re-marked after the rebase onto #976, whose CHANGELOG.md bullet bears on none of it."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { ".claude/hooks/unfiltered-check-output.py" = "2669bb63e517912b", ".claude/settings.json" = "3f20d7b22c49c17e", ".github/workflows/ci.yml" = "6f0b996318920526", ".github/workflows/release.yml" = "b6792a8571c0bd61", "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35", "CONTRIBUTING.md" = "6358148c87e0d64d", "ROADMAP.md" = "25955ca943036063", "agents/releasing.md" = "f4bbda4dc76cc0b1", "agents/review-brief.md" = "b001a5ef04a01887", "decisions/0001-two-binaries.md#consequences" = "8eba7eb5478a489d", "decisions/0008-tracking-release-scope-with-github-issues.md" = "c0ca83a9e98e7a0a", "decisions/0010-release-binary-distribution.md" = "0ec24c8a1226ce64", "decisions/0015-native-project-records-its-written-for-version.md" = "34fe311ac30c1968", "decisions/0017-output-streams-and-styles.md" = "7f8603dfa9e1662c", "decisions/0028-design-and-implementation-review.md" = "888710d1051bf407", "decisions/README.md" = "d60c5818ead7728c", "docs/worked-examples.md" = "e78371101742f5a7", "ratect-compat/tests/fixtures/smoke.yml" = "3beca31cc4731323", "ratect-core/src/config.rs" = "2bc4fb4833109611", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/ui.rs" = "3ffc84bcb3bd3eaa", "tools/changelog-section.py" = "45082c17a3944098", "tools/check-doc-links.py" = "bd4bfeb573196e1f", "tools/check-windows-build.py" = "f595fdaa44a0a1d8", "tools/test_python_minimum.py" = "59f30e135461f62a" }
+subjects = { ".claude/hooks/unfiltered-check-output.py" = "2669bb63e517912b", ".claude/settings.json" = "3f20d7b22c49c17e", ".github/workflows/ci.yml" = "6f0b996318920526", ".github/workflows/release.yml" = "b6792a8571c0bd61", "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35", "CONTRIBUTING.md" = "6358148c87e0d64d", "ROADMAP.md" = "25955ca943036063", "agents/releasing.md" = "f4bbda4dc76cc0b1", "agents/review-brief.md" = "b001a5ef04a01887", "decisions/0001-two-binaries.md#consequences" = "8eba7eb5478a489d", "decisions/0008-tracking-release-scope-with-github-issues.md" = "c0ca83a9e98e7a0a", "decisions/0010-release-binary-distribution.md" = "0ec24c8a1226ce64", "decisions/0015-native-project-records-its-written-for-version.md" = "34fe311ac30c1968", "decisions/0017-output-streams-and-styles.md" = "7f8603dfa9e1662c", "decisions/0028-design-and-implementation-review.md" = "888710d1051bf407", "decisions/README.md" = "c1f01f1ce46bd76a", "docs/worked-examples.md" = "e78371101742f5a7", "ratect-compat/tests/fixtures/smoke.yml" = "3beca31cc4731323", "ratect-core/src/config.rs" = "2bc4fb4833109611", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/ui.rs" = "3ffc84bcb3bd3eaa", "tools/changelog-section.py" = "45082c17a3944098", "tools/check-doc-links.py" = "bd4bfeb573196e1f", "tools/check-windows-build.py" = "f595fdaa44a0a1d8", "tools/test_python_minimum.py" = "59f30e135461f62a" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -2721,10 +2721,10 @@ file = "CONTEXT.md"
 mode = "stale-claims"
 unit = "57e50172f28da1e8"
 copies = 1
-note = "intro links resolve; the Caches section checked against 0027 Decision 4, which covers removal renaming aside; other sections not read"
-by = "Claude Code agent, approved by Kevin Rogers"
-extent = "partial"
-subjects = { "decisions/README.md" = "32a25605b975c31b" }
+note = "Read the opening section: CONTEXT.md defines the domain's terms and the review-process terms in its last section, and sends rationale to decisions/ (README.md, which this commit extends) and how-to to docs/."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = { "decisions/README.md" = "c1f01f1ce46bd76a" }
 
 [[mark]]
 file = "CONTEXT.md"
@@ -3777,9 +3777,10 @@ file = "agents/docs.md"
 mode = "stale-claims"
 unit = "dab39bc0f67f4b49"
 copies = 1
-note = "Whole section re-read: decisions/README.md's only change here is 0028's index row; the section's description of decisions/ and CONTEXT.md still holds, CONTEXT.md's intro now naming its review-process section."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "decisions/README.md" = "d60c5818ead7728c" }
+note = "Read Around docs/ after this commit: decisions/README.md still states the ADR convention (now also how a shipped record is corrected), guideline 14 says when to write one, CONTEXT.md is the root glossary, and decisions/ is not docs/adr/ for the reasons given."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = { "decisions/README.md" = "c1f01f1ce46bd76a" }
 
 [[mark]]
 file = "agents/docs.md"
@@ -3814,10 +3815,10 @@ file = "agents/domain.md"
 mode = "stale-claims"
 unit = "57c8e234debc95bb"
 copies = 1
-note = "Re-read after this commit's CHANGELOG.md edit: one root CONTEXT.md, dockerignore outside its domain, decisions/README.md for the ADR convention and agents/docs.md:188-192 for why decisions/ is not docs/adr/ all hold; the CHANGELOG.md edit is a new Unreleased entry and leaves the append-only released sections as they were. Not checked: /domain-modeling creating the files lazily (external plugin)."
+note = "Re-read after this commit: one root CONTEXT.md, dockerignore outside its domain, decisions/README.md explaining the ADR convention, and agents/docs.md explaining why decisions/ is not docs/adr/ all hold. Not checked: /domain-modeling creating the files lazily (external plugin). Re-marked after the rebase onto #976, whose CHANGELOG.md bullet and agents/docs.md line about CHANGELOG.md's audience bear on none of it."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35", "agents/docs.md" = "df26afcc1c975abd", "decisions/README.md" = "d60c5818ead7728c" }
+subjects = { "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35", "agents/docs.md" = "df26afcc1c975abd", "decisions/README.md" = "c1f01f1ce46bd76a" }
 
 [[mark]]
 file = "agents/domain.md"
@@ -11293,10 +11294,11 @@ file = "decisions/0025-task-run-lock.md"
 mode = "stale-claims"
 unit = "0e63b8325001c2fb"
 copies = 1
-note = "Read the section's opening, which cites decisions/README.md's refinement rule; this change only adds 0028's index row there and touches no docker.rs."
-by = "Claude Code agent, approved by Kevin Rogers"
+note = "Read the section's opening against decisions/README.md: a planned record still takes refinements found while building it (the README's -dev refinement paragraph, unchanged by this commit's added paragraph). The probe results in the bullets below rest on real-daemon runs and were not re-run."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { "decisions/README.md" = "d60c5818ead7728c", "docs/captures/doctor.ansi" = "233c1ab50cc7e71f", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a" }
+subjects = { "decisions/README.md" = "c1f01f1ce46bd76a", "docs/captures/doctor.ansi" = "233c1ab50cc7e71f", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a" }
 
 [[mark]]
 file = "decisions/0025-task-run-lock.md"
@@ -13111,6 +13113,16 @@ copies = 1
 note = "Read Decision 2 against agents/issue-tracker.md after #927 removed its interim paragraph: it still tells the skills this repo can't edit that the record outranks the brief, and what to hand their subagents."
 by = "Claude Code agent"
 subjects = { "agents/issue-tracker.md" = "0d9149df2f5cdc42" }
+
+[[mark]]
+file = "decisions/README.md"
+mode = "claim-words-about-elsewhere"
+unit = "5add77e4f228c5f6"
+copies = 1
+note = "The paragraph's example holds: decisions/0023-git-include-entry-lock.md's Status carries \"Corrected since (found 2026-11-12 by the spike in ...\" while its decision stands; 0003, 0005, 0007 and 0010 carry the same form, and 0006 an older \"Corrected:\"."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
 
 [[mark]]
 file = "decisions/README.md"
