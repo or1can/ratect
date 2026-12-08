@@ -94,13 +94,13 @@
       // Renovate makes these updates with `cargo update --precise`, which
       // can also move unrelated crates onto an older windows-sys already in
       // Cargo.lock (a clap update does). The pull request's note says why
-      // that needs nothing done.
+      // that needs nothing beyond a green Windows Check.
       "description": "Group Rust updates that change only Cargo.lock.",
       "matchManagers": ["cargo"],
       "matchJsonata": ["isLockfileUpdate = true"],
       "groupName": "Rust in-range crates",
       "prBodyNotes": [
-        "A crate in the Cargo.lock diff whose only change is its `windows-sys` version was moved by `cargo update --precise`, onto a version the lock already held. It needs nothing done: no release target is Windows, and the move adds no `windows-sys` version to the lock."
+        "Wait for the Windows Check before merging: it is the only job that compiles the Windows build, and it isn't required. A `windows-sys` change in the Cargo.lock diff needs nothing more, since no release target is Windows."
       ]
     },
     {
