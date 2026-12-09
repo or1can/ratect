@@ -5964,6 +5964,26 @@ subjects = { "CHANGELOG.md" = "8e096c328bd513dabe9eb631195af67ba281b095" }
 
 [[mark]]
 file = "decisions/0014-config-checked-at-load-evaluated-per-task.md"
+mode = "claim-words-counts"
+unit = "5ecaefceb95a9653"
+copies = 1
+note = "No count here: \"several load-time errors\" is the Consequences bullet's own case, two or more faults in one config, which the probe above covers."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "decisions/0014-config-checked-at-load-evaluated-per-task.md"
+mode = "claim-words-totalising"
+unit = "5ecaefceb95a9653"
+copies = 1
+note = "\"isn't always the first declared\" probed with ratect config validate: container a, declared first, with network_mode = \"host\" and ports, and container b with dns = [\"not-an-ip\"] reports b (validate_dns_servers at config.rs:6514 runs before validate_network_modes at 6580); each alone reports itself."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "decisions/0014-config-checked-at-load-evaluated-per-task.md"
 mode = "restatement-ngram"
 unit = "3ba7398a349fccaf-77450902f4fb21f3"
 copies = 1
@@ -15306,11 +15326,10 @@ file = "docs/how-it-works.md"
 mode = "stale-claims"
 unit = "a79f54158176959a"
 copies = 1
-note = "Read section 2: the loaders, LoadedProject::evaluate, resolve_volumes via cache.rs and every link anchor exist. Not checked: the Git boundary check, the evaluated fields, host-path resolution order, load-time checks and extends semantics. The section says nothing about parse-error locations."
+note = "Read section 2 against 0014 after this commit's Status correction: it cites 0014 only for the load/evaluate split, which stands, and says nothing about which of several errors is reported. Not checked: the evaluated-field list, host-path resolution order and the Git boundary check."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { "decisions/0014-config-checked-at-load-evaluated-per-task.md" = "186e0b75044a03f2", "ratect-core/src/cache.rs" = "139da432ed9c8f74", "ratect-core/src/config.rs" = "2bc4fb4833109611", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/git_include.rs" = "1aa5717f7451484f" }
+subjects = { "decisions/0014-config-checked-at-load-evaluated-per-task.md" = "9d12fbdfd33b8aeb", "ratect-core/src/cache.rs" = "139da432ed9c8f74", "ratect-core/src/config.rs" = "2bc4fb4833109611", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/git_include.rs" = "1aa5717f7451484f" }
 
 [[mark]]
 file = "docs/how-it-works.md"
