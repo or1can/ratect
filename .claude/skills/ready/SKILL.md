@@ -253,8 +253,9 @@ Once the call has ended done, the `fixup!` commits are **folded**, onto
 the unchanged base B, before any rebase onto a newer `origin/main`: note
 `HEAD`'s SHA, run `GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash <B>`,
 and check `git diff <noted SHA> HEAD` is empty; or run `fold-approvals`,
-and check that diff changes only `by` and `review` lines in
-`claims.checked.toml`. That diff checks the last commit's tree only, and a
+and check that diff changes only approval lines in
+`claims.checked.toml`: each approved entry loses `review = "pending"` and has
+`approved_by` written, its `by` unchanged. That diff checks the last commit's tree only, and a
 fix folded into an earlier commit can use something only a later one
 adds, so after every fold, also check that every commit in B..HEAD builds
 and passes its tests, as guideline 13 says. If one doesn't, put the branch
