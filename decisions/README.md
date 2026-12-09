@@ -64,6 +64,13 @@ with the record ahead of the code ([AGENTS.md](../AGENTS.md) guideline 8
 closes every Milestone issue first). [0016](0016-exit-codes.md) is the first
 record refined this way.
 
+A shipped record whose text is found to be false, while its decision
+stands, is corrected in its Status rather than edited where it is wrong:
+a `Corrected since (<the issue, or what found it>):` paragraph says what
+changed and what holds now, and the body stays as written. A correction
+that changes the decision is a supersession instead.
+[0023](0023-git-include-entry-lock.md) is an example.
+
 ## Index
 
 | # | Decision | Status |

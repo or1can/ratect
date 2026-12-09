@@ -3,17 +3,19 @@
 This documents **`ratect.toml`**, the native configuration format the
 [`ratect`](ratect-cli.md) binary reads by default. It is the same
 schema the [Configuration Reference](ratect-compat-config-reference.md) documents — the same
-containers, tasks, and fields, with the same meanings — re-spelled in TOML, with
+containers, tasks, and fields — re-spelled in TOML, with
 native additions (`extends`, `ratect_version`, and the other fields marked
 *(native only)* under [Field reference](#field-reference)), its auto-discovered local
 overrides file named `ratect.local.toml` rather than `batect.local.yml`, a few
 YAML-isms removed (anchors, the compact string shorthands), and
 [`identity`](#coming-from-run_as_current_user) in place of `run_as_current_user`.
 
-Because the *field semantics* are identical across both formats, this reference
-does not repeat them: for what a given field actually does, follow the links into
-[`ratect-compat-config-reference.md`](ratect-compat-config-reference.md). What's covered here is the parts
-that are genuinely different — the TOML spelling, and the native-only rules.
+Because a field means the same in both formats, apart from the exceptions
+under [Where the semantics differ](#where-the-semantics-differ), this
+reference does not repeat what fields do: follow the links into
+[`ratect-compat-config-reference.md`](ratect-compat-config-reference.md).
+What's covered here is the parts that are genuinely different — the TOML
+spelling, and the native-only rules.
 
 > The native format is `ratect`'s alone — `ratect-compat` reads `batect.yml`
 > only (see [Two binaries, two formats](index.md#two-binaries-two-formats)). To
@@ -1226,16 +1228,7 @@ The container fields, by area:
 ### Where the semantics differ
 
 Almost nothing: the two formats parse into the same model, so a field means
-what [`ratect-compat-config-reference.md`](ratect-compat-config-reference.md) says it means. The
-exceptions fall into four groups: places where `extends` gives a combination
-a meaning it cannot have in a `batect.yml`, which has no inheritance; places
-where this format is deliberately **stricter**, having no Batect
-compatibility to preserve; two places where it does **more** than Batect,
-resolving expressions in `image` and a string-form `volumes` entry's host path —
-the first of which `batect.yml` has to refuse rather than quietly accept, the
-second of which it uses as written, as Batect does; and one where it
-deliberately does **less** — a task's own container has no
-readiness gate.
+what [`ratect-compat-config-reference.md`](ratect-compat-config-reference.md) says it means.
 
 Every row below about a **container** is decided by the format of the file
 that declares it, not by the project — a container written in a `.yml` takes

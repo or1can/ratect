@@ -9,6 +9,11 @@ a run evaluates each task when it reaches it, and since
 evaluate — which completes [#314](https://github.com/or1can/ratect/issues/314)
 (designed with [#149](https://github.com/or1can/ratect/issues/149)).
 
+Corrected since (found 2026-12-09 by a `claims` stale-claims reading): the
+Consequences say which of several load-time errors is reported follows the
+order the file declares them in, but the order the load-time checks run in
+decides it too, so the error reported isn't always the first declared.
+
 ## Context
 
 Batect resolves most of a configuration lazily: beyond the file's structure and

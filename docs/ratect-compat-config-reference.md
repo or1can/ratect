@@ -90,9 +90,8 @@ Invalid project name 'My-App'. The project name must be a valid Docker reference
 Invalid container name '-api'. Container names must be valid Docker references: they must contain only lowercase letters, digits, dashes (-), single consecutive periods (.) or one or two consecutive underscores (_), and must not start or end with dashes, periods or underscores.
 ```
 
-Like any error raised while the file is parsed, each gives a line, column and
-path — for a container name, the entry's value's, as for a [task
-name](#task-names).
+Each gives a line, column and path — for a container name, the entry's
+value's, as for a [task name](#task-names).
 
 A root file with no `project_name` is named after the directory holding it,
 lowercased as Batect lowercases it: a `batect.yml` in `My-App/`
@@ -814,8 +813,8 @@ is the message a name that breaks it fails the load with, for every command,
 Invalid task name 'a*'. Task names must contain only letters, digits, colons, dashes, periods and underscores, and must start and end with a letter or digit.
 ```
 
-Like any error raised while the file is parsed, it gives a line, column and
-path — `tasks.a*` — which for this error are the entry's value's, not its key's.
+It gives a line, column and path — `tasks.a*` — which for this error are
+the entry's value's, not its key's.
 
 #### Wildcard prerequisites
 

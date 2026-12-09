@@ -147,8 +147,9 @@ Ratect checks a config when the file loads, and the report is its own:
   `<repo>@<ref>: 1.yml` or `1.yml from <repo>@<ref>`.
 - **A check made once the file has parsed names what it's about** — the
   container or task — rather than giving Batect's YAML path, line and column.
-- **An error raised while the file is parsed gives its line, column and YAML
-  path in Ratect's own layout** — `deserialization error at line 8, column 23:
+- **An error raised while the file is parsed is in Ratect's own layouts.**
+  One about a field or its value gives its line, column and YAML path —
+  `deserialization error at line 8, column 23:
   containers.build-env.not_a_real_field: unknown field: not_a_real_field`,
   under the `Failed to parse config file "<path>"` line of the cause chain
   below — where Batect prints `<file> (at <path> on line L, column C):
@@ -174,22 +175,17 @@ Ratect checks a config when the file loads, and the report is its own:
   own reason is in that list, under `Failed to parse config file "<path>"`. The
   same holds for every fatal error, not only a config one.
 - **With several problems, the one reported isn't necessarily Batect's first.**
-  Of several containers, tasks or `customise` entries failing the same check,
-  the first the files declare is reported, as in Batect, but each check runs
-  over every container before the next check starts, and over containers
-  before tasks, so of two failing different checks the one reported can
-  differ. Every config check runs before an `--override-image` container name is
-  looked up, a duplicate
-  `build_ssh` id is checked after a container's image source, a volume's
-  fields are checked in a different order, and of several undeclared config
-  variables given values, the first by name is reported, where Batect reports
-  the file's first, in file order, before any `--config-var`. A `command`,
-  `entrypoint` or setup command that can't be tokenized is reported after
-  every error raised while the files are parsed, after every container's
-  image source, `image` expressions, `dns` entries and fields its file's
-  format doesn't allow are checked, and after the same container's
-  `volumes`, `build_directory` and `build_secrets`, where Batect reports
-  whichever the file gives first.
+  Every config check runs before an `--override-image` container name is
+  looked up, a duplicate `build_ssh` id is checked after a container's image
+  source, a volume's fields are checked in a different order, and of several
+  undeclared config variables given values, the first by name is reported,
+  where Batect reports the file's first, in file order, before any
+  `--config-var`. A `command`, `entrypoint` or setup command that can't be
+  tokenized is reported after every error raised while the files are parsed,
+  after every container's image source, `image` expressions, `dns` entries and
+  fields its file's format doesn't allow are checked, and after the same
+  container's `volumes`, `build_directory` and `build_secrets`, where Batect
+  reports whichever the file gives first.
 
 ## CLI flags
 
