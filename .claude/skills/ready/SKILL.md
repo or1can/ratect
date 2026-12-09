@@ -1,6 +1,6 @@
 ---
 name: ready
-description: Review a change until both reviews, the bug hunt and the two-axis conformance review, cover it. Use before each commit, and before reporting work as done or opening its PR.
+description: Review a change until both reviews, the bug hunt and the two-axis conformance review, cover it. Use before each push, and before reporting work as done or opening its PR.
 ---
 
 Two reviews find different things here, and neither replaces the other. The
@@ -21,9 +21,10 @@ Decision 4, the bootstrap rule). Every read and write of a record goes through
 `uv run tools/design-record.py`; its `--help` says which comment is the
 record and what `ready` may write to it.
 
-A `/ready` call **ends done** or **ends blocked**. Done means the change
-may be committed and reported as done. Blocked means neither: don't commit,
-don't report the work as done, and skip straight to step 7 to report
+A `/ready` call reviews **committed work**, as commit ranges
+([Ranges](#ranges)), and **ends done** or **ends blocked**. Done means the
+change may be pushed and reported as done. Blocked means neither: don't
+push, don't report the work as done, and skip straight to step 7 to report
 what blocked it. The maintainer is **present** in an interactive session:
 ask, and wait for the answer. They are **absent** in a non-interactive
 session or a subagent (inside `mattpocock-skills:implement`, say), where
@@ -32,23 +33,22 @@ anything but prose. A comment or doc comment in a source file is prose; a
 test is code, and so is a doc comment's code block (a doctest), a command
 a doc gives to run (a code block, a `<!-- verify: -->` marker), and an
 instruction in a skill or agent doc, which an agent carries out. A call's
-round and **ledger** live in the session only; what compaction loses
-counts the safe way: the ledger as never recorded, and the round as
-`fix 3`.
+round, **ledger** and the head each review read live in the session only,
+so **compaction** mid-call ends the call blocked, and the next call starts
+over at step 1 (ratect#929's D8).
 
 ## Steps
 
-1. **Find what's unreviewed.** The change is the branch since
-   `git merge-base origin/main HEAD`, plus anything uncommitted. For each
-   review, find the last time it ran in this session, including inside
-   `mattpocock-skills:implement`: a run over the change that ranked bugs was the bug review, one reporting
-   Standards and Spec was the two-axis review. A review **covers** the change
-   only if nothing has changed since it ran. Otherwise its gap is the diff
-   from the commit it reviewed to now, and an edit made in response to a
-   review is part of that gap. Which runs count across calls, commits and
-   sessions is ratect#929's to settle; until it does, a run counts as
-   this step says.
-   *Done when* each review is marked covered, or has a gap named as a diff.
+1. **Take the whole change.** Commit the work first: a tracked file that
+   differs from `HEAD` blocks the call. Run `git fetch origin main`, take
+   **B**, `git merge-base origin/main HEAD`, as a SHA, and run
+   `uv run tools/review-range.py <B>`. Its range, B..HEAD, is the whole
+   change, and every call reviews all of it: no review from before this
+   call counts, whether an earlier call, a run by hand or one inside
+   `mattpocock-skills:implement` (ratect#929's D1). Nothing records what
+   a call read, so nothing can claim it.
+   *Done when* the script has printed B..HEAD and the branch, and you
+   have noted both; or the call has ended blocked.
 
 2. **Read the record.** For a change with an issue, run
    `uv run tools/design-record.py get <number>`, and `get` again for each
@@ -65,9 +65,9 @@ counts the safe way: the ledger as never recorded, and the round as
    *Done when* you hold every record that governs the change, or know it
    has none, and its acceptance criteria, if any.
 
-3. **Bug review, then its fix loop.** If step 1 marked the bug review
-   covered, go to step 4. Otherwise invoke the built-in `code-review` at
-   `high` over its gap. Brief it, and every bug pass after it, with
+3. **Bug review, then its fix loop.** Invoke the built-in `code-review`
+   at `high --max-findings all` over B..HEAD, as [Ranges](#ranges) says.
+   Brief it, and every bug pass after it, with
    `agents/review-brief.md` and the records from step 2, and tell it to tag
    each finding with one of the brief's four classes. For a change to a
    skill or an ADR, tell it too that the change is checked for conformance
@@ -79,7 +79,8 @@ counts the safe way: the ledger as never recorded, and the round as
    says how, for each daemon class. This pass is round `initial`. Route
    every pass's findings, this one's and each fix round's, as
    [Routing findings](#routing-findings) says, before fixing any of them;
-   then fix what is to be fixed, test-first for behaviour.
+   then fix what is to be fixed, test-first for behaviour, and commit
+   the round's fixes as [Fix commits](#fix-commits) says.
 
    Every fix a pass in this loop asks for is one of its round's fixes:
    docs, skill text and a fix to prose a finding showed false included. A
@@ -90,39 +91,40 @@ counts the safe way: the ledger as never recorded, and the round as
 
    | After round | If | Then |
    | --- | --- | --- |
-   | any | the round fixed nothing | end the loop |
-   | `initial`, `fix 1` | otherwise | bug pass over this round's fixes alone; next round |
-   | `fix 2` | its fixes changed code | bug pass over them; round `fix 3` |
+   | any | the round fixed nothing: it made no commit | end the loop |
+   | `initial`, `fix 1` | otherwise | bug pass over this round's range; next round |
+   | `fix 2` | its fixes changed code | bug pass over its range; round `fix 3` |
    | `fix 2` | its fixes changed only prose | end the loop |
    | `fix 3` | — | end the loop (the cap) |
 
-   Read "changed code" off fix 2's diff, not off how its findings
-   were classified. The fixes of the round that ends the loop aren't
-   read by any bug pass, only by step 4's two-axis review, and step 7
-   lists them. When the cap ends the loop, that is its accepted cost:
+   A round's range starts at the head the previous bug pass read
+   ([Ranges](#ranges)). Read "changed code" off fix 2's range, not off
+   how its findings were classified. The fixes of the round that ends
+   the loop are read by a bug pass only if step 4's bounded pass runs,
+   since its range starts where the loop's last pass ended; otherwise
+   step 7 lists them. When the cap ends the loop, that is its accepted cost:
    over November's reviews, fix round 3 and later found no new mechanism,
    and their 5 behaviour findings all recurred on mechanisms earlier
    rounds had raised (ratect#911).
 
-   Every pass is at `high`, fix rounds and docs-only changes included
-   (0028's Decision 5). Brief every pass after `initial` with the
+   Every pass is at `high` (0028's Decision 5) with `--max-findings all`
+   (ratect#929's D3), fix rounds and docs-only changes included, so no cap
+   drops the finding about a round's fix. Brief every pass after `initial` with the
    **ledger**: each of this call's earlier findings, its confirmed class,
    and what was done with it (fixed, and how; appended as a design gap;
    rejected or deferred, and why; or put to the maintainer as a dispute).
-   Tell it to hunt its gap as before, not only the ledger's items; not to
+   Tell it to hunt its range as before, not only the ledger's items; not to
    re-report a rejected finding or a dispute without new evidence; and to
    tag a finding that recurs on a mechanism in the ledger.
    *Done when* the loop has ended with each finding fixed or listed with
    why not, or the call has ended blocked at the design stop.
 
-4. **Two-axis review, once,** after the loop ends: work out its gap
-   again on the final tree, and if it isn't empty, invoke
-   `mattpocock-skills:code-review` over it, so spec and standards are
-   checked on what ships. Give it the gap as its diff, untracked files
-   included, in place of its own `<fixed-point>...HEAD`, which reads
-   committed history only, while `ready` runs before a commit
-   (guideline 15). Brief both its sub-agents as step 3 briefs a bug pass,
-   and ask for cosmetic findings separately. Its
+4. **Two-axis review, once,** after the loop ends: invoke
+   `mattpocock-skills:code-review` over B..HEAD, the whole change, as
+   [Ranges](#ranges) says, so spec and standards are checked on what
+   ships (ratect#929's D2). Brief both its sub-agents as step 3 briefs a
+   bug pass, except that its brief carries no ledger, and ask for
+   cosmetic findings separately. Its
    Spec sub-agent's spec is the records from step 2 and the acceptance
    criteria, not the issue body. Tell it that the record outranks the
    brief, acceptance criteria included, and that a disagreement between
@@ -133,11 +135,13 @@ counts the safe way: the ledger as never recorded, and the round as
    It runs once per call, never inside the fix loop: before the loop, the
    loop's fixes could break the spec unchecked, and in November half its
    findings were cosmetic (ratect#911). Route its findings as below, then
-   fix what is to be fixed; these fixes don't go back into the loop. A fix
-   that changes no code is swept, not reviewed. If any fix changes code,
-   run **one** bug pass at `high` over those fixes, briefed with the
-   ledger and outside the cap. Route its findings as below too; sweep its
-   fixes and list them as unreviewed, with no further loop.
+   fix what is to be fixed, committed as [Fix commits](#fix-commits)
+   says; these fixes don't go back into the loop. A fix that changes no
+   code is swept, not reviewed. If any fix changes code, run **one** bug
+   pass at `high --max-findings all`, briefed with the ledger and outside
+   the cap, over the range from the head the loop's last bug pass read,
+   so it reads the loop's last round's fixes too. Route its findings as
+   below too; sweep and commit its fixes, with no further loop.
    *Done when* each finding is fixed or listed with why not, and any
    bounded bug pass has run; or the call has ended blocked at the design
    stop.
@@ -149,37 +153,136 @@ counts the safe way: the ledger as never recorded, and the round as
    after the PR opens unless it's found here (ratect#904). A change to
    nothing cargo reads (Rust sources, manifests, `Cargo.lock`, `.cargo/`
    config, a file a crate includes) and not to the check itself or CI's
-   `windows-check` job skips it and says so. If it fails, fix it, list
+   `windows-check` job skips it and says so. It builds the checkout it
+   runs from, untracked and ignored files included, so run it from a
+   clean one at `HEAD`, outside this checkout, sharing its build cache:
+   `git worktree add --detach "$(mktemp -d)/ratect" HEAD`, then
+   `CARGO_TARGET_DIR="$(git rev-parse --show-toplevel)/target" uv run <that worktree>/tools/check-windows-build.py`,
+   then `git worktree remove <that worktree>`. If it fails, fix it, list
    the fix as unreviewed, and re-run once. If it still doesn't exit 0, for
    whatever reason, including one the change didn't cause, the call ends
-   blocked.
-   *Done when* it exits 0 over the final tree or was skipped, and the call
-   ends done; or the call ends blocked.
+   blocked. A fix is committed as [Fix commits](#fix-commits) says.
+
+   Then check the range a last time. Run `review-range.py <B>` once more.
+   And every commit after the head the last bug pass read
+   (`git log <that head>..HEAD`) must be one of this call's own fix
+   commits; any other came from somewhere other than a fix, and the call
+   ends blocked (ratect#929's D5).
+   *Done when* the Windows check exits 0 over the final `HEAD` or was
+   skipped, the last range check passes, and the call ends done; or the
+   call ends blocked.
 
 6. **Size the claims work,** before reporting the work as done or opening
-   its PR, once the change is committed (before a commit, skip to step 7
-   and say the count is pending). Run `git fetch origin main`, then
+   its PR. Run `git fetch origin main`, then
    `pre-commit run --hook-stage pre-push claims-unmarked > "/tmp/claims-$(git rev-parse --short HEAD).log" 2>&1`
    and read the whole log. Its unmarked count is the one to quote: the commit
    hook's list covers only the last commit.
-   *Done when* the count comes from a run over the current `HEAD`, or is
-   reported as pending.
+   *Done when* the count comes from a run over the current `HEAD`.
 
 7. **Report**:
    - whether the call ended done or blocked, and if blocked, the design
      flaw, the record `get` couldn't give, or the failing check;
-   - which commit each review covered, and, for a change with no issue,
+   - the branch and its tip, B, and the range each review read, with the
+     last file and hunk it reported; and, for a change with no issue,
      that the Spec sub-agent skipped;
    - what each review found, the class you confirmed for each, what was
      fixed, and what wasn't and why;
    - each design gap appended to a record, and each dispute put to the
      maintainer;
    - what each sweep re-read and fixed, and any grep it ran;
-   - the fixes no bug pass read: the last loop round's, which only the
-     two-axis review read, and the two-axis review's prose fixes, the
-     bounded pass's and the Windows check's, which no review read;
+   - the fixes no bug pass read, `git log <head the last bug pass
+     read>..HEAD`, and those the two-axis review didn't read,
+     `git log <head it read>..HEAD` (ratect#929's D5);
+   - the untracked files, `git ls-files --others --exclude-standard :/`, and
+     each submodule's, `git submodule foreach --recursive
+     'git ls-files --others --exclude-standard'`, as not part of the change
+     and read by no review;
    - the Windows check's result, or that it was skipped;
    - the unmarked claims count.
+
+## Ranges
+
+Every review reads a **range**, `<from>..<to>`: the two SHAs
+`uv run tools/review-range.py <from>` printed just before the review
+started. Run it before every review, and once more at step 5's end. On
+any run, a call ends blocked on any exit but 0, with the script's message
+as the reason, or when the branch it prints isn't the one step 1 noted. `<to>` is the **head
+that review read**; note it, since later ranges start there and step 7
+reports it. A call's ranges chain (ratect#929's D3):
+
+| Review | `<from>` |
+| --- | --- |
+| initial bug pass, two-axis review | B |
+| every later bug pass: each fix round's, and step 4's bounded pass | the head the previous bug pass read |
+
+So no commit falls between two bug passes' ranges. The bounded pass
+starts at the loop's last bug pass, not at the two-axis review.
+
+Give each review its range in place of its default, `origin/HEAD...HEAD`.
+The built-in `code-review` takes no range as a target, so invoke it with
+none and put the range in its brief as what it reviews; one that falls
+back to its default reads the whole branch, more than its range, not
+less. `mattpocock-skills:code-review` takes a fixed point: give it B, and
+the range in its brief too. Brief each with
+[`agents/review-brief.md`](../../../agents/review-brief.md)'s "Reading a
+range", which ends each review reporting the last file and hunk header
+of `git diff <from> <to>` it read. Check that against
+`git diff <from> <to>` yourself: a review that stopped short of the end
+didn't read its range, and the call ends blocked, naming the review and
+where it stopped.
+
+One session per worktree: two in one checkout share its `HEAD`, which no
+range check can tell apart.
+
+## Fix commits
+
+Commit each round's fixes (`git commit -s`) before the range check of the
+pass that reads them, sweep edits included (ratect#929's D6):
+
+- A fix to one commit in B..HEAD is a commit whose subject is
+  `fixup! <that commit's full SHA>`.
+- A fix with no single commit in the range to correct, such as a
+  pre-existing bug found on the way, or one spanning several commits, is
+  its own `fix:` commit, never folded (guideline 13).
+
+These are the call's own fix commits, the only commits step 5's last check
+lets follow the head the last bug pass read. If the claims hook blocks
+one, it doesn't exist yet: fix what the hook found and commit again.
+
+Once the call has ended done, the `fixup!` commits are **folded**, onto
+the unchanged base B, before any rebase onto a newer `origin/main`: note
+`HEAD`'s SHA, run `GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash <B>`,
+and check `git diff <noted SHA> HEAD` is empty; or run `fold-approvals`,
+and check that diff changes only `by` and `review` lines in
+`claims.checked.toml`. That diff checks the last commit's tree only, and a
+fix folded into an earlier commit can use something only a later one
+adds, so after every fold, also check that every commit in B..HEAD builds
+and passes its tests, as guideline 13 says. If one doesn't, put the branch
+back with `git reset --hard <noted SHA>` and ask the maintainer: reworking
+the commits is a change to the branch, which needs another call. [`agents/claims.md`](../../../agents/claims.md)
+says what to do when the rebase stops or the diff isn't what it should
+be. A fold needs the maintainer, since `.claude/settings.json` asks before
+a rebase and a force-push. Without them, push the `fixup!` commits as
+they are: Claims Marks fails a pull request while any is in it, so none
+merges unfolded.
+
+## After a done call
+
+Any change to the branch after a call ends done needs another call before
+it is pushed (ratect#929's D7): a new commit, a merge, a rebase that
+stopped (a conflict, an `edit` or `break`) or used `-X`, and a `fixup!`
+holding anything beyond pending entries in `claims.checked.toml`, such as
+`agents/claims.md`'s fix for a rejected mark. These need none:
+
+- a fold checked as [Fix commits](#fix-commits) says;
+- a `fixup!` adding or changing only pending `claims.checked.toml`
+  entries, which Claims Marks keeps from merging;
+- a rebase onto a newer `origin/main` that never stopped, and GitHub's
+  "Update branch" merge. Their interaction with `main`'s new commits is
+  read by no review, an accepted cost.
+
+Nothing enforces this: it is the author's discipline, as "before commit"
+was.
 
 ## Routing findings
 

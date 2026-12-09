@@ -35,6 +35,25 @@ raise it. New evidence is what separates a design flaw from a dispute: the
 record lists each decision's rejected alternatives and why, so a finding
 that only restates one of them is a dispute.
 
+## Reading a range (`ready` only)
+
+`ready` gives each review a range of commits, `<from>..<to>`, to read in
+place of its default (ratect#929's D4):
+
+- **`git diff <from> <to>` is what the range holds.** Read
+  `git log -p` and `git show` with `--diff-merges=first-parent`, so a
+  merge commit's resolution shows.
+- **Config and attributes can hide a changed line.** A `-diff` attribute
+  shows a text file as "Binary files differ", and
+  `diff.ignoreSubmodules=all` hides an added gitlink.
+  `--text --no-textconv --no-ext-diff --ignore-submodules=none --no-relative`
+  stops both; this checkout sets neither, so nothing enforces the flags.
+- **Skip a real binary's bytes**, and name the file.
+- **Untracked files in the worktree are not part of the change.**
+- **Read through the last hunk.** Where a tool's output is cut to a
+  preview, read the rest from the file it was saved to. End by reporting
+  the last file and hunk header of `git diff <from> <to>` that you read.
+
 ## Reviewer checks
 
 - **A comment the change made false means an invariant moved.** Check the

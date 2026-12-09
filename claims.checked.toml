@@ -1,4 +1,24 @@
 [[mark]]
+file = ".claude/hooks/design-review-reminder.py"
+mode = "restatement-ngram"
+unit = "e09386066be1ad84-b02ef700067e08bd"
+copies = 1
+note = "Not retracted: AGENTS.md's Settling design section still names the three tools; only its #929 interim paragraph was removed."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = ".claude/skills/ready/SKILL.md"
+mode = "restatement-ngram"
+unit = "28741642fec1e2c0-02b5b8c4575ee2d3"
+copies = 1
+note = "Not retracted: review-range.py's docstring dropped this policy so the skill's Ranges section is its one home (decisions/0006); the skill still states it, and it holds per #929's D4 and G11."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
 file = ".claude/skills/ready/SKILL.md"
 mode = "restatement-ngram"
 unit = "4bc02f4687d91384-c8f2be7d9a8df64b"
@@ -10,10 +30,11 @@ subjects = {}
 [[mark]]
 file = ".claude/skills/ready/SKILL.md"
 mode = "restatement-ngram"
-unit = "7fa3378562533556-a194716f4bb637ac"
+unit = "88a2c76dddcc0ad8-3613416f49ee55d9"
 copies = 1
-note = "Not retracted: #938 added --max-findings all to settle-design's passes only; ready's own bug review still runs code-review at high, as ADR 0028's Decision 5 says."
-by = "Kevin Rogers"
+note = "Not retracted: the branch rule (#929's G11) lives in the skill's Ranges section only now; the script's docstring points there."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]
@@ -38,12 +59,42 @@ subjects = { "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35" }
 [[mark]]
 file = ".claude/skills/ready/SKILL.md"
 mode = "stale-claims"
-unit = "817cd51318b6b9da"
+unit = "176c73168c079b9d"
 copies = 1
-note = "Read against design-record.py append() (writes 'at implementation' for ready) and settle-design/SKILL.md:17-19; true."
+note = "Re-read Fix commits against agents/claims.md: its folds' preconditions and failure handling match G9 and G12; true."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { "agents/review-brief.md" = "b001a5ef04a01887", "tools/design-record.py" = "6905d101be65b6c3" }
+subjects = { ".claude/settings.json" = "3f20d7b22c49c17e", "agents/claims.md" = "c5716e0f7cf6e205" }
+
+[[mark]]
+file = ".claude/skills/ready/SKILL.md"
+mode = "stale-claims"
+unit = "47da8304ae594537"
+copies = 1
+note = "Re-read Ranges against tools/review-range.py after its rename of problems to check and docstring change: it prints the range and branch, exits 1 on a failed precondition; true."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = { "agents/review-brief.md" = "03bb01acee5c074f", "tools/review-range.py" = "da80cc285e86e6c5" }
+
+[[mark]]
+file = ".claude/skills/ready/SKILL.md"
+mode = "stale-claims"
+unit = "54b5b0d598fcaadf"
+copies = 1
+note = "Re-read After a done call against agents/claims.md's fold and rejected-mark paragraphs; true."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = { "agents/claims.md" = "c5716e0f7cf6e205" }
+
+[[mark]]
+file = ".claude/skills/ready/SKILL.md"
+mode = "stale-claims"
+unit = "817cd51318b6b9da"
+copies = 1
+note = "Read Routing findings in full against agents/review-brief.md's four classes and design-record.py append gap --by ready; unchanged by #929; true."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = { "agents/review-brief.md" = "03bb01acee5c074f", "tools/design-record.py" = "6905d101be65b6c3" }
 
 [[mark]]
 file = ".claude/skills/ready/SKILL.md"
@@ -60,9 +111,10 @@ file = ".claude/skills/ready/SKILL.md"
 mode = "stale-claims"
 unit = "d03aa2177bb3df09"
 copies = 1
-note = "Read in full at 4e4f974b by a read-only subagent, against agents/review-brief.md; true. After review-brief.md dropped its settle-design gap-timing sentence (#938's D1 amended), Claude Code agent re-read the whole current brief and this section's sentences citing it: it holds only reviewer checks, including the error-naming item this section points to."
-by = "Kevin Rogers"
-subjects = { "agents/review-brief.md" = "b001a5ef04a01887" }
+note = "Read Author habits in full against agents/review-brief.md: the brief holds reviewer checks (now also how to read a range), habits stay here; true."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = { "agents/review-brief.md" = "03bb01acee5c074f" }
 
 [[mark]]
 file = ".claude/skills/settle-design/SKILL.md"
@@ -114,10 +166,11 @@ file = ".claude/skills/settle-design/SKILL.md"
 mode = "stale-claims"
 unit = "b7595e2a863957fc"
 copies = 1
-note = "Read Steps in full against tools/design-record.py, agents/issue-tracker.md, agents/review-brief.md and CHANGELOG.md's release headings: get's refusals and --all, pointers, the record format, create/amend/rewrite routing, the separate record comment and the sibling window all hold. Not checked: external skills and code-review behaviour, the triage disclaimer, #924/#938 citations, gh and mktemp."
+note = "Read Steps in full against design-record.py, review-brief.md, issue-tracker.md, ADR 0028; tool behaviour, classes and the ADR-update sentence hold; external plugin skills not checked."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { "CHANGELOG.md" = "8882d2ba4004283dafd4939253b0866776257f35", "agents/issue-tracker.md" = "c02b68ef1e294227", "agents/review-brief.md" = "b001a5ef04a01887", "tools/design-record.py" = "6905d101be65b6c3" }
+extent = "partial"
+subjects = { "CHANGELOG.md" = "9ddcbe8186679bd377cf9b8969b06b0b6f144f34", "agents/issue-tracker.md" = "c02b68ef1e294227", "agents/review-brief.md" = "03bb01acee5c074f", "tools/design-record.py" = "6905d101be65b6c3" }
 
 [[mark]]
 file = ".github/workflows/ci.yml"
@@ -1125,9 +1178,10 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "694f6b1650954bb2"
 copies = 1
-note = "Read in full against agents/claims.md's sections Where it runs, The checks here and Marking a finding checked. True."
-by = "Kevin Rogers"
-subjects = { "agents/claims.md" = "ae1b764bde531ed3" }
+note = "Re-read against agents/claims.md after the line-130 fold spelled out its preconditions; still covers where checks run, configuration and marking; true."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = { "agents/claims.md" = "c5716e0f7cf6e205" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -1145,11 +1199,11 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "acec0e5a5304cd93"
 copies = 1
-note = "Read against settings.json, ci.yml (fmt, clippy, audit, rsa step, claims grant list, docker-integration, worked-examples, windows-check, coverage) and .cargo/audit.toml, and globbed the fixture sets and examples: all hold. Not checked: claims.toml, .pre-commit-config.yaml and the plugin's session-start message, and that coverage is non-gating (ruleset)."
-by = "claims:reading-agent (claude-opus-5-5)"
+note = "Re-read Tooling & CI's claims.md bullet against agents/claims.md after its fold edits; true; the twin tests contents and the fixture count not read."
+by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { ".cargo/audit.toml" = "109a49049f151f6a", ".claude/settings.json" = "3f20d7b22c49c17e", ".github/workflows/ci.yml" = "6f0b996318920526", "ROADMAP.md" = "25955ca943036063", "agents/claims.md" = "ae1b764bde531ed3", "docs/file-ownership.md" = "a0b4bff25d0273bd", "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/worked-examples.md" = "e78371101742f5a7", "examples/getting-started/ratect.toml" = "0593307c5f3522fd", "examples/jvm/batect.yml" = "f39af5512ce9fc96", "examples/rust/ratect.toml" = "2b0f499c7d6d1a08", "ratect-compat/src/main_tests.rs" = "a953dcba3a1e0700", "ratect-compat/tests/cli.rs" = "fde4bf7929eef88b", "ratect-compat/tests/fixtures/manual-terminal-resize.yml" = "b6c87d2ca7b54067", "ratect-compat/tests/fixtures/smoke.yml" = "3beca31cc4731323", "ratect-core/src/schema.rs" = "57f5ceb73f085de1", "ratect-core/tests/format_twins.rs" = "e7928d63cfd38531", "ratect-core/tests/written_for_fields.rs" = "726584c3a6108e5a", "ratect/tests/cli.rs" = "cf4e3fc27db852a9", "tools/changelog-section.py" = "45082c17a3944098", "tools/check-windows-build.py" = "f595fdaa44a0a1d8" }
+subjects = { ".cargo/audit.toml" = "109a49049f151f6a", ".claude/settings.json" = "3f20d7b22c49c17e", ".github/workflows/ci.yml" = "6f0b996318920526", "ROADMAP.md" = "25955ca943036063", "agents/claims.md" = "c5716e0f7cf6e205", "docs/file-ownership.md" = "a0b4bff25d0273bd", "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/worked-examples.md" = "e78371101742f5a7", "examples/getting-started/ratect.toml" = "0593307c5f3522fd", "examples/jvm/batect.yml" = "f39af5512ce9fc96", "examples/rust/ratect.toml" = "2b0f499c7d6d1a08", "ratect-compat/src/main_tests.rs" = "a953dcba3a1e0700", "ratect-compat/tests/cli.rs" = "fde4bf7929eef88b", "ratect-compat/tests/fixtures/manual-terminal-resize.yml" = "b6c87d2ca7b54067", "ratect-compat/tests/fixtures/smoke.yml" = "3beca31cc4731323", "ratect-core/src/schema.rs" = "57f5ceb73f085de1", "ratect-core/tests/format_twins.rs" = "e7928d63cfd38531", "ratect-core/tests/written_for_fields.rs" = "726584c3a6108e5a", "ratect/tests/cli.rs" = "cf4e3fc27db852a9", "tools/changelog-section.py" = "45082c17a3944098", "tools/check-windows-build.py" = "f595fdaa44a0a1d8" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -2749,10 +2803,10 @@ file = "CONTEXT.md"
 mode = "stale-claims"
 unit = "8455c6b89596f6a9"
 copies = 1
-note = "Read every term against ADR 0028 Decisions 2, 3 and 6 (as staged for #930) and ready/SKILL.md's ledger; the new check-design doubt adds no glossary term; true."
+note = "Read Design review in full against ADR 0028, design-record.py, review-brief.md, ready and settle-design skills; every definition holds; review coverage stays a term for what each review read."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { "decisions/0028-design-and-implementation-review.md" = "888710d1051bf407" }
+subjects = { "decisions/0028-design-and-implementation-review.md" = "6e20d2e7a4b8ba06" }
 
 [[mark]]
 file = "CONTEXT.md"
@@ -2804,10 +2858,11 @@ file = "CONTRIBUTING.md"
 mode = "stale-claims"
 unit = "9b4a78f293092bcf"
 copies = 1
-note = "Read the section's claims mentions against this branch's change (claims pin v0.29.0, claims.md's agent-marks section): it names agents/claims.md only for the pre-commit hook, which this branch leaves unchanged."
+note = "Re-read Development setup against agents/claims.md after its fold edits; true; pre-commit's interpreter choice and claims' own minimum not checked."
 by = "Claude Code agent"
+approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { "agents/claims.md" = "f36f780912b0147a" }
+subjects = { "agents/claims.md" = "c5716e0f7cf6e205" }
 
 [[mark]]
 file = "README.md"
@@ -3327,6 +3382,16 @@ subjects = {}
 [[mark]]
 file = "agents/claims.md"
 mode = "claim-words-about-elsewhere"
+unit = "3d315feae01180a4"
+copies = 1
+note = "Read against git's autosquash (-i needed before 2.44) and the hand fold paragraph whose preconditions it now names; true."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/claims.md"
+mode = "claim-words-about-elsewhere"
 unit = "5cc2fc4f7d65e4b1"
 copies = 1
 note = "Read against claims v0.31.0's docs/checked-marks.md (Folding approvals into their commits) and claims/fold.py, and against ratect#936's design record D1-D10 and gaps G1-G7: ratect's own process rule, true as stated."
@@ -3340,15 +3405,6 @@ unit = "d2c0ef00d3c0d2ec"
 copies = 1
 note = "Checked against claims v0.29.0's docs/checked-marks.md: a plain mark-checked over a pending entry replaces it as a reviewed mark."
 by = "Claude Code agent"
-subjects = {}
-
-[[mark]]
-file = "agents/claims.md"
-mode = "claim-words-about-elsewhere"
-unit = "e847ff4a67f3b8f8"
-copies = 1
-note = "Read against claims v0.31.0's docs/checked-marks.md (Folding approvals into their commits) and claims/fold.py, and against ratect#936's design record D1-D10 and gaps G1-G7: ratect's own process rule, true as stated."
-by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]
@@ -3399,6 +3455,16 @@ subjects = {}
 [[mark]]
 file = "agents/claims.md"
 mode = "claim-words-counts"
+unit = "987e3ffaba12afa6"
+copies = 1
+note = "Read against #929's G12 and the hand fold below it: a fold whose per-commit check fails goes back with git reset --hard to the noted SHA and the agent asks; true."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/claims.md"
+mode = "claim-words-counts"
 unit = "bdb41a374e3a65b0"
 copies = 1
 note = "Same rule; \"a reading\" is per mark, as mark-checked records one note per entry."
@@ -3412,6 +3478,16 @@ unit = "c56edb4d5e9e8416"
 copies = 1
 note = "Read against claims v0.31.0's docs/checked-marks.md (Folding approvals into their commits) and claims/fold.py, and against ratect#936's design record D1-D10 and gaps G1-G7: ratect's own process rule, true as stated."
 by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/claims.md"
+mode = "claim-words-counts"
+unit = "c88c376437fc78e1"
+copies = 1
+note = "\"every commit\" is B..HEAD after a fold, as guideline 13 requires of any rewrite; true."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]
@@ -3466,6 +3542,16 @@ unit = "3bc8b81ae40233fe"
 copies = 1
 note = "Checked: claims v0.28.1 ships the check-claims skill (its installation.md lists Skills (1) check-claims), runnable any time."
 by = "Claude Code agent, approved by Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/claims.md"
+mode = "claim-words-totalising"
+unit = "3d315feae01180a4"
+copies = 1
+note = "Read against #929's D6, G9 and G12: the fold goes onto the unchanged base with its own preconditions spelled out (noted SHA, empty diff, every commit builds), then the rebase; no push in between; true."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]
@@ -3570,6 +3656,16 @@ subjects = {}
 [[mark]]
 file = "agents/claims.md"
 mode = "claim-words-totalising"
+unit = "a78d74646bb5e277"
+copies = 1
+note = "Read against guideline 13 and #929's G9; the hand fold's preconditions are the ones the ready skill's Fix commits section names; true."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/claims.md"
+mode = "claim-words-totalising"
 unit = "ae7f987733250fab"
 copies = 1
 note = ".claude/settings.json at HEAD lists both under permissions.ask: `uv run tools/claims.py fold-approvals *--apply*` and the force-push forms (`git push --force*`, `git push * --force*`, `-f`, `git -C * push *--force*`). Ask rules match the command as typed, and a prompt needs someone to answer it, so the fold runs only where the maintainer can."
@@ -3598,6 +3694,16 @@ subjects = {}
 [[mark]]
 file = "agents/claims.md"
 mode = "claim-words-totalising"
+unit = "c88c376437fc78e1"
+copies = 1
+note = "Read against guideline 13 and #929's G9: every fold on the page, fold-approvals or by hand, needs every commit to build and pass its tests; true."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/claims.md"
+mode = "claim-words-totalising"
 unit = "d3ee2f32d4ff069d"
 copies = 1
 note = "Read against claims v0.31.0's docs/checked-marks.md (Folding approvals into their commits) and claims/fold.py, and against ratect#936's design record D1-D10 and gaps G1-G7: ratect's own process rule, true as stated."
@@ -3617,15 +3723,6 @@ subjects = { "tools/claims.py" = "305c08b7ffd48628" }
 file = "agents/claims.md"
 mode = "claim-words-totalising"
 unit = "e33221d9f80ac858"
-copies = 1
-note = "Read against claims v0.31.0's docs/checked-marks.md (Folding approvals into their commits) and claims/fold.py, and against ratect#936's design record D1-D10 and gaps G1-G7: ratect's own process rule, true as stated."
-by = "Kevin Rogers"
-subjects = {}
-
-[[mark]]
-file = "agents/claims.md"
-mode = "claim-words-totalising"
-unit = "e847ff4a67f3b8f8"
 copies = 1
 note = "Read against claims v0.31.0's docs/checked-marks.md (Folding approvals into their commits) and claims/fold.py, and against ratect#936's design record D1-D10 and gaps G1-G7: ratect's own process rule, true as stated."
 by = "Kevin Rogers"
@@ -3916,9 +4013,10 @@ file = "agents/issue-tracker.md"
 mode = "stale-claims"
 unit = "f42eb9b2d18902b7"
 copies = 1
-note = "Read the whole section against ADR 0028's #928 Consequences edit, which changes only what is still to land (#929, #930): the record still outranks the brief, and \"exits 1 ... stop\" agrees with ready's step 2, which ends the call blocked; the Reading a ticket rule is what ready's step 4 now briefs its Spec sub-agent with."
+note = "Read the section in full against ADR 0028, design-record.py, settle-design and ready skills and AGENTS.md Settling design; true."
 by = "Claude Code agent"
-subjects = { "decisions/0028-design-and-implementation-review.md" = "9c717c29ee6b1ac4", "tools/design-record.py" = "f5581d6e70076156" }
+approved_by = "Kevin Rogers"
+subjects = { "decisions/0028-design-and-implementation-review.md" = "6e20d2e7a4b8ba06", "tools/design-record.py" = "6905d101be65b6c3" }
 
 [[mark]]
 file = "agents/issue-tracker.md"
@@ -4239,6 +4337,16 @@ subjects = {}
 [[mark]]
 file = "agents/review-brief.md"
 mode = "claim-words-totalising"
+unit = "a539ca051b8699f4"
+copies = 1
+note = "Heading only: the section applies to ready's reviews alone, since settle-design's passes read a design, not a commit range; true."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/review-brief.md"
+mode = "claim-words-totalising"
 unit = "b15ca6e91e53c264"
 copies = 1
 note = "Read against #924's record D16/D20 and, for each moved check, its former wording in ready/SKILL.md's Review rules (origin/main), unchanged apart from merging the two harness checks."
@@ -4295,10 +4403,10 @@ file = "agents/review-brief.md"
 mode = "stale-claims"
 unit = "2ac8ff8d7ace6258"
 copies = 1
-note = "Read the whole file against ADR 0028 Decision 3 and the names it cites (ready/SKILL.md Author habits, conformance.rs:667, include_trust.rs:535, decisions 0013/0024/0028); leaving check-design out is right, since it runs no reviewer; true."
+note = "Re-read the whole file after step 5 moved to a clean worktree; its claims about the skill and ADR 0028 still hold."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { ".claude/skills/ready/SKILL.md" = "b27e41863d027eb4", "decisions/0028-design-and-implementation-review.md" = "888710d1051bf407" }
+subjects = { ".claude/skills/ready/SKILL.md" = "c915bd1bce0fb859", "decisions/0028-design-and-implementation-review.md" = "6e20d2e7a4b8ba06" }
 
 [[mark]]
 file = "decisions/0001-two-binaries.md"
@@ -12731,6 +12839,16 @@ subjects = {}
 [[mark]]
 file = "decisions/0028-design-and-implementation-review.md"
 mode = "claim-words-counts"
+unit = "04a111ac55969385"
+copies = 1
+note = "Two skills split review before 0028 (settle-design, ready); ready now runs before push, per #929's D9; true."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "decisions/0028-design-and-implementation-review.md"
+mode = "claim-words-counts"
 unit = "05b6e8defb3bbcf4"
 copies = 1
 note = "Checked against #924's D13: at most two passes, each code-review at high --max-findings all over the whole current design, briefed with decisions and rejected alternatives and no earlier findings; D27 for the question after each."
@@ -12894,19 +13012,20 @@ subjects = {}
 [[mark]]
 file = "decisions/0028-design-and-implementation-review.md"
 mode = "claim-words-counts"
-unit = "99f2a168b513baf0"
+unit = "a3a945e92237a680"
 copies = 1
-note = "Read against #924's design record (D1, D5-D9, D13-D17, D19, D20, D23, accepted costs) and #911's figures (1 of 98, 9 or 10, 28 in 18, present flipped three times)."
-by = "Claude Code agent, approved by Kevin Rogers"
+note = "Checked the list against the ADR's Decisions 1-6 and #924's record and amendment log: D22 (amended), D24 and D27 are confirmed 2026-11-20, the rest 2026-11-17; D25 stays in the skill."
+by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]
 file = "decisions/0028-design-and-implementation-review.md"
 mode = "claim-words-counts"
-unit = "a3a945e92237a680"
+unit = "b243d06a3bdb7134"
 copies = 1
-note = "Checked the list against the ADR's Decisions 1-6 and #924's record and amendment log: D22 (amended), D24 and D27 are confirmed 2026-11-20, the rest 2026-11-17; D25 stays in the skill."
-by = "Kevin Rogers"
+note = "Read against #929's record (D1-D9) and #924's D18 as amended 2026-12-08: the three places amended are the ones D9 names; true."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]
@@ -13121,9 +13240,10 @@ file = "decisions/0028-design-and-implementation-review.md"
 mode = "stale-claims"
 unit = "02b5c0b9f0171be1"
 copies = 1
-note = "Read Decision 3 against agents/review-brief.md after #927's new check: the classes, the dispute rule and where the checks live are unchanged."
+note = "Read Decision 3 against agents/review-brief.md: classes, dispute rule and reviewer checks are written there once, author habits in ready's skill; true."
 by = "Claude Code agent"
-subjects = { "agents/review-brief.md" = "b001a5ef04a01887" }
+approved_by = "Kevin Rogers"
+subjects = { "agents/review-brief.md" = "03bb01acee5c074f" }
 
 [[mark]]
 file = "decisions/0028-design-and-implementation-review.md"
