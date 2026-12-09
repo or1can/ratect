@@ -30,7 +30,10 @@ exist. Amended by [#929](https://github.com/or1can/ratect/issues/929),
 under which `ready` reviews committed work as commit ranges, and which
 moves guideline 15 from before each commit to before push (#924's D18 as
 amended on 2026-12-08): the Context, Decision 1's table, and the "tools
-land one sub-issue at a time" consequence.
+land one sub-issue at a time" consequence. Amended by
+[#973](https://github.com/or1can/ratect/issues/973), which gives each
+tool a way to make a design smaller, not only bigger (#924's D14, D15,
+D16, D22 and D27 amended): Decision 1 and Decision 3.
 
 ## Context
 
@@ -77,16 +80,22 @@ siblings' records and the `//!` doc of each module that owns a mechanism,
 and, for a ticket that changes a mechanism, frames the problem apart from
 any solution the ticket proposes. Before its first pass, it puts the
 simplest design that works for each open mechanism to the maintainer as a
-decision, beside each mechanism's deletion test and seam check. It
+decision, beside each mechanism's deletion test and seam check, which
+cover its premises too, constraints taken from outside the ticket
+included. It
 runs at most two break-the-design passes, each a `code-review` at `high
 --max-findings all` over the whole current design, briefed with the
 record's decisions and rejected alternatives and with no earlier
-findings; after each, before revising, it asks whether the findings point
-at a simpler design. `check-design` reads the
+findings; after each, before revising, it asks whether the findings, or
+a premise, point at a simpler design. `check-design` reads the
 record, the current code of the modules it names, and any issue closed
-since it was written that touches its mechanisms. `ready` briefs every pass
-with the record, and its two-axis review's Spec axis reads the record and
-the acceptance criteria, not the issue body.
+since it was written that touches its mechanisms, and asks too whether
+the reason each alternative was rejected still holds. `ready` briefs
+every pass with the record, and its two-axis review's Spec axis reads the
+record and the acceptance criteria, not the issue body. Before settling
+a finding by adding, `ready` asks whether removing or reducing what it is
+about would answer it, and asks the same of a cluster: a mechanism
+drawing findings in two or more passes of one call.
 
 ### 2. The design record is the seam between them
 
@@ -120,11 +129,19 @@ What a reviewer raises is read against the design record and classed as a
 simpler design, and after any decision to remove or reduce the mechanism
 that leads to), a **design
 flaw** (the record is wrong, or the fix would change a decision: the design
-stop, back to `settle-design` through the maintainer) or a **dispute** (an
+stop, back to `settle-design` through the maintainer; a record heavier
+than its Problem needs is wrong) or a **dispute** (an
 argument against a recorded decision with no new evidence: not a finding,
 but a question for the maintainer, once per decision). Each class sends
 the finding somewhere different, which is why the class, and not the
 finding's severity, decides what happens next.
+
+A reduction has no class of its own; it rides these routes by what it
+removes. One that removes nothing the record describes is an ordinary
+fix. One that removes only design gaps appended in the same `ready` call
+is a design gap that replaces them. One that removes anything else the
+record describes, such as a decision or an earlier design gap, is a
+design flaw.
 
 The reviewer tags each finding, and the author confirms the tag. `ready`'s
 design stop fires only on a confirmed design flaw. A finding that recurs is

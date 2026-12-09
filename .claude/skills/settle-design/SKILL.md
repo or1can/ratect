@@ -76,7 +76,7 @@ posted and the issue stays `needs-triage`.
 
    A design a record settles counts as designed, unless new siblings
    (step 2) reopen it. On a fresh run for a design flaw, the mechanism the
-   flaw is in is open, and so is each decision it cites.
+   flaw is in is open, and so is each record entry it cites.
 
    **Then frame the Problem** (#924's D24), for a ticket that changes a
    mechanism, apart from any solution the ticket proposes: the constraints
@@ -142,18 +142,38 @@ posted and the issue stays `needs-triage`.
    actors?) and its **seam check** (where does its interface live, and
    does anything vary across it? One adapter is a hypothetical seam). A
    result that shows a designed mechanism's design wrong makes it open.
-   For each open mechanism, write down the simplest design that works,
-   with its cost: deleting the mechanism, or doing the expensive simple
-   thing, are candidates. Before the first pass, put all of it to the user
-   as one decision (#924's D22): the results for every mechanism, and for
-   each open one, take the simplest design or keep the one the ticket
-   proposes, or this run's where the ticket proposes none (#924's G8). The
-   chosen design is a decision, and becomes the part's design in
-   `design.md`; the other is its rejected alternative, with why, and the
-   shape results go into that decision's why rather than staying notes.
-   Results that choose nothing, every mechanism being designed (here or in
-   its owning record), are reported, not recorded as a decision (#924's
-   G6 and G9).
+
+   **Test the premises the same way** (#924's D22): for each mechanism the
+   ticket changes, this issue's Problem's must-hold and its constraints,
+   and the why and rejected alternatives' reasons of its decisions, in
+   another issue's record only those this ticket changes. Ask what each is
+   for. A premise that carries much of a mechanism, and whose purpose
+   something smaller meets, makes that mechanism open, designed or not, and
+   goes into the decision below as "drop or keep". So does a rejected
+   alternative's reason that another decision in the same record
+   contradicts or makes stale, as #929's "an amend reopens the question"
+   was, which its own D1 had made stale.
+
+   A constraint the Problem takes from outside the ticket, such as a
+   guideline, an ADR or another issue's decision, gets the same test:
+   find its source, and ask what it is for from the source's own why,
+   without going on to the rules that why names. A flagged one goes into
+   the decision below as a change at its source. Either this ticket makes
+   the change, as #929 changed #924's D18, or the user reopens it
+   separately and the ticket waits on an open point.
+
+   For each open mechanism, write down the simplest design that works, with
+   its cost: deleting the mechanism, or doing the expensive simple thing,
+   are candidates. Before the first pass, put all of it to the user as one
+   decision (#924's D22): the results for every mechanism, each premise the
+   test flagged, to drop or keep, and for each open one, take the simplest
+   design or keep the one the ticket proposes, or this run's where the
+   ticket proposes none (#924's G8). The chosen design is a decision, and
+   becomes the part's design in `design.md`; the other is its rejected
+   alternative, with why, and the shape results go into that decision's why
+   rather than staying notes. Results that choose nothing, every mechanism
+   being designed (here or in its owning record), are reported, not
+   recorded as a decision (#924's G6 and G9).
 
    **Pick the other instruments per mechanism**, each by its
    `mattpocock-skills:` name: `research` for a fact to find in primary
@@ -168,17 +188,18 @@ posted and the issue stays `needs-triage`.
 
    **Then run at most two break-the-design passes** (#924's D13). Invoke
    the built-in `code-review` at `high --max-findings all`, always giving
-   the flag, over the whole current `design.md`, by its full path, briefed
-   with `agents/review-brief.md` and with the record's decisions and their
-   rejected alternatives (those recorded already, and those settled in
-   this run), and told to **break the design**: each finding is a concrete
-   interleaving of the listed actors, step by step, ending in a state the
-   design doesn't handle or handles wrongly. Give it no earlier pass's
-   findings and no hypothesis: brief a decision settled after a pass by
-   what it decided and what it rejected, leaving out the findings it
-   answers (#924's G7). A pass that returns exactly 32 findings, `all`'s
-   ceiling where ReportFindings is in use (#924's D13), was cut off: say
-   so when you report it.
+   the flag, over the whole current `design.md`, by its full path,
+   briefed with `agents/review-brief.md` and with the record's decisions
+   and their rejected alternatives (those recorded already, and those
+   settled in this run), with each premise kept or dropped (a dropped
+   rule's text as it stands is not a finding), and told to **break the
+   design**: each finding is a concrete interleaving of the listed
+   actors, step by step, ending in a state the design doesn't handle or
+   handles wrongly. Give it no earlier pass's findings and no hypothesis:
+   brief a decision settled after a pass by what it decided and what it
+   rejected, leaving out the findings it answers (#924's G7). A pass that
+   returns exactly 32 findings, `all`'s ceiling where ReportFindings is
+   in use (#924's D13), was cut off: say so when you report it.
 
    **After every pass, before any revision** (#924's D27), confirm each
    finding's class: the reviewer classes it as a design gap, a design flaw
@@ -188,11 +209,15 @@ posted and the issue stays `needs-triage`.
    `design.md` itself, which the next pass reads whole; step 4 puts each
    line beside its mechanism in this issue's record, on its pointer line
    for a mechanism another record owns (#924's G7). It answers whether
-   these findings, clustered or not, point at a simpler design, and which
-   of them it would remove. If it names one, put those findings, design
-   gaps included, to the user as one decision, "remove or reduce the
-   mechanism" with its cost, beside the fixes. Fix design gaps in flow
-   only after that decision, or straight away when the line names nothing.
+   these findings, clustered or not, or a premise (above), point at a
+   simpler design, and which findings it would remove; it names the premise
+   where one does (#924's D27). A premise's line is one more line, beside
+   the decision or mechanism it tests, in this issue's record as above, and
+   under `### Problem` only for a must-hold or constraint. If the line
+   names a simpler design, put those findings, design gaps included, and
+   any premise it drops, to the user as one decision, "remove or reduce the
+   mechanism" with its cost, beside the fixes. Fix design gaps in flow only
+   after that decision, or straight away when the line names nothing.
    Put each design flaw to the user, since its fix changes a decision. A
    dispute changes nothing: put it to the user once per decision, as
    "reopen D*n*?", and don't count it as something the pass found.
@@ -202,7 +227,10 @@ posted and the issue stays `needs-triage`.
    marking that mechanism only and keeping this run's Problem. A mechanism
    a revision adds, reduces or replaces gets its shape tested and its
    simplest design put to the user, as above, before the next pass, or
-   before step 4 when no pass is left.
+   before step 4 when no pass is left. A premise the Problem gains in a
+   revision, and those of a decision in another issue's record that a
+   revision newly changes, get the same test and drop-or-keep decision
+   at the same point.
 
    If the first pass found something, revise and ask the user whether the
    second is worth it. If the second finds more of the same kind of
@@ -225,16 +253,16 @@ posted and the issue stays `needs-triage`.
    ticket that changes no mechanism gets a record saying so, still with
    its `## Design record` heading and `### Amendment log`.
 
-   The Problem step 1 framed goes in a `### Problem` section, first in the
-   record, in the record of this issue when this run makes at least one
-   decision (#924's D24). A decision written into another issue's owning
-   record cites this issue, whose record holds the Problem, even when all
-   of this record's mechanisms are pointers, as #938's are. A record whose
-   mechanisms are all pointers and whose run made no decision has no
-   Problem, and cites its parent's. Each simpler-design line from
-   `passes.md` goes beside its mechanism, as step 3 says. Adding a Problem
-   to a record that has none is a `rewrite`, even when the run changes
-   only one decision, since `amend` can't add a section (#924's G6).
+   The Problem step 1 framed goes in a `### Problem` section, first in
+   the record, in the record of this issue when this run makes at least
+   one decision (#924's D24). A decision written into another issue's
+   owning record cites this issue, whose record holds the Problem, even
+   when all of this record's mechanisms are pointers, as #938's are. A
+   record whose mechanisms are all pointers and whose run made no
+   decision has no Problem, and cites its parent's. Each simpler-design
+   line from `passes.md` goes where step 3 says. Adding a Problem to a
+   record that has none is a `rewrite`, even when the run changes only
+   one decision, since `amend` can't add a section (#924's G6).
 
    Write it with `--by settle-design`, choosing by what step 1 found:
    - `source` `none`, `body` or `legacy`, or several legacy records:

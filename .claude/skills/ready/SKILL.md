@@ -112,7 +112,8 @@ over at step 1 (ratect#929's D8).
    drops the finding about a round's fix. Brief every pass after `initial` with the
    **ledger**: each of this call's earlier findings, its confirmed class,
    and what was done with it (fixed, and how; appended as a design gap;
-   rejected or deferred, and why; or put to the maintainer as a dispute).
+   rejected or deferred, and why; put to the maintainer as a dispute; or
+   an addition kept where a reduction would answer it, and why).
    Tell it to hunt its range as before, not only the ledger's items; not to
    re-report a rejected finding or a dispute without new evidence; and to
    tag a finding that recurs on a mechanism in the ledger.
@@ -189,6 +190,9 @@ over at step 1 (ratect#929's D8).
      fixed, and what wasn't and why;
    - each design gap appended to a record, and each dispute put to the
      maintainer;
+   - each addition kept where a reduction would have answered its
+     finding, with its reason, and each cluster's routing question
+     ([Routing findings](#routing-findings)) and its answer;
    - what each sweep re-read and fixed, and any grep it ran;
    - the fixes no bug pass read, `git log <head the last bug pass
      read>..HEAD`, and those the two-axis review didn't read,
@@ -310,6 +314,27 @@ class decides the route (0028's Decision 3):
   issue, the question is "reopen?", about whatever the finding would
   change, and the report carries it.
 
+**Ask the routing question first** (#924's D15). Before settling a
+finding by adding, with a fix that adds or a gap appended, ask whether
+removing or reducing what it is about would answer it. Where one would,
+route it by what it removes:
+
+- nothing the record describes: an ordinary fix, with nothing appended,
+  or keep the addition and give the reason it earns its place, in the
+  ledger and the report;
+- only gaps appended in this call: append a gap that replaces them, as
+  #929's G15 replaced G14;
+- anything else the record describes, such as a decision or an earlier
+  gap: the record is heavier than its Problem needs, so the finding is
+  confirmed as a design flaw (#924's D16), citing what it removes, and
+  goes to the design stop.
+
+**A cluster gets the question too.** A mechanism that draws findings in
+two or more passes of one call, the two-axis review included, gets the
+routing question as a cluster before that pass's findings are routed,
+and again at each later pass that adds to it. The report gives each
+answer.
+
 **A recurring finding is a candidate design flaw, not a design stop.** A
 finding the reviewer tags as recurring on a mechanism in the ledger, or one
 you see repeat what an earlier round fixed, is checked against the record:
@@ -324,16 +349,16 @@ It fires on a confirmed design flaw, and on nothing else. The code stays
 as it is, and the flaw goes back to `settle-design` through the
 maintainer, as a fresh run on that mechanism at triage:
 
-- **Maintainer present:** put the flaw to them, with the decision it
-  cites and the finding's evidence. If they confirm it, the call ends
-  blocked, and they send the issue back to `needs-triage`, where
+- **Maintainer present:** put the flaw to them, with the record entries it
+  cites and the finding's evidence. If they confirm it, the call
+  ends blocked, and they send the issue back to `needs-triage`, where
   `settle-design` runs on that mechanism. If they class it otherwise, route
   it by the class they give.
 - **Maintainer absent:** the call ends blocked. Post the flaw on the
-  issue, under an "Open point to settle first" heading, with the decision
-  it cites and the evidence, and move the issue to `ready-for-human`
-  (ratect#911's blocked end), so no agent picks it up again before the
-  maintainer sends it back.
+  issue, under an "Open point to settle first" heading, with the record
+  entries it cites and the evidence, and move the issue to
+  `ready-for-human` (ratect#911's blocked end), so no agent picks it up
+  again before the maintainer sends it back.
 
 A change with no issue that reaches the design stop gets an issue first,
 since design work that needs a record needs one (#924's D11).
@@ -369,8 +394,7 @@ that wait is theirs.
 
 These are for you, while writing a fix; a reviewer can't act on them, so
 they stay out of the reviewers' brief, `agents/review-brief.md`, which holds
-the checks a reviewer applies. Each of these has caught something a review
-missed:
+the checks a reviewer applies.
 
 - **Anchor an inserted item on the preceding item's closing brace, never on
   the new one's attributes.** A Rust item's doc comment sits *above* its
@@ -398,6 +422,11 @@ missed:
   is wrong" — it measures churn, so a true claim about a hot file looks
   suspicious. Don't record its candidate count anywhere: the number rises
   when code moves and falls when a doc is fixed, so it measures neither.
+- **When a finding refutes prose that summarises a mechanism, claim less
+  before rewording it**: point at the thing, or say only what is false.
+  Each rewording is a new set of claims to refute: on ratect#979, each
+  attempt to describe an order drew new findings, and saying only what
+  was false ended it (ratect#973).
 - **Verify a claim before writing it, not after a reviewer questions it** —
   the review-time half of the change loop's write-prose step.
 - **A claim copied from the handoff is unverified.** The handoff is a
