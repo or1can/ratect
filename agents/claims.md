@@ -129,10 +129,14 @@ or a file it names), since the mark records them as they are at the tip.
 Its pending mark goes in a `fixup!` commit whose subject is `fixup!
 <that commit's full SHA>`, which the approval fold below folds in. That
 SHA names the commit only until the branch is rewritten, so a rebase of
-a branch holding a `fixup!` folds it in first, with
-`GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash <onto>` (without
-`-i`, git before 2.44 ignores `--autosquash`), and if that rebase stops,
-it is aborted with `git rebase --abort` and the agent asks. A branch
+a branch holding a `fixup!` folds it in first, onto the branch's
+unchanged base, with `GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash
+"$(git merge-base origin/main HEAD)"` (without `-i`, git before 2.44
+ignores `--autosquash`), with `HEAD`'s SHA noted first, `git diff <that
+SHA> HEAD` empty afterwards and every commit still building and passing
+its tests, as for the hand fold below, and only then rebases onto a newer
+`main`. If that fold stops, it is aborted
+with `git rebase --abort` and the agent asks. A branch
 holding pending marks or a `fixup!` is updated only that way: never with
 GitHub's "Update branch", whose rebase leaves the `fixup!` naming
 nothing and whose merge commit the fold refuses, and never with `git
@@ -160,7 +164,9 @@ listed version was rejected gets a `fixup!` commit of its own, holding
 the fix, the deletion of the rejected entry, and a `--pending` re-mark
 only if a second reading found it true, with a note on that entry saying
 what the reading found; the commit can then be approved, and the deleted
-entry, no longer in the tree, isn't. Merging is not approval.
+entry, no longer in the tree, isn't. That `fixup!` holds more than a
+pending entry, so it gets a `/ready` call before it is pushed (the
+`ready` skill's "After a done call"). Merging is not approval.
 
 Approving is the approval fold, `claims`' `fold-approvals` ([Folding
 approvals into their
@@ -190,7 +196,11 @@ and covers the `fixup!` commits listed under it too, a rejected mark's
 `--pending` re-mark included, so those are read in the preview first.
 `--apply` folds every `fixup!` and writes the maintainer's bare name as
 each approved entry's `by`: there is no approval commit and no message
-line, and `by` is the record of who approved. A commit not named keeps
+line, and `by` is the record of who approved. After any fold on this
+page, by `fold-approvals` or by hand, every commit must still build and
+pass its tests (guideline 13): a fix folded into an earlier commit can
+use something only a later one adds. If one doesn't, the branch goes back
+to where it was before the fold, and the agent asks. A commit not named keeps
 its marks pending. If the fold's rebase stops, it puts the branch back;
 the agent asks the maintainer rather than reworking the `fixup!`
 unasked. A branch never pushed is pushed with `git push -u origin
@@ -212,10 +222,12 @@ folded can't merge either. `fold-approvals` refuses a range with nothing
 pending; that range's `fixup!` commits are folded by hand with
 `GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash "$(git merge-base
 origin/main HEAD)"`, under the fold's preconditions: `HEAD`'s SHA is
-noted first, `git diff <that SHA> HEAD` must be empty afterwards, and
-the result is pushed as above. If the rebase stops, it is aborted with
-`git rebase --abort`; if the diff isn't empty, the branch goes back with
-`git reset --hard <that SHA>`; either way the agent asks. The job checks
+noted first, `git diff <that SHA> HEAD` must be empty afterwards, every
+commit still builds and passes its tests, and the result is pushed as
+above. If the rebase stops, it is aborted with
+`git rebase --abort`; if the diff isn't empty, or a commit doesn't build
+or pass its tests, the branch goes back with `git reset --hard <that
+SHA>`; either way the agent asks. The job checks
 the whole file, not the pull request's change. A pending mark that
 reaches `main` anyway can't be folded, since `main` can't be rewritten:
 it is approved by a commit of its own, in a pull request of its own,

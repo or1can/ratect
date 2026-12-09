@@ -26,14 +26,18 @@ implementing [#930](https://github.com/or1can/ratect/issues/930):
 Decision 2 now says that `check-design` may also mark a decision
 doubted, as #924's D8 and D14 already did, and the "tools land one
 sub-issue at a time" consequence no longer says `check-design` doesn't
-exist.
+exist. Amended by [#929](https://github.com/or1can/ratect/issues/929),
+under which `ready` reviews committed work as commit ranges, and which
+moves guideline 15 from before each commit to before push (#924's D18 as
+amended on 2026-12-08): the Context, Decision 1's table, and the "tools
+land one sub-issue at a time" consequence.
 
 ## Context
 
 Two skills under `.claude/skills/` split review between them:
 `settle-design`, which settles a ticket's open mechanisms before code is
 written, and `ready`, which runs the bug review and the two-axis review over
-a change before it is committed. The line between them had worn away, and
+a change before it ships. The line between them had worn away, and
 three things showed it.
 
 **Review passes almost never came back clean.** Of the 98 bug reviews
@@ -65,7 +69,7 @@ argument.
 | --- | --- | --- | --- |
 | **`settle-design`** | at triage only | Makes the design clear, actionable and achievable: the thorough, adversarial critique happens here, and it writes the design record | run at implementation, or at `ready`'s design stop: a design flaw comes back to it as a fresh run on that mechanism |
 | **`check-design`** (new) | before implementation starts | A light pass, close to triage: given what is known now, does each decision still hold, is a case missing, and do the acceptance criteria still agree with the record? | critique the design, run a reviewer, or loop |
-| **`ready`** | before each commit ([AGENTS.md](../AGENTS.md) guideline 15) | Is the implementation good, does it meet the record, the spec and this repo's standards, and does it have bugs? | change a recorded decision |
+| **`ready`** | before push, and before reporting work done or opening its PR ([AGENTS.md](../AGENTS.md) guideline 15) | Is the implementation good, does it meet the record, the spec and this repo's standards, and does it have bugs? | change a recorded decision |
 
 `settle-design` reads the ticket, what triage has established so far (or
 its brief, on a re-run after one is posted), the ADRs they cite, its
@@ -210,8 +214,7 @@ are defined in [CONTEXT.md](../CONTEXT.md)'s "Design review" section.
 - **Process terms enter a product glossary.** [`agents/domain.md`](../agents/domain.md)
   makes CONTEXT.md the single glossary, so they go there, named so that
   "gap" never collides with **Parity gap**.
-- **The tools land one sub-issue at a time.** Until #929 lands, `ready`
-  finds what's unreviewed as it did before #928;
-  [AGENTS.md](../AGENTS.md)'s "Settling design" section says so. Work
-  on #924 itself is reviewed under its interim rule until the new tools
-  exist: once both #929 and #930 have landed.
+- **The tools land one sub-issue at a time.** Work on #924 itself was
+  reviewed under its interim rule until the new tools existed, once both
+  #929 and #930 had landed. Under #929, a `ready` call reviews the whole
+  change, committed, and nothing records what an earlier call read.

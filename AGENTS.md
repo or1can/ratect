@@ -406,12 +406,14 @@ for — note that in `TODO.md` instead.
     --format='%h %(trailers:only)' origin/main..HEAD` — rather than finding
     out from a required status.
 14. **Architecture Decision Records** ([`decisions/`](decisions/)): the home for a decision's rationale is decided by whether it's **cross-cutting or version-scoped**. A decision referenced from more than one place — the two-binary split, the labels namespace, the native config format — becomes an ADR — a new `decisions/NNNN-slug.md`<!-- example --> file (`NNNN` the next number in sequence) with `Status`, `Context`, `Decision`, `Alternatives considered`, and `Consequences` sections; `RELEASES.md`'s own entry for that release then just links to it, same as it links to the release's Milestone. A decision that belongs to one release stays **inline** in that release's own GitHub issue (its "Implementation Decisions" section — see [decisions/0008](decisions/0008-tracking-release-scope-with-github-issues.md)) — don't extract it. Practical trigger: a decision earns an ADR the moment it's about to be referenced from a *second* place; most never cross that line. ADRs are append-only like the versioned lists once the release implementing them ships — supersede and link forward, never delete; before that, a refinement found while implementing one is folded into the record, its status line saying what changed and naming the rework issue, which goes in the same Milestone. See [`decisions/README.md`](decisions/README.md) for the full convention.
-15. **Review before committing, not after.** Run `/ready` over the working
-    diff *before* each commit, not over a run of commits afterwards, and
-    before reporting work as done: it runs whichever of the bug review and
-    the two-axis review hasn't covered the change yet, and briefs both
-    reviewers with [`agents/review-brief.md`](agents/review-brief.md), the
-    checks they apply and how they class a finding.
+15. **Review before push.** Run `/ready` before each push, and before
+    reporting work as done or opening its PR: it reviews the whole change
+    as committed, the branch since its merge-base with `origin/main`, with
+    both the bug review and the two-axis review, and briefs both reviewers
+    with [`agents/review-brief.md`](agents/review-brief.md), the checks
+    they apply and how they class a finding. Commit as you go; a review's
+    fixes are commits too, folded once it is settled (the `ready` skill
+    says how).
 16. **Fix the class, not the instance — and say what you swept.** A review
     finding is a *sample*. Before fixing it, ask what else in the codebase has
     that shape and go and look; then report the sweep, including when it comes
@@ -480,7 +482,7 @@ per issue — why three, and what each must not do, is
    actionable and achievable, and writes the record.
 2. **`check-design`**, before implementation starts: does the record still
    hold, given what is known now? It does not critique the design.
-3. **`ready`**, before each commit (guideline 15): does the change meet the
+3. **`ready`**, before push (guideline 15): does the change meet the
    record, its spec and this repo's standards, and does it have bugs?
 
 `settle-design` and `ready` brief their reviewers with
@@ -489,10 +491,6 @@ plugin's `triage`, `implement` and `implement-spec` skills can't call any
 of them, so `.claude/hooks/design-review-reminder.py` adds a reminder when
 a prompt starts one of them: `triage` to run `settle-design`, and
 `implement` or `implement-spec` to run `check-design`.
-
-The tools are being built in ratect#924's sub-issues. Until ratect#929
-settles review coverage, `ready`'s step 1 finds what's unreviewed as it
-did before ratect#928.
 
 ### Writing skills and agent docs
 
