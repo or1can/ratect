@@ -23,8 +23,9 @@ tag.
 - **Design gap**: the record is silent on the case. Fix it in flow, and
   append the case to the record.
 - **Design flaw**: the record is wrong, or the fix would change one of its
-  decisions; cite that decision's id. This is the **design stop**: the
-  mechanism goes back to `settle-design`, through the maintainer.
+  decisions; cite that decision's id. A record heavier than its Problem
+  needs is wrong. This is the **design stop**: the mechanism goes back to
+  `settle-design`, through the maintainer.
 - **Dispute**: argues against a recorded decision without new evidence.
 
 ## Disputes

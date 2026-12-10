@@ -97,7 +97,10 @@ settle-design's to keep.
 - `Mechanisms`: each mechanism the issue changes, its actors, and a table
   of state by actor where one fits; or a pointer to its owning record.
   Either form carries each break-the-design pass's simpler-design line
-  for it from this issue's run.
+  for it from this issue's run. A pass's line about a premise goes, in
+  this issue's record, beside the decision or mechanism it tests (on the
+  pointer line where another record owns it), and under `Problem` only
+  for a must-hold or a constraint (ratect#924's D27).
 - `Decisions`: each a paragraph starting `**D1. <what>.**`, saying why, with
   the alternatives rejected and why (`- *Rejected:* ...`) and its accepted
   cost (`- *Accepted cost:* ...`). The rejected alternatives are what let a

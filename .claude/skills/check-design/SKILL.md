@@ -112,6 +112,13 @@ subagent, where nothing asked gets answered.
    is a dispute, which the record's rejected alternatives usually already
    answer; don't raise it here.
 
+   Ask the same of each rejected alternative's reason (#924's D14): does it
+   still hold, given evidence dated on or after its decision's latest
+   `amended DN,` line in the amendment log, or the record's creation where
+   there is none? A reason that is gone makes that decision doubted,
+   whatever the alternative's size: don't judge which design is simpler,
+   which is critique.
+
    - A **design gap**, a case the record is silent on whose answer changes
      no decision, is appended without asking:
      `uv run tools/design-record.py append <number> gap --by check-design`,

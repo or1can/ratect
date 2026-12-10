@@ -194,9 +194,10 @@ the `fixup!` commits that fold into it. `--approve` names each commit
 whose marks the maintainer approved, by the SHA they were listed under,
 and covers the `fixup!` commits listed under it too, a rejected mark's
 `--pending` re-mark included, so those are read in the preview first.
-`--apply` folds every `fixup!` and writes the maintainer's bare name as
-each approved entry's `by`: there is no approval commit and no message
-line, and `by` is the record of who approved. After any fold on this
+`--apply` folds every `fixup!`, and in each approved entry removes
+`review = "pending"` and writes `approved_by` with the maintainer's name,
+leaving `by` as the reader who wrote it: there is no approval commit and
+no message line, and `approved_by` is the record of who approved. After any fold on this
 page, by `fold-approvals` or by hand, every commit must still build and
 pass its tests (guideline 13): a fix folded into an earlier commit can
 use something only a later one adds. If one doesn't, the branch goes back
