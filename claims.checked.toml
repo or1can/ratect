@@ -62,10 +62,10 @@ file = ".claude/skills/ready/SKILL.md"
 mode = "stale-claims"
 unit = "176c73168c079b9d"
 copies = 1
-note = "Re-read Fix commits against agents/claims.md: its folds' preconditions and failure handling match G9 and G12; true."
+note = "Read Fix commits in full against agents/claims.md: its hand-fold paragraph says what to do when the rebase stops (abort) or the diff is not what it should be (reset --hard to the noted SHA, then ask), as this section says it does; the fold-approvals check names `git diff <noted SHA> HEAD` in both ways of folding."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { ".claude/settings.json" = "3f20d7b22c49c17e", "agents/claims.md" = "c5716e0f7cf6e205" }
+subjects = { ".claude/settings.json" = "3f20d7b22c49c17e", "agents/claims.md" = "6fcfd99ee86b946c" }
 
 [[mark]]
 file = ".claude/skills/ready/SKILL.md"
@@ -4410,10 +4410,10 @@ file = "agents/review-brief.md"
 mode = "stale-claims"
 unit = "2ac8ff8d7ace6258"
 copies = 1
-note = "Re-read the intro against ready's report bullets with the declined-reduction line removed: the brief names none of them; both tools still brief with this file and the habits still live in ready."
+note = "Re-read the intro against ready's fold sentence, which now notes HEAD before either way of folding and names the diff in both: the brief names neither way of folding; both tools still brief with this file and the habits still live in ready."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { ".claude/skills/ready/SKILL.md" = "5cbca60e6082a9af", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef" }
+subjects = { ".claude/skills/ready/SKILL.md" = "34c13ccdf338d15f", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef" }
 
 [[mark]]
 file = "decisions/0001-two-binaries.md"

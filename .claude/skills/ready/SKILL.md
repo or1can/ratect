@@ -255,9 +255,10 @@ one, it doesn't exist yet: fix what the hook found and commit again.
 
 Once the call has ended done, the `fixup!` commits are **folded**, onto
 the unchanged base B, before any rebase onto a newer `origin/main`: note
-`HEAD`'s SHA, run `GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash <B>`,
-and check `git diff <noted SHA> HEAD` is empty; or run `fold-approvals`,
-and check that diff changes only approval lines in
+`HEAD`'s SHA, then either run
+`GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash <B>` and check
+`git diff <noted SHA> HEAD` is empty, or run `fold-approvals` and check
+that `git diff <noted SHA> HEAD` changes only approval lines in
 `claims.checked.toml`: each approved entry loses `review = "pending"` and has
 `approved_by` written, its `by` unchanged. That diff checks the last commit's tree only, and a
 fix folded into an earlier commit can use something only a later one
