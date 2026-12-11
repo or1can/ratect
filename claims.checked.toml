@@ -441,6 +441,16 @@ subjects = { "ratect-core/src/include_trust.rs" = "50c5ced25f3b1a90" }
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-about-elsewhere"
+unit = "090df8e2b6361173"
+copies = 1
+note = "Read against decisions/README.md's intro (\"kept where they can be linked to instead of re-explained\"), which the paragraph links at its end, and decisions/0008 on version-scoped decisions staying in their issue."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-about-elsewhere"
 unit = "0c7a81b524bdf62b"
 copies = 1
 note = "Checked against tools/check-doc-links.py main: it runs `cargo clean --doc` (which printed \"Removed 729 files\", the whole target/doc) before passes that all use --no-deps, so dependencies' pages are not rebuilt."
@@ -459,11 +469,51 @@ subjects = {}
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-about-elsewhere"
+unit = "2c8a2309c4a61993"
+copies = 1
+note = "Same reading of decisions/0008, which the clause links."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = { "decisions/0008-tracking-release-scope-with-github-issues.md" = "c0ca83a9e98e7a0a" }
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-about-elsewhere"
+unit = "366d2d7abc9887df"
+copies = 1
+note = "Read against cc79f5ea's body (\"provenance without a CLA's friction\"), CONTRIBUTING.md's DCO section, and the ruleset's required \"Signed-off-by\" check (gh api, 2026-12-11)."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-about-elsewhere"
 unit = "3d0080a6f0387069"
 copies = 1
 note = "Checked against the Command enum in ratect/src/main.rs: Run, Tasks, Services (Up/Down/List), Caches, Includes, Resources, Doctor, Config, Completions."
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = { "docs/captures/doctor.ansi" = "233c1ab50cc7e71f", "docs/includes.md" = "7327593788ec3ba8", "ratect-core/src/convert.rs" = "cf9c6752d1f95ef7", "ratect-core/src/engine/services.rs" = "9919408711d7dad7" }
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-about-elsewhere"
+unit = "416f04696641c737"
+copies = 1
+note = "Same reading of .cargo/audit.toml and ci.yml's audit job, which holds the \"Nothing compiles rsa 0.9\" step."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-about-elsewhere"
+unit = "444fef886b8e0dd3"
+copies = 1
+note = "Read against ratect-core/Cargo.toml, which declares no clap; clap and clap_complete are in the two binaries' Cargo.toml only."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
 
 [[mark]]
 file = "AGENTS.md"
@@ -523,20 +573,41 @@ subjects = { "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/worked-exampl
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-about-elsewhere"
-unit = "982452f493bc7c0a"
-copies = 1
-note = "Same reading: the CI step it refers to is ci.yml's \"Nothing compiles rsa 0.9\" in the audit job, which passes today and failed when ssh-key's rsa feature was turned back on."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = {}
-
-[[mark]]
-file = "AGENTS.md"
-mode = "claim-words-about-elsewhere"
 unit = "a4c94cd148ace967"
 copies = 1
 note = "ui.rs:1416-1427: print_stderr_class prints Error/Warning/Notice on the stderr console. The progress loggers (simple.rs:71, fancy.rs:734, interleaved.rs:240) write progress to the progress console. decisions/0017:92-93 says the progress console is stderr for ratect and stdout for ratect-compat. That matches 'progress on the progress console', with notices, warnings and errors on stderr."
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = { "ratect-core/src/ui.rs" = "3053430b40f9f56f" }
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-about-elsewhere"
+unit = "a726e6b6c6b9d5d7"
+copies = 1
+note = "Same ruleset reading; the DCO check is the required \"Signed-off-by\" and Claims Marks is required."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-about-elsewhere"
+unit = "b5788f9907c0ba37"
+copies = 1
+note = "Read against guideline 8: the GitHub Release body is that release's CHANGELOG.md section via tools/changelog-section.py. The Keep a Changelog purpose is the maintainer's answer in #983's implementation session (2026-12-11), named in the sweep commit's body."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = { "CHANGELOG.md" = "17db64bd6a9744155ec957df2ba30738e81487f6" }
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-about-elsewhere"
+unit = "ba97f603e95bc2a2"
+copies = 1
+note = "Purpose (Conventional Commits) is the maintainer's answer in #983's implementation session (2026-12-11), named in the sweep commit's body; the sentence names no other file."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
 
 [[mark]]
 file = "AGENTS.md"
@@ -586,6 +657,16 @@ subjects = {}
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-counts"
+unit = "3000daa44a449a39"
+copies = 1
+note = "\"3\" is guideline 3's number, not a count; guideline 3 (Dependency Management) states why CLI-only dependencies stay out of ratect-core."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-counts"
 unit = "301d8942b5c098f7"
 copies = 1
 note = "Read against ENTRY_MARKERS: \"one binary only\" is the two explicit markers' meaning, and **ratect.toml:** maps to ratect there."
@@ -595,20 +676,31 @@ subjects = { "tools/changelog-section.py" = "3aa2268c4f4d04b1" }
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-counts"
-unit = "52723df576c6ea2d"
+unit = "444fef886b8e0dd3"
 copies = 1
-note = "Checked against .github/workflows/ci.yml: every job's runs-on is ubuntu-latest/ubuntu-24.04 except windows-check (windows-latest); no workflow runs cargo test on Windows (#839)."
-by = "Claude Code agent, approved by Kevin Rogers"
+note = "The matched \"one\" is a pronoun (\"each dependency is one we need\"), not a count; the sentence states no number. Purposes are the maintainer's answer in #983's implementation session (2026-12-11), named in the sweep commit's body."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-counts"
-unit = "547fc36ef5bfc30a"
+unit = "49ab974aad0c372c"
 copies = 1
-note = "Checked with gh: open milestones are titled ratect 0.13.0 to 0.17.0, closed ones in full (ratect-compat 0.33.0 · ratect 0.12.0), so naming by version while open matches both. The rename at close is inferred from that."
+note = "Read this sentence (adds a twin; only for a new property, not a new value; a change of meaning, which nothing enforces) against ratect-core/tests/format_twins.rs's //! doc: every schema property must appear in a case unless UNCOVERABLE says why, so a new property is caught and a new value or changed meaning is not. Purpose from #572's Problem item 1."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-counts"
+unit = "52723df576c6ea2d"
+copies = 1
+note = "Checked against .github/workflows/ci.yml: every job's runs-on is ubuntu-latest/ubuntu-24.04 except windows-check (windows-latest); no workflow runs cargo test on Windows (#839)."
 by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "CHANGELOG.md" = "6ac99a6fca5bf3d016b951e4ba7c69d53f5e9ff5", "decisions/0008-tracking-release-scope-with-github-issues.md" = "657042ecbcb3f9e6" }
+subjects = {}
 
 [[mark]]
 file = "AGENTS.md"
@@ -650,6 +742,16 @@ subjects = { "tools/check-doc-links.py" = "bd4bfeb573196e1f" }
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-counts"
+unit = "857e2c991cc40539"
+copies = 1
+note = "Read against 51eec895's AGENTS.md text (git add -A swept two intended commits into one, twice in a day) and 34dc5130's body (the interactive-rebase recovery squashed the pair it was meant to split)."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-counts"
 unit = "89a188d03b36d336"
 copies = 1
 note = "Counted: 99 entries under ratect-compat/tests/fixtures and 20 under ratect/tests/fixtures, each \"about\" as written."
@@ -673,6 +775,16 @@ copies = 1
 note = "Corrected example read against CHANGELOG.md's heading for ratect-compat 0.22.0 and ratect 0.2.0 and the ratect/v0.2.0 tag; the rest of the sentence is the previously read #801 wording."
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = { "CHANGELOG.md" = "8e096c328bd513dabe9eb631195af67ba281b095", "decisions/0001-two-binaries.md#consequences" = "8eba7eb5478a489d" }
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-counts"
+unit = "a68c377f576ece5c"
+copies = 1
+note = "Read against decisions/0008's Decision (\"the Milestone's own state is the readiness gate\") and gh's milestone list on 2026-12-11: the open version milestones are ratect 0.14.0 to 0.17.0, each named for its version, beside themed holding milestones (Docs: content, Targeting, Windows); the closed version milestones, ratect-compat 0.27.0 · ratect 0.6.0 to ratect-compat 0.34.0 · ratect 0.13.0, match their CHANGELOG.md headings, beside one closed themed one (Docs: site infrastructure)."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = { "CHANGELOG.md" = "17db64bd6a9744155ec957df2ba30738e81487f6", "decisions/0008-tracking-release-scope-with-github-issues.md" = "c0ca83a9e98e7a0a" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -704,6 +816,16 @@ subjects = { "ratect-core/src/diagnostics.rs" = "e8322fb2ac9a3a3d" }
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-counts"
+unit = "ccd7f9b204d0dba7"
+copies = 1
+note = "Read this sentence against #572 (title: protect format-divergent behaviour ... from regressions) and ratect-core/src/config_tests.rs, which holds a_compact_volume_is_literal_in_a_yaml_include_and_evaluated_in_toml, one test covering both sides."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-counts"
 unit = "dfcf0f3261d36400"
 copies = 1
 note = "Each of the three classes has a method in agents/probing.md, each taken from a run recorded on ratect#813 (#236 rootful, #237 rootless and userns-remap)."
@@ -718,15 +840,6 @@ copies = 1
 note = "Re-read against ci.yml's claims job: its grant step writes the same five commands as AGENTS.md's TOML block; with that list and the contributor's own claims.local.toml, three places."
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = { ".github/workflows/ci.yml" = "a0ac475e101f67c7", "agents/claims.md" = "17ea62e5c299c295" }
-
-[[mark]]
-file = "AGENTS.md"
-mode = "claim-words-counts"
-unit = "ef6352264bc70894"
-copies = 1
-note = "Test exists at config_tests.rs a_compact_volume_is_literal_in_a_yaml_include_and_evaluated_in_toml, one test covering both formats; replaced the removed test's name"
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = {}
 
 [[mark]]
 file = "AGENTS.md"
@@ -776,6 +889,16 @@ subjects = { ".github/workflows/ci.yml" = "43a1bae83cecb299", ".github/workflows
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-totalising"
+unit = "2c8a2309c4a61993"
+copies = 1
+note = "Read against decisions/0008's Alternatives considered (\"A clone of this repo should still show what every release was without GitHub being reachable\") and its Decision: a new entry is a short pointer to its closed Milestone, written once after the release ships."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = { "decisions/0008-tracking-release-scope-with-github-issues.md" = "c0ca83a9e98e7a0a" }
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-totalising"
 unit = "301d8942b5c098f7"
 copies = 1
 note = "Read against tools/changelog-section.py's ENTRY_MARKERS and filtered_subsection: only the three markers at the very start of a top-level entry filter, and any other text, a mid-entry \"(ratect only)\" included, reaches both binaries' notes; tests in tools/test_changelog_section.py pin each."
@@ -794,11 +917,31 @@ subjects = {}
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-totalising"
+unit = "366d2d7abc9887df"
+copies = 1
+note = "Read against cc79f5ea's body (\"provenance without a CLA's friction\") and the ruleset's required \"Signed-off-by\" check (gh api, 2026-12-11)."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-totalising"
 unit = "37d154cd90ff80e1"
 copies = 1
 note = "Ran the script on macOS with an ungated call to a cfg(unix)-only fn (E0425, exit 101) and with a helper used only from cfg(unix) code (never used under -D warnings, exit 101); main exits 0"
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = { "tools/check-windows-build.py" = "f595fdaa44a0a1d8" }
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-totalising"
+unit = "416f04696641c737"
+copies = 1
+note = "Read against .cargo/audit.toml: each entry carries what it covers, why accepted, mitigation and removal. RUSTSEC-2026-0387's fix is in a stable crypto-bigint release that no stable ssh-key can take (ssh-key 0.7 is a release candidate), which is the sentence's first exception; RUSTSEC-2023-0071's rsa 0.9 is in Cargo.lock but not compiled, the second, which ci.yml's \"Nothing compiles rsa 0.9\" step checks. Purpose is the maintainer's answer in #983's implementation session (2026-12-11), named in the sweep commit's body, in the maintainer's own wording."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
 
 [[mark]]
 file = "AGENTS.md"
@@ -830,6 +973,16 @@ subjects = { ".github/workflows/release.yml" = "0a212b498601f490", "CHANGELOG.md
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-totalising"
+unit = "49ab974aad0c372c"
+copies = 1
+note = "Read this sentence against #572's Problem item 1 (a field the TOML front end resolves differently drifts unnoticed) and ratect-core/tests/format_twins.rs's //! doc: every schema property must appear in a case unless UNCOVERABLE says why, which catches a new property, not a new value or a change of meaning, as the sentence says."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-totalising"
 unit = "50411d2b85f9fba2"
 copies = 1
 note = "ratect-compat/src/main.rs:556 and ratect/src/main.rs:645 call image_reference::check_tag on every --tag-image value at parse time. Running `ratect-compat --tag-image c=BAD:tag t` exits 125 with 'BAD:tag is not a valid image tag: ... must be lowercase'. engine.rs:2176-2189 checks the automatic tag and every extra tag before the build."
@@ -857,29 +1010,11 @@ subjects = {}
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-totalising"
-unit = "6433e70ea5a92f8c"
-copies = 1
-note = "Checked: .gitignore:29 lists claims.local.toml; claims v0.28.1's executable-claims refuses an ungranted command as a gate finding (decisions/0001 there), and AGENTS.md, docs/worked-examples.md, docs/getting-started.md and docs/ratect-compat-config-reference.md carry verify markers."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = {}
-
-[[mark]]
-file = "AGENTS.md"
-mode = "claim-words-totalising"
 unit = "67937d8390ff1b45"
 copies = 1
 note = "Read against docs/worked-examples.md, getting-started.md and file-ownership.md: the five ecosystem configs, getting-started's three anchors and identity's slices are all {{#include}}d from examples/; the hand-typed tag quotes (getting-started.md:32, the config reference's rust snippets) agree with the examples after this change."
 by = "claims:reading-agent (claude-opus-5-5), with Claude Code agent (claude-opus-5-5)"
 approved_by = "Kevin Rogers"
-subjects = {}
-
-[[mark]]
-file = "AGENTS.md"
-mode = "claim-words-totalising"
-unit = "6849478ca474b4b5"
-copies = 1
-note = "decisions/README.md:54-61 says the same: supersede and link forward, never delete; append-only once the implementing release ships; a refinement before then is folded in, with the status line naming the rework issue."
-by = "Claude Code agent, approved by Kevin Rogers"
 subjects = {}
 
 [[mark]]
@@ -922,6 +1057,16 @@ subjects = {}
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-totalising"
+unit = "8c4350144110c2be"
+copies = 1
+note = "Read against 51eec895's body: report sweeps that come back clean, because a negative result is information and stops it being re-derived."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-totalising"
 unit = "94f1f4849df0f36e"
 copies = 1
 note = "Corrected example read against CHANGELOG.md's heading for ratect-compat 0.22.0 and ratect 0.2.0 and the ratect/v0.2.0 tag; the rest of the sentence is the previously read #801 wording."
@@ -946,15 +1091,6 @@ note = "Read against ci.yml's worked-examples job: the loop runs build, test, ru
 by = "claims:reading-agent (claude-opus-5-5)"
 approved_by = "Kevin Rogers"
 subjects = { "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/worked-examples.md" = "e78371101742f5a7" }
-
-[[mark]]
-file = "AGENTS.md"
-mode = "claim-words-totalising"
-unit = "982452f493bc7c0a"
-copies = 1
-note = "Checked against .cargo/audit.toml: its header now states the same rule with the same not-compiled exception, RUSTSEC-2023-0071's entry relies on it and names the ci.yml step, and RUSTSEC-2026-0387's entry says no stable ssh-key can take its fix."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = {}
 
 [[mark]]
 file = "AGENTS.md"
@@ -986,11 +1122,31 @@ subjects = { "ratect-core/src/ui.rs" = "3053430b40f9f56f" }
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-totalising"
+unit = "a726e6b6c6b9d5d7"
+copies = 1
+note = "Read against gh api repos/or1can/ratect/rulesets/19050737 on 2026-12-11: no bypass actors; deletion, non_fast_forward and pull_request rules; required checks Format, Clippy, Rustdoc, Build & Test, Tools Tests, Docker Integration Test, Dev-env CLI smoke test, Security Audit, Signed-off-by, Release Pipeline Config, Claims Marks (not Claims, Worked Examples, Windows Check, Coverage Report); merge methods merge and rebase. Purpose is the maintainer's answer in #983's implementation session (2026-12-11), named in the sweep commit's body."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-totalising"
 unit = "aa022f6a35c58565"
 copies = 1
 note = "Checked against .github/workflows/ci.yml: every job's runs-on is ubuntu-latest/ubuntu-24.04 except windows-check (windows-latest), which runs cargo check --workspace --all-targets --all-features with RUSTFLAGS -D warnings; no workflow runs cargo test on Windows, and Unix-only tests are gated cfg(unix) (#839)."
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = { ".github/workflows/ci.yml" = "15a474e4729b5fd6" }
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-totalising"
+unit = "b294c9e45f424382"
+copies = 1
+note = "Read against decisions/0001 (field-for-field, drop-in, forever), 0003's Mixed TOML/YAML includes and 0021's Context: a container declared in a .yml may use no native field and keeps Batect's meaning, even as a native project's root or include."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = { "decisions/0001-two-binaries.md" = "488c1f45582e5ed3", "decisions/0003-ratect-native-config-format.md" = "6ff871de354b4fd0", "decisions/0021-native-field-follows-its-file.md" = "ac3222999acf2853" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -1009,6 +1165,16 @@ copies = 1
 note = "ratect-core/tests/written_for_fields.rs:15-35: one test makes each string in each ratect.toml twin malformed and compares the loader's refusal with the backslash detector, which reads written_for's expression list. every_string_location_in_the_native_schema_is_set_to_a_string_by_some_twin requires each schema string location to be set, unless NOT_SETTABLE (line 65+) exempts it."
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = {}
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-totalising"
+unit = "b915237d814d5e6c"
+copies = 1
+note = "Read against decisions/0009's Consequences (\"Resolved upstream\"): committed config can no longer authorize execution on its own; .gitignore lists claims.local.toml."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = { "decisions/0009-adopt-claims-plugin.md" = "ad6358774eac2a5b" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -1059,6 +1225,16 @@ subjects = {}
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-totalising"
+unit = "dcdd6e4e1ba4b2f7"
+copies = 1
+note = "Read against decisions/README.md's append-only paragraph (append-only protects a decision once the release that implements it ships; a refinement before that is folded in, with the rework issue in the same Milestone). Purpose is the maintainer's answer in #983's implementation session (2026-12-11), named in the sweep commit's body; the edit-in-place question is #987."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-totalising"
 unit = "e4c117692e663b81"
 copies = 1
 note = "\"tracing for diagnostics only ... stderr and respect RUST_LOG\" checked against ratect/src/main.rs:657-663 (EnvFilter::try_from_default_env, default info, writer ui::raw_mode::stderr) and ratect-compat/src/main.rs:585; the remaining tracing::warn! sites (git_include.rs:374/751/753/951/958/1026, docker.rs:1366/1392, connection.rs:818, ratect-compat main.rs:1018) are all best-effort failures that don't change the run's outcome, which decisions/0017:116-118 classes as diagnostics. | \"never routed through tracing\" checked: the interrupt notice, --no-cleanup reminder, warnings and errors go through TaskEvent::Notice/Warning/Error posts (engine.rs:1777/1944/1960/3173/3326/3647, docker.rs:1276/3057/3177), and no warn!/error! sits beside any of them; caveat: git_include.rs:374 logs a leftover staging directory through tracing, which this sentence's \"cleanup that left something behind\" could be read to cover, though 0017 is about task cleanup. | \"every logger prints on stderr whatever the style\" checked against ui.rs:1420 print_stderr_class, which is called first by simple.rs:71, fancy.rs:734, interleaved.rs:240 and QuietEventLogger (ui.rs:903); exit_code.rs:206-213 already_reported lists the run failures plus VerbFailuresReported, and both mains skip their Error: line for it (ratect/src/main.rs:809, ratect-compat/src/main.rs:862). | \"never both printed and logged above debug\" checked: every warn!/error! site listed above has no event-sink post beside it, and the one printed-with-breadcrumb pair (docker.rs:1274-1276, raw-mode restore) pairs a debug! with TaskEvent::Warning, the pattern 0017:125-127 allows. | Prior note still holds, since the fix commits change no .rs file (git diff origin/main..HEAD --stat -- '*.rs' is empty). Rechecked: ratect/src/main.rs:657-663 is EnvFilter::try_from_default_env with default info and writer ui::raw_mode::stderr. Updated: decisions/0017's diagnostics test now sits at 0017:114-119 (shifted +1 by the fix commit's survey edit). | \"never routed through tracing\" prior note still holds, with no .rs changes in the fix commits: the interrupt notice, --no-cleanup reminder, warnings and errors are TaskEvent posts (engine.rs:1777 and the others cited before), and decisions/0017:121-124 still lists them as printed. The git_include.rs:374 staging-dir caveat still applies. | \"every logger prints on stderr whatever the style\" rechecked: ui.rs:1420 print_stderr_class is unchanged, exit_code.rs:206 already_reported is unchanged, and the fix commits change no .rs file, so the prior note holds. | \"never both printed and logged above debug\" prior note still holds (no .rs changes); updated: 0017's matching rule (\"a printed message may have a debug! breadcrumb beside it, never a warn! twin\") is now at 0017:126-128."
@@ -1068,19 +1244,20 @@ subjects = {}
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-totalising"
-unit = "f8935000a1bf308f"
+unit = "eefb8feb050e6cc4"
 copies = 1
-note = "Read against tools/changelog-section.py's ENTRY_MARKERS and filtered_subsection: only the three markers at the very start of a top-level entry filter, and any other text, a mid-entry \"(ratect only)\" included, reaches both binaries' notes; tests in tools/test_changelog_section.py pin each."
-by = "Claude Code agent, approved by Kevin Rogers"
+note = "Read against a4ff977e's body: sessions loaded writing-for-agents only sometimes, since its own trigger depends on the model noticing; a repo pointer makes it the default."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-totalising"
-unit = "f9152af8c024dac1"
+unit = "f8935000a1bf308f"
 copies = 1
-note = "Read against the main branch protection ruleset via gh api on 2026-11-19: its required checks include Signed-off-by and Claims Marks and not Claims, Worked Examples, Windows Check or Coverage Report."
-by = "Kevin Rogers"
+note = "Read against tools/changelog-section.py's ENTRY_MARKERS and filtered_subsection: only the three markers at the very start of a top-level entry filter, and any other text, a mid-entry \"(ratect only)\" included, reaches both binaries' notes; tests in tools/test_changelog_section.py pin each."
+by = "Claude Code agent, approved by Kevin Rogers"
 subjects = {}
 
 [[mark]]
