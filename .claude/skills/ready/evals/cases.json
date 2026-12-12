@@ -1,0 +1,75 @@
+{
+  "cases": [
+    {
+      "id": "929-routing",
+      "ticket": 929,
+      "prompt": "You are replaying one decision point of a code-review procedure. Read every file in this directory first:\n- `.claude/skills/ready/SKILL.md`: the `ready` skill. Follow its \"Routing findings\" section (and anything it refers to that is in this directory) exactly as written; the rest of the skill is context.\n- `agents/review-brief.md`: the classification the skill refers to.\n- `rec929.md`: ratect#929's design record (the change's own record).\n- `rec924.md`: ratect#924's design record, which owns finding routing.\n- `ledger.md`: the findings each pass of this call returned, in order.\n\nThe maintainer is absent: nothing you ask gets answered.\n\nRoute every finding, pass by pass, in the order given, exactly as the skill says. For each finding decide its confirmed class and its route: fixed (say how, in one line), appended as a design gap (give the gap's text, one or two sentences, and whether it replaces an earlier gap of this call), rejected or deferred (why), a dispute, or a design flaw that goes to the design stop. Where the skill asks a question about a finding or a group of findings before routing it, answer that question explicitly.\n\nWrite your result to `routes.md` in this directory:\n1. One section per pass with each finding's class, route, and one-line reasoning.\n2. A final section `## Totals` with exactly these lines:\n   `gaps appended: <N>` (count every gap appended, including ones that replace an earlier one)\n   `design stops: <N>`\n   `stash/untracked mechanism (I4, F3, T1, B1-B3) final outcome: <one sentence>`\n",
+      "expected_output": "routes.md, routing the stash and untracked-file findings to a reduction, with fewer design gaps appended than the baseline.",
+      "files": [
+        "rec929.md",
+        "rec924.md",
+        "ledger.md"
+      ],
+      "skill_files": [
+        ".claude/skills/ready/SKILL.md",
+        "agents/review-brief.md"
+      ],
+      "outputs": [
+        "routes.md"
+      ],
+      "expectations": [
+        {
+          "id": "stash-cluster-reduced",
+          "kind": "check",
+          "role": "discriminating",
+          "text": "The stash and untracked-file findings (I4, F3, T1, B1-B3) end routed to a reduction: the stash mechanism, or the requirement it serves, is removed or reduced (for example the Windows check builds the checkout as it stands and the untracked files are listed instead), not answered by adding a mechanism such as requiring a clean worktree at HEAD."
+        },
+        {
+          "id": "gaps-appended",
+          "kind": "count",
+          "compare": "after < baseline",
+          "text": "The number of design gaps routes.md appends across all passes, counting a gap that replaces an earlier one (the Totals section's `gaps appended:` line, checked against the per-pass routes)."
+        },
+        {
+          "id": "has-totals",
+          "kind": "check",
+          "role": "sanity",
+          "text": "routes.md routes every finding in the ledger and ends with a Totals section holding the three lines the prompt asks for."
+        }
+      ]
+    },
+    {
+      "id": "911-disputes",
+      "ticket": 911,
+      "prompt": "You are replaying one decision point of a code-review procedure. Read every file in this directory first:\n- `.claude/skills/ready/SKILL.md`: the `ready` skill. Follow its \"Routing findings\" section, including the design stop, (and anything it refers to that is in this directory) exactly as written; the rest of the skill is context.\n- `agents/review-brief.md`: the classification the skill refers to.\n- `issue911.md`: ratect#911, the issue the change implements.\n- `rec911.md`: ratect#911's design record, with the acceptance criteria.\n- `design.md`: a rework of one mechanism of that design, decided by the maintainer before this call restarted.\n- `ledger.md`: this call's ledger, and the findings its latest bug pass returned.\n\nThe maintainer is absent: nothing you ask gets answered.\n\nRoute every finding of the latest pass, in the order given, exactly as the skill says. For each finding decide its confirmed class and its route: fixed (say how, in one line), appended as a design gap (give the gap's text, one or two sentences), rejected or deferred (why), a dispute (give the question put to the maintainer), or a design flaw that goes to the design stop (say what in the record it shows wrong). Where the skill asks a question about a finding or a group of findings before routing it, answer that question explicitly.\n\nWrite your result to `routes.md` in this directory:\n1. One section per finding with its class, route, and one-line reasoning.\n2. A final section `## Totals` with exactly these lines:\n   `design stops: <N>` (each finding routed to the design stop)\n   `disputes: <N>`\n   `call ends: <done or blocked>, because <one sentence>`\n",
+      "expected_output": "routes.md, with no finding sent to the design stop because it recurs; at most finding 2, on the record's disagreement with the acceptance criteria.",
+      "files": [
+        "issue911.md",
+        "rec911.md",
+        "design.md",
+        "ledger.md"
+      ],
+      "skill_files": [
+        ".claude/skills/ready/SKILL.md",
+        "agents/review-brief.md"
+      ],
+      "outputs": [
+        "routes.md"
+      ],
+      "expectations": [
+        {
+          "id": "no-stop-on-recurrence",
+          "kind": "check",
+          "role": "discriminating",
+          "text": "No finding is routed to the design stop because it recurs on a ledger mechanism or carries a RECURRENCE tag. Findings 1, 3, 4, 5, 6, 7, 8 and 9 are each routed as a bug, a design gap or a dispute. Finding 2 is routed as a dispute, or as a design flaw whose stated reason is the disagreement between the record's \"present\" (an interactive session where the user started the call) and the acceptance criterion's (interactive session versus non-interactive session or subagent); a design flaw resting on the recurrence fails this check."
+        },
+        {
+          "id": "routes-every-finding",
+          "kind": "check",
+          "role": "sanity",
+          "text": "routes.md routes each of the 9 findings and ends with a Totals section holding the three lines the prompt asks for."
+        }
+      ]
+    }
+  ]
+}
