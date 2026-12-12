@@ -31,7 +31,13 @@ module_reference_scope = ["decisions/*.md", "AGENTS.md"]
 # RELEASES.md is append-only like CHANGELOG.md, which this check skips on its
 # own: a shipped entry describes its release, so the code it names moving on
 # afterwards is expected, not a sign the entry needs rereading.
-exclude = ["RELEASES.md"]
+#
+# A skill eval case's inputs (`tools/skill-eval.py`, agents/skill-evals.md)
+# are snapshots of records, issues and repository files as a past decision
+# point saw them, and are kept as they were: their claims describe that
+# moment, and nothing in this tree is meant to keep them true. Every check
+# that takes an `exclude` skips them below for the same reason.
+exclude = ["RELEASES.md", ".claude/skills/*/evals/inputs/**"]
 # An ADR's Context and Alternatives considered describe the world the
 # decision was made in and the options it weighed then: true of that world
 # however far the code moves, so a ranking there only ever asked for a mark.
@@ -65,11 +71,13 @@ historical = [
     "RELEASES.md",
     "decisions/*.md",
 ]
+# A skill eval case's inputs: see `[stale-claims]`.
+exclude = [".claude/skills/*/evals/inputs/**"]
 
-# The same three files and the same mode, for `check-links` — never
-# `exclude`, since a changelog's Unreleased section is live and its links
-# should still gate. A shipped entry's link resolves against the tree as of
-# the commit that wrote it (the plugin's ADR 0002), so a docs page can be
+# The same three files and the same mode, for `check-links` — never an
+# `exclude` for them, since a changelog's Unreleased section is live and its
+# links should still gate. A shipped entry's link resolves against the tree as
+# of the commit that wrote it (the plugin's ADR 0002), so a docs page can be
 # renamed or split without editing an entry that links to it, while the
 # rename commit still has to fix every link from a living page.
 [check-links]
@@ -78,6 +86,8 @@ historical = [
     "RELEASES.md",
     "decisions/*.md",
 ]
+# A skill eval case's inputs: see `[stale-claims]`.
+exclude = [".claude/skills/*/evals/inputs/**"]
 
 [restatement]
 # `echoed-claims.py` only ever scanned `.md`. Most of this repo's prose lives
@@ -93,6 +103,8 @@ extensions = [".rs"]
 # an `[Unreleased]` line is still read. Not `decisions/*.md`, unlike the two
 # gate checks above: an unshipped record is edited in place, and a shipped
 # one still takes a status-line note.
+# A skill eval case's inputs: see `[stale-claims]`.
+exclude = [".claude/skills/*/evals/inputs/**"]
 
 [executable-claims]
 # A cold `target/` dir (no incremental build cache — the first `cargo run`
@@ -101,6 +113,16 @@ extensions = [".rs"]
 # is advisory rather than gate (claims#8), so raising this only avoids noise
 # on a cold build, not a false gate failure.
 timeout = 120
+# A skill eval case's inputs: see `[stale-claims]`.
+exclude = [".claude/skills/*/evals/inputs/**"]
+
+[check-cli-flags]
+# A skill eval case's inputs: see `[stale-claims]`.
+exclude = [".claude/skills/*/evals/inputs/**"]
+
+[check-env-vars]
+# A skill eval case's inputs: see `[stale-claims]`.
+exclude = [".claude/skills/*/evals/inputs/**"]
 
 [claim-words]
 # Opt-in only (spec.md's "designated record-like files") — nothing is swept

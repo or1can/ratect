@@ -45,6 +45,7 @@ history, from when it was the only binary.
 - `tools/claims.py` runs the `claims` CLI at the release the pre-commit hook pins. CI's new Claims Marks job fails while a mark in `claims.checked.toml` is still pending the maintainer's review, or while a pull request holds a `fixup!` commit. No effect on the released binaries; contributor-tooling only.
 - A pending `claims` mark is approved inside the commit that wrote it, with `claims fold-approvals`, which writes the approver's name as the mark's `approved_by`, rather than in an approval commit of its own. No effect on the released binaries; contributor-tooling only.
 - `tools/design-record.py` reads and writes an issue's design record, the only way ADR 0028's review skills read or write one. No effect on the released binaries; contributor-tooling only.
+- `tools/skill-eval.py` measures a change to `/settle-design`, `/check-design` or `/ready` by replaying committed cases under the skill text before and after it, in isolated `claude -p` sessions graded blind, and prints each case's result. Run by hand; every session is billed. No effect on the released binaries; contributor-tooling only.
 
 ### Changed
 
