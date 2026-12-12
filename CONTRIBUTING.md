@@ -59,9 +59,11 @@ The Python scripts under `tools/` (release notes extraction, the docs'
 captures and their `ansi` preprocessor, the README and doc-link checks,
 the release binaries' minimum-OS check, the local Windows type check,
 the `claims` CLI at the hook's pinned release, the design-record
-reader and writer, and `ready`'s range check)
+reader and writer, `ready`'s range check, and the design-review skills'
+eval runner)
 need Python 3.11 or later and nothing outside the standard library
-(the design-record script also runs an authenticated `gh`). Run
+(the design-record script also runs an authenticated `gh`, and the eval
+runner a logged-in `claude`). Run
 them with
 [uv](https://docs.astral.sh/uv/), which fetches a matching Python when
 yours is older:

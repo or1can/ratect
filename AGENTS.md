@@ -499,6 +499,11 @@ of them, so `.claude/hooks/design-review-reminder.py` adds a reminder when
 a prompt starts one of them: `triage` to run `settle-design`, and
 `implement` or `implement-spec` to run `check-design`.
 
+### Measuring a skill change
+
+Before changing `settle-design`, `check-design` or `ready`, measuring such a
+change, or adding an eval case for one, read `agents/skill-evals.md`.
+
 ### Writing skills and agent docs
 
 Before writing or changing a skill under `.claude/skills/`, a doc under

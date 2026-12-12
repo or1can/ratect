@@ -1320,11 +1320,10 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "2f519634b0b93218"
 copies = 1
-note = "Read guideline 15's mention of agents/review-brief.md (\"the checks they apply and how they class a finding\") against the brief as changed: true. The other guidelines cite nothing this commit changed and were not re-read."
+note = "Read guidelines 1-16 in full against every subject: the decisions they cite (0001, 0003, 0008, 0010, 0015, 0017, 0020, 0021, 0028, README), CONTRIBUTING.md, ROADMAP.md, CHANGELOG.md, agents/releasing.md and review-brief.md, the ci, release and dco workflows, .claude/settings.json and the unfiltered-check-output hook, the tools/ scripts, smoke.yml and the root batect.yml, and the code they name (the CHANGELOG-marker and written-for tests, the_two_root_dev_configs_agree, TaskEngine's Mutex fields, Console::stderr in both mains, TaskEvent and exit_code::already_reported). All true. Checked by hand: commits cc79f5ea, 51eec895 and 34dc5130, issues #836, #19, #98 (PR #199's three unrelated fixes), #200 and #858, and the main ruleset (PR, no force-push or deletion, no bypass, the required checks guideline 12 lists, merge and rebase only, squash off at repo level). Not checked: GitHub's own 403 rule for GITHUB_TOKEN and Python end-of-life dates."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { ".claude/hooks/unfiltered-check-output.py" = "2669bb63e517912b", ".claude/settings.json" = "3f20d7b22c49c17e", ".github/workflows/ci.yml" = "6f0b996318920526", ".github/workflows/release.yml" = "b6792a8571c0bd61", "CHANGELOG.md" = "17db64bd6a9744155ec957df2ba30738e81487f6", "CONTRIBUTING.md" = "e2c3160ae90c0333", "ROADMAP.md" = "25955ca943036063", "agents/releasing.md" = "f4bbda4dc76cc0b1", "agents/review-brief.md" = "47a5fd16513ef313", "decisions/0001-two-binaries.md#consequences" = "8eba7eb5478a489d", "decisions/0008-tracking-release-scope-with-github-issues.md" = "c0ca83a9e98e7a0a", "decisions/0010-release-binary-distribution.md" = "0ec24c8a1226ce64", "decisions/0015-native-project-records-its-written-for-version.md" = "34fe311ac30c1968", "decisions/0017-output-streams-and-styles.md" = "7f8603dfa9e1662c", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef", "decisions/README.md" = "c1f01f1ce46bd76a", "docs/worked-examples.md" = "e78371101742f5a7", "ratect-compat/tests/fixtures/smoke.yml" = "3beca31cc4731323", "ratect-core/src/config.rs" = "2bc4fb4833109611", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/ui.rs" = "3ffc84bcb3bd3eaa", "tools/changelog-section.py" = "45082c17a3944098", "tools/check-doc-links.py" = "bd4bfeb573196e1f", "tools/check-windows-build.py" = "f595fdaa44a0a1d8", "tools/test_python_minimum.py" = "59f30e135461f62a" }
+subjects = { ".claude/hooks/unfiltered-check-output.py" = "2669bb63e517912b", ".claude/settings.json" = "3f20d7b22c49c17e", ".github/workflows/ci.yml" = "6f0b996318920526", ".github/workflows/release.yml" = "b6792a8571c0bd61", "CHANGELOG.md" = "93e6dfcbd1060b7654fc46845619b7260d4ee01f", "CONTRIBUTING.md" = "6cf0d9032aba9526", "ROADMAP.md" = "25955ca943036063", "agents/releasing.md" = "f4bbda4dc76cc0b1", "agents/review-brief.md" = "47a5fd16513ef313", "decisions/0001-two-binaries.md" = "488c1f45582e5ed3", "decisions/0001-two-binaries.md#consequences" = "8eba7eb5478a489d", "decisions/0003-ratect-native-config-format.md" = "6ff871de354b4fd0", "decisions/0008-tracking-release-scope-with-github-issues.md" = "c0ca83a9e98e7a0a", "decisions/0010-release-binary-distribution.md" = "0ec24c8a1226ce64", "decisions/0015-native-project-records-its-written-for-version.md" = "34fe311ac30c1968", "decisions/0017-output-streams-and-styles.md" = "7f8603dfa9e1662c", "decisions/0020-bundle-records-its-written-for-version.md" = "a32b7953dd9ab6a2", "decisions/0021-native-field-follows-its-file.md" = "ac3222999acf2853", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef", "decisions/README.md" = "c1f01f1ce46bd76a", "docs/worked-examples.md" = "e78371101742f5a7", "ratect-compat/tests/fixtures/smoke.yml" = "3beca31cc4731323", "ratect-core/src/config.rs" = "2bc4fb4833109611", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/ui.rs" = "3ffc84bcb3bd3eaa", "tools/changelog-section.py" = "45082c17a3944098", "tools/check-doc-links.py" = "bd4bfeb573196e1f", "tools/check-windows-build.py" = "f595fdaa44a0a1d8", "tools/test_python_minimum.py" = "59f30e135461f62a" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -1354,6 +1353,16 @@ copies = 1
 note = "Read the Releasing entry against agents/releasing.md: its one runbook is the host job's HTTP 403 leaving a draft."
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = { "agents/releasing.md" = "f4bbda4dc76cc0b1" }
+
+[[mark]]
+file = "AGENTS.md"
+mode = "stale-claims"
+unit = "5bf79acf71557b7b"
+copies = 1
+note = "Read the section in full against agents/skill-evals.md: the page covers changing, measuring and adding cases for settle-design, check-design and ready, as the pointer says (#983's G11)."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = { "agents/skill-evals.md" = "1c023e341a0df0ae" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -4591,6 +4600,326 @@ note = "Re-read the intro against ready's fold sentence, which now notes HEAD be
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 subjects = { ".claude/skills/ready/SKILL.md" = "34c13ccdf338d15f", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef" }
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-about-elsewhere"
+unit = "94f1bad7eb5be23b"
+copies = 1
+note = "Read the judgment-agent claim against the claims plugin's judgment_agent.py and check_citations.CITATION_RE: true as stated; claims.toml's other excludes checked in this commit."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-about-elsewhere"
+unit = "f2bfa01de0a2ba56"
+copies = 1
+note = "The sentence states this runner's own case format, which check_case() and bars() in tools/skill-eval.py define (D8, D9, G12); nothing elsewhere is claimed."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-counts"
+unit = "2b1d55dc4c51abaa"
+copies = 1
+note = "Read against case_result() and bars() in tools/skill-eval.py: 4 of 5 and 1 of 5 are the defaults bars() scales to runs, and the failed-run rule applies to counts only, as the sentence now says."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-counts"
+unit = "42f809e4b86917ee"
+copies = 1
+note = "Read against tools/skill-eval.py: RUNS = 5 per condition by default; grading_job runs once per run with status valid (outputs present), each under a fresh session id."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-counts"
+unit = "4e1f60a945947d5d"
+copies = 1
+note = "Read against start() in tools/skill-eval.py: it resolves --baseline, --after and HEAD (the evals commit) to SHAs once and writes all three to measurement.json."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-counts"
+unit = "5a072f33a315bd5b"
+copies = 1
+note = "Read against Pool and session() in tools/skill-eval.py: up to WORKERS (3) sessions run at once; when the first reports another version or model the pool halts and the others finish uncounted, and the measurement stops for good, so --resume never uses them."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-counts"
+unit = "6a84c8a31f528c00"
+copies = 1
+note = "Read against main()'s --resume branch in tools/skill-eval.py: the refusal of a stopped measurement and the refusal of a changed installed Claude Code both come before resume(), so no session starts; test_a_changed_version_stops_the_measurement and test_resume_refuses_once_claude_code_has_updated cover them."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-counts"
+unit = "856154e59cf7f16e"
+copies = 1
+note = "Read against check_case() in tools/skill-eval.py: every path in files, skill_files and outputs is case-folded and refused if another names it or one of its ancestors; test_no_two_paths_land_on_one_file covers a duplicate across lists, a case-only duplicate, and an input that is an output's directory."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-counts"
+unit = "8d203418cb7ffa84"
+copies = 1
+note = "Read against tools/skill-eval.py: check_case requires expected_output but nothing else reads it."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-counts"
+unit = "94bf3abb545e83ab"
+copies = 1
+note = "Read against tools/skill-eval.py: WORKERS = 3, the ThreadPoolExecutor's size."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-counts"
+unit = "cf53edbafb0ca754"
+copies = 1
+note = "Read against RUNS (5), the two conditions and one grading per run in tools/skill-eval.py: a case is 5 x 2 runs plus 10 gradings, 20 sessions, so 2 cases are 40 and 4 are 80, as #983's Accepted costs says."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-counts"
+unit = "de1d1dc3ed05d3b2"
+copies = 1
+note = "Read against start() in tools/skill-eval.py: a skill file at neither SHA raises a Refusal before any session; one missing at one SHA goes into missing_skill_files for that condition only, which materialise_run leaves out."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-counts"
+unit = "f2bfa01de0a2ba56"
+copies = 1
+note = "Read against bars() and check_case() in tools/skill-eval.py: the defaults are ceil(4/5 of runs) and floor(1/5 of runs), and check_case refuses a pass override whose baseline bar isn't below its after bar (#983's G12, which replaced G8); tested."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-counts"
+unit = "f34d834da81abf1b"
+copies = 1
+note = "Read against check_case() in tools/skill-eval.py: it refuses a case unless some expectation is a check with role discriminating or a count with compare \"after < baseline\" or \"after > baseline\", reading role only for a check and compare only for a count; test_a_case_that_cant_tell_the_conditions_apart_is_refused covers sanity-only, non-strict-count and stray-key cases."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-counts"
+unit = "fa98f96ffe328fb6"
+copies = 1
+note = "Read against start() and session() in tools/skill-eval.py: measurement.json records one Claude Code version and one model, and session() compares each valid session's against them."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-totalising"
+unit = "2b1d55dc4c51abaa"
+copies = 1
+note = "Read against case_result() and bars() in tools/skill-eval.py: pass needs every discriminating check met by at least the after bar (default ceil(4/5 runs)) and at most the baseline bar (floor(1/5 runs)), every sanity check met by every run, and every count's comparison of the medians, unmet when either condition has a failed run (G4); fail is a discriminating check present and none reaching the after bar; anything else is inconclusive."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-totalising"
+unit = "470044f2eae40b14"
+copies = 1
+note = "Read against session(): flags --safe-mode --restricted --tools/--allowedTools Glob,Read,Write (TOOL_LIST, joined from TOOLS), and env keeps PATH, HOME, USER, LANG and LC_*; test_a_session_gets_the_flags_and_only_the_allowed_environment checks it."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-totalising"
+unit = "4e1f60a945947d5d"
+copies = 1
+note = "Read against tools/skill-eval.py's start(): --baseline, --after and HEAD are resolved once with rev-parse and written to measurement.json; later reads use the SHAs."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-totalising"
+unit = "550c7bcf4bb818a6"
+copies = 1
+note = "Read against materialise_run(): the directory gets only the case's files from the evals commit and its skill_files at the condition's SHA; test_a_run_sees_its_inputs_and_skill_files_and_a_grading_only_outputs checks it."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-totalising"
+unit = "6a84c8a31f528c00"
+copies = 1
+note = "Read against main()'s --resume branch in tools/skill-eval.py: it refuses a measurement whose state records a stop, and refuses when claude_version() differs from measurement.json's claude_code_version, both before resume() starts any session; test_a_changed_version_stops_the_measurement and test_resume_refuses_once_claude_code_has_updated cover each."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-totalising"
+unit = "6ce032ee6bfac5ff"
+copies = 1
+note = "Read against check_case(): a check's role must be discriminating or sanity."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-totalising"
+unit = "754279728dce5fb0"
+copies = 1
+note = "Read against check_case(), which refuses a case listing SOURCES.md in files, and materialise_run(), which copies only listed files."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-totalising"
+unit = "91bcfe7d22564a49"
+copies = 1
+note = "Read against tools/skill-eval.py and .github/workflows/ci.yml: no CI job runs it; Tools Tests runs only tools/test_skill_eval.py, which uses a fake claude."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-totalising"
+unit = "94f1bad7eb5be23b"
+copies = 1
+note = "Read against the claims plugin's judgment_agent.py: _citations reads CITATION_RE matches (a name standing alone in backticks) in every tracked *.md file, the check has no exclude key (its only filters are fixed defaults for test code), and a name a diff adds or removes makes each citation of it a candidate. claims.toml gives every other check an exclude for the inputs."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-totalising"
+unit = "9b5e2979796217de"
+copies = 1
+note = "Read against tools/skill-eval.py's start(): with no positional case ids every case read from the evals commit is kept."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-totalising"
+unit = "cf53edbafb0ca754"
+copies = 1
+note = "Read against tools/skill-eval.py: 5 runs x 2 conditions plus at most one grading each is at most 20 per case; the #929 cases are two (929-premise, 929-routing); four is D9's case list, the fourth (#911) in this PR."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-totalising"
+unit = "de1d1dc3ed05d3b2"
+copies = 1
+note = "Read against start(), results() and main() in tools/skill-eval.py: a skill file show() finds at neither SHA raises a Refusal naming it before any session, one missing at one SHA is recorded in missing_skill_files and printed as \"left out, not at that SHA\" on stderr and in the summary; test_a_skill_file_missing_at_both_shas_is_refused and test_a_skill_file_missing_at_one_sha_is_left_out_and_reported cover both."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-totalising"
+unit = "fa98f96ffe328fb6"
+copies = 1
+note = "Read against start(), session() and main() in tools/skill-eval.py: measurement.json records claude --version and MODEL at the start, session() passes and compares m[\"model\"], and a valid session reporting another version or model is marked version_changed, the pool halts, and main() returns 1; tests cover a changed version and a changed model."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "restatement-ngram"
+unit = "02f29a0c8543f923-5a977a8b64da67de"
+copies = 1
+note = "The script's docstring no longer restates the stop and points at the runbook; this sentence is the one statement, read true against session() and main() in tools/skill-eval.py."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "restatement-ngram"
+unit = "77964fc18d3a17a2-2ac1efadaf2534f6"
+copies = 1
+note = "The runbook's own statement of what it measures; AGENTS.md's pointer now names changing such a skill as a trigger too, which adds a reader, not a contradiction. Both true of tools/skill-eval.py."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = { "tools/skill-eval.py" = "394fd2f3da2b93c0" }
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "stale-claims"
+unit = "658bf1a9cbb42bac"
+copies = 1
+note = "Read Running one in full against main(), start(), Pool and paused() in tools/skill-eval.py: the command and case ids, refusal on uncommitted evals, SHA resolution, WORK, --resume and --clean, each pause including a malformed verdicts.json, the final stop and --resume's refusals (G14's included), failed runs and session isolation all match the code as of this mark."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = { "CLAUDE.md" = "d7bd35a8dac4e9e0", "tools/skill-eval.py" = "9e1910e141732156" }
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "stale-claims"
+unit = "da2793970c57cdbd"
+copies = 1
+note = "Read the opening section in full against tools/skill-eval.py and #983's record: it measures settle-design, check-design or ready changes by replaying committed cases under both conditions and grading blind (D3-D8), runs by hand only and never in CI (no workflow invokes it), and D3 says a ticket changing a review skill records whether it measures."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = { "tools/skill-eval.py" = "9e1910e141732156" }
 
 [[mark]]
 file = "decisions/0001-two-binaries.md"
