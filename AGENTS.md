@@ -386,10 +386,9 @@ for — note that in `TODO.md` instead.
     lands in a different commit.
 
     **Every commit must build and pass its tests**, which is what `bisect`
-    actually needs and what "easier to bisect" above silently assumes; a
-    review fix folded into a feature can pull in a test of something a later
-    commit adds (ratect#200). Check it rather than assume it — a loop
-    of `git checkout <sha> && cargo check --workspace --all-targets` over
+    actually needs and what "easier to bisect" above silently assumes
+    (ratect#200). Check it rather than assume it — a loop of
+    `git checkout <sha> && cargo check --workspace --all-targets` over
     `git rev-list main..HEAD` is a minute's work.
 
     **Restructuring is verifiable, so verify it**, which shows the
@@ -436,10 +435,10 @@ for — note that in `TODO.md` instead.
     Two things to hold on to. A range changes what is *diffed*, never what is
     *searched*, which is always the current checkout — so pointing it at
     `main..HEAD` answers "did that correction leave anything still asserted
-    today". And **read the phrase it prints, not the line number**: on the
-    one case this was measured against it reports the right file and line
-    while matching a different, perfectly true phrase on it. A hit at the
-    correct location for the wrong reason looks exactly like a catch.
+    today". And **read the phrase it prints, not the line number**: it can
+    report the right file and line while matching a different, perfectly
+    true phrase on it (91843b5d). A hit at the correct location for the
+    wrong reason looks exactly like a catch.
 
     - **Prefer the structural fix when the local one leaves the invariant
       unstated.** When one area keeps producing findings, suspect the design:
@@ -509,7 +508,11 @@ change, or adding an eval case for one, read `agents/skill-evals.md`.
 Before writing or changing a skill under `.claude/skills/`, a doc under
 `agents/`, or this file, load `mattpocock-skills:writing-for-agents`: its
 own trigger fires only sometimes, and this makes loading it the default
-(a4ff977e).
+(a4ff977e). In those files, cite a rule's source and, where an example
+helps, give one of what to do; add no story of a past session and no
+measured evidence behind a rule, which go in the comment of the code
+that enforces it, or else in the body of the commit that adds or changes
+it (#986).
 
 ### Domain docs
 

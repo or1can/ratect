@@ -79,9 +79,7 @@ place of its default (ratect#929's D4):
 - **A design record names the axes its probes didn't vary.**
 - **For each file the design writes that another tool also writes, name
   whose parser defines its format.** A file two tools write is a mechanism
-  (ratect#920): in ratect#905, the bug review found five problems where
-  `--approve` rewrote `claims.checked.toml` by its own reading of a format
-  `claims` defines.
+  (ratect#905, ratect#920).
 - **A comment calling a behaviour deliberate should say whose decision it
   was.** Behaviour carried over from Batect can be a platform default it
   inherited (the JVM's `user.home`,

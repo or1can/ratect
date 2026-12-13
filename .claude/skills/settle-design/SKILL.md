@@ -4,12 +4,10 @@ description: Find what a ticket leaves open, settle it as a design, and write th
 ---
 
 A ticket that leaves part of a mechanism open gets its design found one
-review pass at a time, after the code exists. In 0.14.0 five tickets were
-redesigned mid-implementation, and seven came from the Git include cache,
-five of them changes to one lock protocol, each triaged as small
-(ratect#902). This skill finds the open parts first, settles each as a
-design, and writes the issue's **design record**, so a ticket that changes
-no mechanism pays only for step 1 and a short record saying so.
+review pass at a time, after the code exists (ratect#902). This skill
+finds the open parts first, settles each as a design, and writes the
+issue's **design record**, so a ticket that changes no mechanism pays only
+for step 1 and a short record saying so.
 
 It is the first of the three tools in
 [decisions/0028](../../../decisions/0028-design-and-implementation-review.md),
@@ -97,8 +95,7 @@ posted and the issue stays `needs-triage`.
    with where its design lives, and the Problem is framed. A ticket that
    changes no mechanism ends here, with no Problem: record "nothing open"
    (step 4) and stop. A ticket whose mechanisms all look designed still
-   goes on to step 2: no one of those five lock tickets showed the problem
-   alone.
+   goes on to step 2 (ratect#902).
 
 2. **Find the siblings.** Search the tracker with
    `gh issue list --state all --limit 1000 --json number,title,state,stateReason,closedAt --search "<term>"`,
@@ -151,16 +148,15 @@ posted and the issue stays `needs-triage`.
    something smaller meets, makes that mechanism open, designed or not, and
    goes into the decision below as "drop or keep". So does a rejected
    alternative's reason that another decision in the same record
-   contradicts or makes stale, as #929's "an amend reopens the question"
-   was, which its own D1 had made stale.
+   contradicts or makes stale (#973).
 
    A constraint the Problem takes from outside the ticket, such as a
    guideline, an ADR or another issue's decision, gets the same test:
    find its source, and ask what it is for from the source's own why,
    without going on to the rules that why names. A flagged one goes into
    the decision below as a change at its source. Either this ticket makes
-   the change, as #929 changed #924's D18, or the user reopens it
-   separately and the ticket waits on an open point.
+   the change, or the user reopens it separately and the ticket waits on
+   an open point (#973).
 
    For each open mechanism, write down the simplest design that works, with
    its cost: deleting the mechanism, or doing the expensive simple thing,

@@ -49,17 +49,6 @@ subjects = {}
 [[mark]]
 file = ".claude/skills/ready/SKILL.md"
 mode = "stale-claims"
-unit = "124b860dce9f3508"
-copies = 1
-note = "Read The sweep against the whole ready skill, guidelines 9 and 16 and claims.toml: the rules hold. The #911 and #906 statistics are past and not checked."
-by = "Claude Code agent"
-approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { "CHANGELOG.md" = "17db64bd6a9744155ec957df2ba30738e81487f6" }
-
-[[mark]]
-file = ".claude/skills/ready/SKILL.md"
-mode = "stale-claims"
 unit = "176c73168c079b9d"
 copies = 1
 note = "Read Fix commits in full against agents/claims.md: its hand-fold paragraph says what to do when the rebase stops (abort) or the diff is not what it should be (reset --hard to the noted SHA, then ask), as this section says it does; the fold-approvals check names `git diff <noted SHA> HEAD` in both ways of folding."
@@ -72,11 +61,10 @@ file = ".claude/skills/ready/SKILL.md"
 mode = "stale-claims"
 unit = "47da8304ae594537"
 copies = 1
-note = "Read Ranges' use of agents/review-brief.md (\"Reading a range\", the last file and hunk header) against the brief: unchanged by this commit, which adds one clause to the Design flaw bullet. The rest of Ranges was not re-read."
+note = "Read Ranges in full against agents/review-brief.md's \"Reading a range\": the brief still ends each review reporting the last file and hunk header of git diff <from> <to>, as Ranges says."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { "agents/review-brief.md" = "47a5fd16513ef313", "tools/review-range.py" = "da80cc285e86e6c5" }
+subjects = { "agents/review-brief.md" = "6cd78f95128cff4b", "tools/review-range.py" = "da80cc285e86e6c5" }
 
 [[mark]]
 file = ".claude/skills/ready/SKILL.md"
@@ -1001,6 +989,16 @@ subjects = {}
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-totalising"
+unit = "5fa003fce9a486aa"
+copies = 1
+note = "Guideline 13's rule, unchanged but for #986 removing its ratect#200 why-example: \"every commit\" is the rule's scope (each commit in the PR), as the bisect loop after it checks."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-totalising"
 unit = "63482c64b7ea86c6"
 copies = 1
 note = "`gh release view ratect/v0.11.0` gives publishedAt 2026-10-13T21:08:02Z. PR #591 ('chore: publish 0.x versions as normal releases', touching release.yml) merged at 21:08:51Z, 49 seconds later. release.yml:179-189 records the 403 and that four re-runs failed the same way. The host job's `if` (release.yml:479) requires the builds to have succeeded first. release.yml:146 and :540 set PRERELEASE_FLAG only from dist's announcement_is_prerelease, which an -rc suffix triggers. The comment at 137-145 says plain 0.x is a normal release. `gh release list` shows every recent 0.x release with isPrerelease=false."
@@ -1262,15 +1260,6 @@ subjects = {}
 
 [[mark]]
 file = "AGENTS.md"
-mode = "claim-words-totalising"
-unit = "faa0e1e7767a4051"
-copies = 1
-note = "Process rule; the cited trap is #200's \"record two conventions found while restructuring #199\" commit (831bb8f6), which tells it."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = {}
-
-[[mark]]
-file = "AGENTS.md"
 mode = "judgment-agent-added"
 unit = "3d0080a6f0387069"
 copies = 1
@@ -1301,10 +1290,10 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "086809ea8332eda3"
 copies = 1
-note = "Re-read Settling design against agents/review-brief.md as changed: settle-design and ready still brief their reviewers with it."
+note = "Read Settling design in full: settle-design and ready still brief reviewers with agents/review-brief.md, and 0028 still names the three tools in that order."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { ".claude/hooks/design-review-reminder.py" = "199b4631ee19a7b7", "agents/review-brief.md" = "47a5fd16513ef313", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef" }
+subjects = { ".claude/hooks/design-review-reminder.py" = "199b4631ee19a7b7", "agents/review-brief.md" = "6cd78f95128cff4b", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -4431,15 +4420,6 @@ subjects = { "decisions/0028-design-and-implementation-review.md" = "9affc07bada
 [[mark]]
 file = "agents/review-brief.md"
 mode = "claim-words-counts"
-unit = "612e18e542b67ca4"
-copies = 1
-note = "Counted against #920's Evidence section: it lists five problems (inline arrays, header spacing, U+2028 in a note, a quoted `by` key, a hand-copied header regex) the bug review's second pass found in #905."
-by = "Claude Code agent"
-subjects = {}
-
-[[mark]]
-file = "agents/review-brief.md"
-mode = "claim-words-counts"
 unit = "77ce45ec7a718b86"
 copies = 1
 note = "Read against #924's record D16/D20 and, for each moved check, its former wording in ready/SKILL.md's Review rules (origin/main), unchanged apart from merging the two harness checks."
@@ -4463,6 +4443,16 @@ copies = 1
 note = "Read against #924's record D16/D20 and, for each moved check, its former wording in ready/SKILL.md's Review rules (origin/main), unchanged apart from merging the two harness checks."
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = { "ratect-core/src/docker.rs" = "18f229ca2b75ca4a" }
+
+[[mark]]
+file = "agents/review-brief.md"
+mode = "claim-words-counts"
+unit = "c629cac62c301567"
+copies = 1
+note = "\"Two tools\" is the definition of the case the check covers (one file, more than one writer); read against settle-design's mechanism definition in its opening, which counts a file two processes both write, and its step 3 revision paragraph, which counts a writer of state another tool also writes as a new mechanism."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
 
 [[mark]]
 file = "agents/review-brief.md"
@@ -4596,10 +4586,10 @@ file = "agents/review-brief.md"
 mode = "stale-claims"
 unit = "2ac8ff8d7ace6258"
 copies = 1
-note = "Re-read the intro against ready's fold sentence, which now notes HEAD before either way of folding and names the diff in both: the brief names neither way of folding; both tools still brief with this file and the habits still live in ready."
+note = "Read the whole brief against ADR 0028 and the ready/settle-design SKILL.md files as of #986's fixes: both still brief reviewers with it, its four classes match 0028's Decision 3 and ready's Routing findings, and Author habits are still in ready's SKILL.md."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { ".claude/skills/ready/SKILL.md" = "34c13ccdf338d15f", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef" }
+subjects = { ".claude/skills/ready/SKILL.md" = "ea2d62260b53eae3", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef" }
 
 [[mark]]
 file = "agents/skill-evals.md"
@@ -4920,6 +4910,16 @@ note = "Read the opening section in full against tools/skill-eval.py and #983's 
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 subjects = { "tools/skill-eval.py" = "9e1910e141732156" }
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "stale-claims"
+unit = "dc7d706ac5730ca3"
+copies = 1
+note = "Read Adding a case in full; its example skill_files paths (.claude/skills/ready/SKILL.md, agents/review-brief.md) still exist, and #986's fixes changed neither file's role."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = { ".claude/skills/ready/SKILL.md" = "ea2d62260b53eae3", "agents/review-brief.md" = "6cd78f95128cff4b" }
 
 [[mark]]
 file = "decisions/0001-two-binaries.md"
@@ -13814,10 +13814,10 @@ file = "decisions/0028-design-and-implementation-review.md"
 mode = "stale-claims"
 unit = "02b5c0b9f0171be1"
 copies = 1
-note = "Read Decision 3 in full against agents/review-brief.md as changed (Design flaw bullet gains \"a record heavier than its Problem needs is wrong\"): the four classes, the reduction routes, and \"working definitions ... written once\" in the brief hold; the brief now carries Decision 3's clause."
+note = "Read section 3 in full against agents/review-brief.md's Classing section: the same four classes with the same definitions, which #986 did not touch."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { "agents/review-brief.md" = "47a5fd16513ef313" }
+subjects = { "agents/review-brief.md" = "6cd78f95128cff4b" }
 
 [[mark]]
 file = "decisions/0028-design-and-implementation-review.md"
