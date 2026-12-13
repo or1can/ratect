@@ -3,13 +3,12 @@ name: ready
 description: Review a change until both reviews, the bug hunt and the two-axis conformance review, cover it. Use before each push, and before reporting work as done or opening its PR.
 ---
 
-Two reviews find different things here, and neither replaces the other. The
-**bug review** is the built-in `code-review` skill, which hunts for behaviour
-that's wrong. The **two-axis review** is `mattpocock-skills:code-review`,
-which checks the change against this repo's standards and against its spec.
-Both answer to the bare name `code-review`, so always invoke them by these
-names. Over the 0.13.0 milestone the bug review found what the two-axis
-review missed on six PRs, and only ran when the maintainer asked (ratect#813).
+Two reviews find different things here, and neither replaces the other
+(ratect#813). The **bug review** is the built-in `code-review` skill, which
+hunts for behaviour that's wrong. The **two-axis review** is
+`mattpocock-skills:code-review`, which checks the change against this
+repo's standards and against its spec. Both answer to the bare name
+`code-review`, so always invoke them by these names.
 
 This is the third of the three tools in
 [decisions/0028](../../../decisions/0028-design-and-implementation-review.md):
@@ -84,10 +83,9 @@ over at step 1 (ratect#929's D8).
 
    Every fix a pass in this loop asks for is one of its round's fixes:
    docs, skill text and a fix to prose a finding showed false included. A
-   docs-only change still needs the bug review: the ratect#877 note's review
-   found the lock hazards that became ratect#880. A finding listed with why
-   not (rejected, deferred, or a dispute) counts as no finding. After each
-   round's fixes, sweep (below), then:
+   docs-only change still needs the bug review (ratect#877). A finding
+   listed with why not (rejected, deferred, or a dispute) counts as no
+   finding. After each round's fixes, sweep (below), then:
 
    | After round | If | Then |
    | --- | --- | --- |
@@ -102,10 +100,8 @@ over at step 1 (ratect#929's D8).
    how its findings were classified. The fixes of the round that ends
    the loop are read by a bug pass only if step 4's bounded pass runs,
    since its range starts where the loop's last pass ended; otherwise
-   step 7 lists them. When the cap ends the loop, that is its accepted cost:
-   over November's reviews, fix round 3 and later found no new mechanism,
-   and their 5 behaviour findings all recurred on mechanisms earlier
-   rounds had raised (ratect#911).
+   step 7 lists them. When the cap ends the loop, that is its accepted cost
+   (ratect#911).
 
    Every pass is at `high` (0028's Decision 5) with `--max-findings all`
    (ratect#929's D3), fix rounds and docs-only changes included, so no cap
@@ -133,16 +129,16 @@ over at step 1 (ratect#929's D8).
    (`agents/issue-tracker.md`, "Reading a ticket"). With no issue, there
    is no spec to give it: its sub-agent skips, and the report says so.
 
-   It runs once per call, never inside the fix loop: before the loop, the
-   loop's fixes could break the spec unchecked, and in November half its
-   findings were cosmetic (ratect#911). Route its findings as below, then
-   fix what is to be fixed, committed as [Fix commits](#fix-commits)
-   says; these fixes don't go back into the loop. A fix that changes no
-   code is swept, not reviewed. If any fix changes code, run **one** bug
-   pass at `high --max-findings all`, briefed with the ledger and outside
-   the cap, over the range from the head the loop's last bug pass read,
-   so it reads the loop's last round's fixes too. Route its findings as
-   below too; sweep and commit its fixes, with no further loop.
+   It runs once per call, after the loop and never inside it: if it ran
+   before the loop, the loop's fixes could break the spec unchecked
+   (ratect#911). Route its findings as below, then fix what is to be
+   fixed, committed as [Fix commits](#fix-commits) says; these fixes don't
+   go back into the loop. A fix that changes no code is swept, not
+   reviewed. If any fix changes code, run **one** bug pass at
+   `high --max-findings all`, briefed with the ledger and outside the cap,
+   over the range from the head the loop's last bug pass read, so it reads
+   the loop's last round's fixes too. Route its findings as below too;
+   sweep and commit its fixes, with no further loop.
    *Done when* each finding is fixed or listed with why not, and any
    bounded bug pass has run; or the call has ended blocked at the design
    stop.
@@ -287,8 +283,7 @@ holding anything beyond pending entries in `claims.checked.toml`, such as
   "Update branch" merge. Their interaction with `main`'s new commits is
   read by no review, an accepted cost.
 
-Nothing enforces this: it is the author's discipline, as "before commit"
-was.
+Nothing enforces this: it is the author's discipline (ratect#929).
 
 ## Routing findings
 
@@ -323,8 +318,8 @@ route it by what it removes:
 - nothing the record describes: an ordinary fix, with nothing appended,
   or keep the addition and give the reason it earns its place, in the
   ledger and the report;
-- only gaps appended in this call: append a gap that replaces them, as
-  #929's G15 replaced G14;
+- only gaps appended in this call: append a gap that replaces them
+  (#973);
 - anything else the record describes, such as a decision or an earlier
   gap: the record is heavier than its Problem needs, so the finding is
   confirmed as a design flaw (#924's D16), citing what it removes, and
@@ -341,8 +336,8 @@ finding the reviewer tags as recurring on a mechanism in the ledger, or one
 you see repeat what an earlier round fixed, is checked against the record:
 one that argues against a decision is a dispute; one that shows the record
 wrong is a design flaw; one that shows it silent is a design gap; and one
-the record already answers, which the code doesn't yet meet, is a bug. In
-#911's session a design stop on any recurrence fired on disputes.
+the record already answers, which the code doesn't yet meet, is a bug
+(ratect#911).
 
 ### The design stop
 
@@ -366,23 +361,21 @@ since design work that needs a record needs one (#924's D11).
 
 ## The sweep
 
-Fixes make the next round's findings: most prose-false findings from fix
-round 2 on were made false by the round before (ratect#911). So before
-every bug pass after `initial` and before the call ends, re-read every
-comment, doc sentence, error and log string that names what the round's
-fixes changed, and fix what they made false. Every round sweeps. Sweep
-edits belong to the round they were made in.
+Fixes make the next round's findings (ratect#911). So before every bug
+pass after `initial` and before the call ends, re-read every comment, doc
+sentence, error and log string that names what the round's fixes changed,
+and fix what they made false. Every round sweeps. Sweep edits belong to
+the round they were made in.
 
 If the fixes renamed an identifier or term, or changed what one means,
 also run `git grep --untracked` over the whole checkout, not the diff, for
-the old name and the old defining phrases. The reviews read only the diff,
-so they find leftovers elsewhere only a few per pass (ratect#906). Fix
-each hit or say why it stands; a shipped `CHANGELOG.md` or `RELEASES.md`
-entry stands (guideline 9). Grep matches spelling, not meaning, so a
-sentence asserting the old meaning in other words needs reading around the
-hits, not another grep. The `claims` `restatement` check doesn't replace
-this: it runs at commit or through `check-claims`, keyed on text you
-deleted, and guideline 16 says what it misses.
+the old name and the old defining phrases. The reviews read only the diff
+(ratect#906). Fix each hit or say why it stands; a shipped `CHANGELOG.md`
+or `RELEASES.md` entry stands (guideline 9). Grep matches spelling, not
+meaning, so a sentence asserting the old meaning in other words needs
+reading around the hits, not another grep. The `claims` `restatement`
+check doesn't replace this: it runs at commit or through `check-claims`,
+keyed on text you deleted, and guideline 16 says what it misses.
 
 ## The bound
 
@@ -414,8 +407,7 @@ the checks a reviewer applies.
   does X" sentences. Capture real output and `diff` it rather than editing
   what looks wrong, since what looks wrong is exactly the set you already
   believe. Grep is the fallback for claims nothing can be run against (a
-  roadmap entry, a design note); it is not the check (this rule was once
-  grep, and reported clean while missing three).
+  roadmap entry, a design note); it is not the check (3ed7a0e5).
 
   To find which claims to re-read, the `claims` plugin's `stale-claims`
   check ranks prose by how much the code it names has moved since the
@@ -425,9 +417,7 @@ the checks a reviewer applies.
   when code moves and falls when a doc is fixed, so it measures neither.
 - **When a finding refutes prose that summarises a mechanism, claim less
   before rewording it**: point at the thing, or say only what is false.
-  Each rewording is a new set of claims to refute: on ratect#979, each
-  attempt to describe an order drew new findings, and saying only what
-  was false ended it (ratect#973).
+  Each rewording is a new set of claims to refute (ratect#973).
 - **Verify a claim before writing it, not after a reviewer questions it** —
   the review-time half of the change loop's write-prose step.
 - **A claim copied from the handoff is unverified.** The handoff is a
@@ -437,10 +427,10 @@ the checks a reviewer applies.
   `--help`, a mode against the code that would implement it, a path against
   the filesystem. This is the change loop's "the code includes whatever the
   prose *names*", applied to the one input that most looks like it has
-  already been checked (`RELEASES.md`'s 0.26.0 entry corrects one that
-  wasn't). Correct the handoff where it is still live;
-  where it is already struck through, record the correction in its
-  done-summary rather than editing history.
+  already been checked (the correction in `RELEASES.md`'s 0.26.0 entry).
+  Correct the handoff where it is still live; where it is already struck
+  through, record the correction in its done-summary rather than editing
+  history.
 - **Run a self-cleaning test twice, asserting external state (`docker volume
   ls`) rather than the exit code.** One run passes whether or not the
   cleanup matched anything — the first run starts clean by definition.

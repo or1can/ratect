@@ -7,8 +7,8 @@ A design record is written at triage, and code is written later, after
 other issues have closed and the code the record describes has moved. This
 skill asks, once, whether the record still holds given what is known now,
 so a ticket isn't built to a decision something else has since undone. It
-is not a second `settle-design`: re-running that before writing code is
-how #911's settled design was critiqued all over again.
+is not a second `settle-design`: re-running that before writing code
+critiques a settled design all over again (#911).
 
 It is the second of the three tools in
 [decisions/0028](../../../decisions/0028-design-and-implementation-review.md),
