@@ -543,6 +543,16 @@ subjects = {}
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-about-elsewhere"
+unit = "58c9a92de8052373"
+copies = 1
+note = "Checked against tools/: every non-test tools/*.py script's header declares `dependencies = []` and `requires-python = \">=3.11\"`, matching MINIMUM (3, 11) in tools/test_python_minimum.py, and an ast walk finds only standard-library imports; the clause's \"so that\" is the purpose the maintainer stated (2026-12-14), not a claim about another file."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-about-elsewhere"
 unit = "6503883f636df465"
 copies = 1
 note = "Reworded so it no longer claims every dependency: futures, async-recursion and regex in ratect-core/Cargo.toml have no comment, tracing and async-trait above them do."
@@ -994,6 +1004,16 @@ unit = "52723df576c6ea2d"
 copies = 1
 note = "Checked against .github/workflows/ci.yml: every job's runs-on is ubuntu-latest/ubuntu-24.04 except windows-check (windows-latest), which runs cargo check --workspace --all-targets --all-features with RUSTFLAGS -D warnings; no workflow runs cargo test on Windows, and Unix-only tests are gated cfg(unix) (#839)."
 by = "Claude Code agent, approved by Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-totalising"
+unit = "58c9a92de8052373"
+copies = 1
+note = "Checked against tools/*.py at this commit: every non-test tools/*.py script's header declares `dependencies = []` and `requires-python = \">=3.11\"`, the MINIMUM tools/test_python_minimum.py enforces, so a contributor on any supported Python from 3.11 can run every script; an ast walk finds no import outside sys.stdlib_module_names. tools/claims.py launches the external `claims` package with `uv run --with`, a tool it runs rather than a module it imports. \"every contributor\" is the purpose the maintainer stated (2026-12-14)."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]
