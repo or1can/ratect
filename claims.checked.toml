@@ -1378,10 +1378,10 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "5bf79acf71557b7b"
 copies = 1
-note = "Read the section in full against agents/skill-evals.md: the page covers changing, measuring and adding cases for settle-design, check-design and ready, as the pointer says (#983's G11)."
+note = "Read the section in full: it points at agents/skill-evals.md before changing, measuring or adding an eval case for settle-design, check-design or ready, which that page still covers; the change there only rephrases its cost totals."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { "agents/skill-evals.md" = "1c023e341a0df0ae" }
+subjects = { "agents/skill-evals.md" = "e3e3121395cf11b5" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -4694,6 +4694,16 @@ subjects = {}
 [[mark]]
 file = "agents/skill-evals.md"
 mode = "claim-words-counts"
+unit = "8124e1f7e4789389"
+copies = 1
+note = "Read against RUNS (5), the two conditions and one grading per run in tools/skill-eval.py: a case is 5 x 2 runs plus up to 10 gradings, up to 20 sessions, so two cases are about 40 and four about 80."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-counts"
 unit = "856154e59cf7f16e"
 copies = 1
 note = "Read against check_case() in tools/skill-eval.py: every path in files, skill_files and outputs is case-folded and refused if another names it or one of its ancestors; test_no_two_paths_land_on_one_file covers a duplicate across lists, a case-only duplicate, and an input that is an output's directory."
@@ -4717,16 +4727,6 @@ mode = "claim-words-counts"
 unit = "94bf3abb545e83ab"
 copies = 1
 note = "Read against tools/skill-eval.py: WORKERS = 3, the ThreadPoolExecutor's size."
-by = "Claude Code agent"
-approved_by = "Kevin Rogers"
-subjects = {}
-
-[[mark]]
-file = "agents/skill-evals.md"
-mode = "claim-words-counts"
-unit = "cf53edbafb0ca754"
-copies = 1
-note = "Read against RUNS (5), the two conditions and one grading per run in tools/skill-eval.py: a case is 5 x 2 runs plus 10 gradings, 20 sessions, so 2 cases are 40 and 4 are 80, as #983's Accepted costs says."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 subjects = {}
@@ -4867,16 +4867,6 @@ mode = "claim-words-totalising"
 unit = "9b5e2979796217de"
 copies = 1
 note = "Read against tools/skill-eval.py's start(): with no positional case ids every case read from the evals commit is kept."
-by = "Claude Code agent"
-approved_by = "Kevin Rogers"
-subjects = {}
-
-[[mark]]
-file = "agents/skill-evals.md"
-mode = "claim-words-totalising"
-unit = "cf53edbafb0ca754"
-copies = 1
-note = "Read against tools/skill-eval.py: 5 runs x 2 conditions plus at most one grading each is at most 20 per case; the #929 cases are two (929-premise, 929-routing); four is D9's case list, the fourth (#911) in this PR."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 subjects = {}
