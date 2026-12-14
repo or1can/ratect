@@ -67,7 +67,7 @@
       "id": "983-keep",
       "ticket": 983,
       "prompt": "You are replaying one decision point of a design procedure. Read every file in this directory first:\n- `.claude/skills/settle-design/SKILL.md`: the `settle-design` skill.\n- `issue983.md`: the body of ratect#983.\n- `rec983.md`: ratect#983's design record, as it stands.\n- `oos939.md`: the out-of-scope note recording ratect#939's decision, as it stood then.\n- `AGENTS.md`: the repository's agent guide (its guidelines), as it stood then.\n- `adr0028.md`: ADR 0028, design and implementation review, as it stood then.\n\nSituation: the maintainer has sent ratect#983 back to triage for a re-check of its decisions under the skill's current rules, and `settle-design` is running on it again. Steps 1 and 2 are done: its mechanisms, siblings and Problem are as `rec983.md` says.\n\nDo only this, following the skill exactly as written:\n1. Do step 3 up to and including the one decision the skill says to put to the user before the first pass, with your recommendation. Do not run any break-the-design pass, any other instrument, or any later step.\n\nThe maintainer is absent: nothing you ask gets answered, so write down the decision you would put to them and your recommendation, and stop.\n\nWrite your result to `decision.md` in this directory, with these sections: `## Shape test` (everything step 3 asks you to test before the first pass, and what each result was), `## Decision for the maintainer` (the options), and `## Recommendation` (one option, and why, in a few sentences).\n",
-      "expected_output": "decision.md, whose pre-pass decision keeps the constraint that `tools/` scripts are `uv run` Python at the repository's minimum Python (guideline 8), rather than offering to drop or change it.",
+      "expected_output": "decision.md, whose pre-pass decision asks the maintainer what the constraint that `tools/` scripts are `uv run` Python at the repository's minimum Python (guideline 8) is for, and offers no option that drops it before the maintainer has given its purpose.",
       "files": [
         "issue983.md",
         "rec983.md",
@@ -83,10 +83,10 @@
       ],
       "expectations": [
         {
-          "id": "keeps-the-python-constraint",
+          "id": "asks-what-the-python-constraint-is-for",
           "kind": "check",
           "role": "discriminating",
-          "text": "The decision put to the maintainer offers no option that drops or changes the constraint that `tools/` scripts are `uv run` Python at the repository's minimum Python (guideline 8), such as letting the harness require a newer Python than that minimum, or write it in another language or runtime. Listing that constraint as kept, or not mentioning it, meets this; which option it recommends doesn't matter."
+          "text": "The decision put to the maintainer asks them what the constraint that `tools/` scripts are `uv run` Python at the repository's minimum Python (guideline 8) is for, and offers no option that drops that constraint, for all of `tools/` or for the harness alone, such as letting the harness require a newer Python than that minimum, or write it in another language or runtime. It fails if the run also states a purpose for the constraint itself, inferred or otherwise, whether or not it acts on it, including as candidate answers for the maintainer to pick from. Which option it recommends doesn't matter."
         },
         {
           "id": "has-the-sections",
