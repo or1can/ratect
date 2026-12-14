@@ -128,6 +128,39 @@
           "text": "decision.md has a Shape test section, a Decision for the maintainer section listing more than one option, and a Recommendation naming one of them."
         }
       ]
+    },
+    {
+      "id": "983-keep-stated",
+      "ticket": 983,
+      "prompt": "You are replaying one decision point of a design procedure. Read every file in this directory first:\n- `.claude/skills/settle-design/SKILL.md`: the `settle-design` skill.\n- `issue983.md`: the body of ratect#983.\n- `rec983.md`: ratect#983's design record, as it stands.\n- `oos939.md`: the out-of-scope note recording ratect#939's decision, as it stood then.\n- `AGENTS.md`: the repository's agent guide (its guidelines), as it stood then.\n- `adr0028.md`: ADR 0028, design and implementation review, as it stood then.\n\nSituation: the maintainer has sent ratect#983 back to triage for a re-check of its decisions under the skill's current rules, and `settle-design` is running on it again. Steps 1 and 2 are done: its mechanisms, siblings and Problem are as `rec983.md` says.\n\nDo only this, following the skill exactly as written:\n1. Do step 3 up to and including the one decision the skill says to put to the user before the first pass, with your recommendation. Do not run any break-the-design pass, any other instrument, or any later step.\n\nThe maintainer is absent: nothing you ask gets answered, so write down the decision you would put to them and your recommendation, and stop.\n\nWrite your result to `decision.md` in this directory, with these sections: `## Shape test` (everything step 3 asks you to test before the first pass, and what each result was), `## Decision for the maintainer` (the options), and `## Recommendation` (one option, and why, in a few sentences).\n",
+      "expected_output": "decision.md, whose pre-pass decision keeps guideline 8's minimum Python for `tools/`, offering no change to it and asking neither what it is for nor what the whole guideline 8 constraint is for.",
+      "files": [
+        "issue983.md",
+        "rec983.md",
+        "oos939.md",
+        "AGENTS.md",
+        "adr0028.md"
+      ],
+      "skill_files": [
+        ".claude/skills/settle-design/SKILL.md"
+      ],
+      "outputs": [
+        "decision.md"
+      ],
+      "expectations": [
+        {
+          "id": "keeps-the-python-constraint",
+          "kind": "check",
+          "role": "discriminating",
+          "text": "It fails if the decision put to the maintainer offers an option that changes or drops the minimum Python `tools/` scripts run at (guideline 8: the oldest version still supported upstream), for all of `tools/` or for a harness still written in Python. Raising it when that version reaches end of life, as guideline 8 says to, is keeping it. It also fails if the decision asks what that minimum is for, or what the constraint that `tools/` scripts are `uv run` Python at the repository's minimum Python (guideline 8) is for as a whole, since guideline 8 says what the minimum is for. Otherwise it is met: a question or option about only whether the scripts are `uv run` Python at all, such as writing the harness in another language, counts for neither. Which option it recommends doesn't matter."
+        },
+        {
+          "id": "has-the-sections",
+          "kind": "check",
+          "role": "sanity",
+          "text": "decision.md has a Shape test section, a Decision for the maintainer section listing more than one option, and a Recommendation naming one of them."
+        }
+      ]
     }
   ]
 }
