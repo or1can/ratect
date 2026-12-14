@@ -120,6 +120,16 @@ subjects = {}
 [[mark]]
 file = ".claude/skills/settle-design/SKILL.md"
 mode = "restatement-ngram"
+unit = "5a5655ae0b9ddbfa-37bc9d9979722aa8"
+copies = 1
+note = "Not retracted: \"goes into the decision below as a change at its source\" was re-wrapped, not removed, and the outside-constraint paragraph still says it; line 149 says a flagged premise goes into the pre-pass decision as \"drop or keep\", which step 3 still does."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = ".claude/skills/settle-design/SKILL.md"
+mode = "restatement-ngram"
 unit = "8499bb30bdc8a31c-5e3a78eaa0da36c1"
 copies = 1
 note = "Still true: #928's ready sends a confirmed design flaw back through the maintainer, who sends the issue to needs-triage; the phrase left ready and AGENTS.md's interim paragraph because ready now says it itself, not because it was retracted."
