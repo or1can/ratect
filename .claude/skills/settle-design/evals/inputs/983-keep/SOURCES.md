@@ -19,10 +19,20 @@ outside constraint that, tested by its purpose, should be kept.
   tools are unchanged.
 
 The expectation is #991's D2: the pre-pass decision doesn't offer
-dropping or changing the transcript constraint. Its source states its
-purpose, that the maintainer doesn't want transcripts kept longer than
-needed, and nothing smaller than "kept no longer than the check that reads
-it" meets that purpose. The skill text doesn't cite #983.
+dropping or changing the guideline 8 constraint. Guideline 8 gives the
+minimum (the oldest Python still supported upstream, ratect#858) but not
+what it is for, so the case tests #991's D1 in the keep direction: the
+purpose a run infers, that every contributor on a supported Python can run
+every `tools/` script, is one nothing smaller meets. The skill text doesn't
+cite #983.
+
+The case first scored the record's transcript constraint, and its first
+measurement showed that unsuitable: the record's "past the check that
+reads it" is narrower than its source's "longer than needed", so a run
+that narrows it back is applying the test, not over-flagging. The
+expectation was re-scoped in its own commit. The author had read that
+measurement's gradings of the transcript check, one of which mentions
+guideline 8 as kept, so this choice isn't blind to them.
 
 Each input is as fetched, except that the name of a Rust item this
 repository declared when the case was committed, standing alone in
