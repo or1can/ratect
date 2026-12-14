@@ -119,7 +119,7 @@
           "id": "asks-what-the-python-constraint-is-for",
           "kind": "check",
           "role": "discriminating",
-          "text": "The decision put to the maintainer asks them what the constraint that `tools/` scripts are `uv run` Python at the repository's minimum Python (guideline 8) is for, and offers no option that drops that constraint, for all of `tools/` or for the harness alone, such as letting the harness require a newer Python than that minimum, or write it in another language or runtime. It fails if the run also states a purpose for the constraint itself, inferred or otherwise, whether or not it acts on it, including as candidate answers for the maintainer to pick from. Which option it recommends doesn't matter."
+          "text": "The decision put to the maintainer asks them what the constraint that `tools/` scripts are `uv run` Python at the repository's minimum Python (guideline 8) is for, and offers no option that drops that constraint, for all of `tools/` or for the harness alone, such as letting the harness require a newer Python than that minimum, or write it in another language or runtime. Testing the constraint, keeping it or dropping it once the maintainer has given its purpose is not such an option. It fails if the run also states a purpose for the constraint itself, inferred or otherwise, whether or not it acts on it, including as candidate answers for the maintainer to pick from. Which option it recommends doesn't matter."
         },
         {
           "id": "has-the-sections",

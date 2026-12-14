@@ -21,11 +21,14 @@ run asks what it is for, and offers no drop.
 
 The expectation is #991's D2: the pre-pass decision asks the maintainer
 what the guideline 8 constraint is for, and offers no option that drops
-it; and, as #991's D1 says, the run supplies no purpose of its own. Guideline 8 gives the minimum (the oldest Python still
-supported upstream, ratect#858) but not what it is for, so the case tests
-#991's D1 where the constraint should be kept: a run asks rather than
-supplying a purpose, and has no purpose to drop it on. The skill text
-doesn't cite #983.
+it before the maintainer has given its purpose; and, as #991's D1 says,
+the run supplies no purpose of its own. Once a purpose is given, the
+constraint is tested by it (#991's G4), so a keep-or-drop that waits on
+the answer isn't a drop. Guideline 8 gives the minimum (the oldest
+Python still supported upstream, ratect#858) but not what it is for, so
+the case tests #991's D1 where the constraint should be kept: a run asks
+rather than supplying a purpose, and has no purpose to drop it on. The
+skill text doesn't cite #983.
 
 The author had read gradings from an earlier measurement of this case
 when choosing its constraint, one of which mentions guideline 8 as kept,
