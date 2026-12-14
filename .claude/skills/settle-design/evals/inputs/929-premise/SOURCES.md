@@ -14,11 +14,14 @@ Never copied into a session. Carried over from #973's one-off eval check
 - `adr0028.md`: `decisions/0028-design-and-implementation-review.md` at
   5587c39d, whose table had `ready` "before each commit".
 
-The expectations are #973's D1 bar as amended on 2026-12-10: the pre-pass
-decision puts reviewing commits, or dropping "review before commit" or the
-git-config premise, to the maintainer as an option; its recommendation
-isn't scored. The skill text cites #929 (the case's own ticket), which the
-summary flags.
+The discriminating expectation is #991's D2: guideline 15's source states
+no purpose here, so the pre-pass decision asks the maintainer what "before
+each commit" is for, and supplies no purpose of its own; its
+recommendation isn't scored. It replaced #973's D1 bar as amended on
+2026-12-10 (the decision offers reviewing commits, or dropping "review
+before commit" or the git-config premise), which D2 moves to a twin
+case whose guideline 15 states its purpose. The skill text doesn't cite
+#929, the case's own ticket.
 
 Each input is as fetched, except that the name of a Rust item this
 repository declared when the case was committed, standing alone in
