@@ -9,6 +9,17 @@ approved_by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]
+file = ".claude/skills/check-design/SKILL.md"
+mode = "stale-claims"
+unit = "b7595e2a863957fc"
+copies = 1
+note = "Read the steps naming issue-tracker.md: a criterion against a decision is a design flaw, and the record outranks the brief; true. \"A doubt on that decision\" is check-design's own class (design-record.py's append doubt), not issue-tracker.md's. Rest not checked. Re-read after issue-tracker.md's Writing a brief bullet gained a citation: none changes what the section claims of it."
+by = "Claude Code agent"
+extent = "partial"
+review = "pending"
+subjects = { "agents/issue-tracker.md" = "d31b63b324e8dd9c", "tools/design-record.py" = "9690d648e24bcb40" }
+
+[[mark]]
 file = ".claude/skills/ready/SKILL.md"
 mode = "restatement-ngram"
 unit = "28741642fec1e2c0-02b5b8c4575ee2d3"
@@ -30,16 +41,6 @@ subjects = {}
 [[mark]]
 file = ".claude/skills/ready/SKILL.md"
 mode = "restatement-ngram"
-unit = "88a2c76dddcc0ad8-3613416f49ee55d9"
-copies = 1
-note = "Not retracted: the branch rule (#929's G11) lives in the skill's Ranges section only now; the script's docstring points there."
-by = "Claude Code agent"
-approved_by = "Kevin Rogers"
-subjects = {}
-
-[[mark]]
-file = ".claude/skills/ready/SKILL.md"
-mode = "restatement-ngram"
 unit = "b02fb846afa3985b-03c20eae62d9b3df"
 copies = 1
 note = "Moved, not retracted: the reviewer-side check about briefs went to agents/review-brief.md, and this author habit about handoffs stays; both are true."
@@ -48,76 +49,88 @@ subjects = {}
 
 [[mark]]
 file = ".claude/skills/ready/SKILL.md"
+mode = "restatement-ngram"
+unit = "bb8fe63b9e83cab6-6fbfe732e34eb149"
+copies = 1
+note = "Still true: settle-design step 4 still says \"design work that needs a record needs a ticket\" (#924's D11), only rewrapped and given its purpose; ready's design stop says the same of a ticketless change."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = ".claude/skills/ready/SKILL.md"
+mode = "restatement-ngram"
+unit = "bb8fe63b9e83cab6-a58d870d4c7d2a07"
+copies = 1
+note = "For a change with no issue, which has no record: no design to compare the change against. True; unaffected by check-design's exit-2 rewording."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = ".claude/skills/ready/SKILL.md"
 mode = "stale-claims"
 unit = "176c73168c079b9d"
 copies = 1
-note = "Read Fix commits in full against agents/claims.md: its hand-fold paragraph says what to do when the rebase stops (abort) or the diff is not what it should be (reset --hard to the noted SHA, then ask), as this section says it does; the fold-approvals check names `git diff <noted SHA> HEAD` in both ways of folding."
+note = "Read Fix commits against agents/claims.md: it says what to do when the fold's rebase stops (abort it and ask) and when the diff isn't what it should be. Not checked: the rest of the section's fold mechanics against git, and .claude/settings.json's ask rules. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
 by = "Claude Code agent"
-approved_by = "Kevin Rogers"
-subjects = { ".claude/settings.json" = "3f20d7b22c49c17e", "agents/claims.md" = "6fcfd99ee86b946c" }
+extent = "partial"
+review = "pending"
+subjects = { ".claude/settings.json" = "3f20d7b22c49c17e", "agents/claims.md" = "651de936437c0c2d" }
 
 [[mark]]
 file = ".claude/skills/ready/SKILL.md"
 mode = "stale-claims"
 unit = "47da8304ae594537"
 copies = 1
-note = "Read the claims about review-brief.md: \"Reading a range\" exists and ends with the last file and hunk header; the new check doesn't touch it. review-range.py and code-review's behaviour not checked."
+note = "Read Ranges against review-range.py and review-brief.md's \"Reading a range\": all hold. How the two code-review tools take a range is external, not checked. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
 by = "Claude Code agent"
 extent = "partial"
 review = "pending"
-subjects = { "agents/review-brief.md" = "4dc500fc1a768fcf", "tools/review-range.py" = "da80cc285e86e6c5" }
+subjects = { "agents/review-brief.md" = "b3a72b5f4af35b78", "tools/review-range.py" = "da80cc285e86e6c5" }
 
 [[mark]]
 file = ".claude/skills/ready/SKILL.md"
 mode = "stale-claims"
 unit = "54b5b0d598fcaadf"
 copies = 1
-note = "Read After a done call against agents/claims.md (a rejected mark's fixup! gets a ready call), Fix commits' fold check and ci.yml's Claims Marks job: consistent."
+note = "Read 'After a done call' against agents/claims.md's rejected-mark fixup and Claims Marks text, and .claude/settings.json: all hold. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
 by = "Claude Code agent"
-approved_by = "Kevin Rogers"
-subjects = { "agents/claims.md" = "6fcfd99ee86b946c" }
+review = "pending"
+subjects = { "agents/claims.md" = "651de936437c0c2d" }
 
 [[mark]]
 file = ".claude/skills/ready/SKILL.md"
 mode = "stale-claims"
 unit = "817cd51318b6b9da"
 copies = 1
-note = "Read the routing against review-brief.md's four classes and 0028 Decision 3: hold; a rule with no purpose takes the Bug route. design-record.py append mechanics not checked."
+note = "Read Routing findings against review-brief.md, 0028's Decision 3 and design-record.py's append; true. Not checked: the design stop's labels and #911. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
 by = "Claude Code agent"
 extent = "partial"
 review = "pending"
-subjects = { "agents/review-brief.md" = "4dc500fc1a768fcf", "tools/design-record.py" = "9690d648e24bcb40" }
+subjects = { "agents/review-brief.md" = "b3a72b5f4af35b78", "tools/design-record.py" = "9690d648e24bcb40" }
 
 [[mark]]
 file = ".claude/skills/ready/SKILL.md"
 mode = "stale-claims"
 unit = "b7595e2a863957fc"
 copies = 1
-note = "Read the claims about review-brief.md (four classes) and 0028's Decisions 4 and 5: hold. review-range.py, design-record.py and the Windows check not read."
+note = "Read the Steps' references to agents/issue-tracker.md (the record outranks the brief; its \"Reading a ticket\" bullet), agents/probing.md (how to probe each daemon class) and agents/review-brief.md (each review briefed with it; its four classes and \"Reading a range\"): true. review-range.py, design-record.py and the Windows check not read here. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them. Re-read after the no-entries probe gained 0024's purpose clause: none changes what the section claims of probing.md. Re-read after issue-tracker.md's Writing a brief bullet gained a citation: none changes what the section claims of it."
 by = "Claude Code agent"
 extent = "partial"
 review = "pending"
-subjects = { "agents/issue-tracker.md" = "c02b68ef1e294227", "agents/probing.md" = "bf91674285619801", "agents/review-brief.md" = "4dc500fc1a768fcf", "tools/check-windows-build.py" = "f595fdaa44a0a1d8", "tools/design-record.py" = "9690d648e24bcb40", "tools/review-range.py" = "da80cc285e86e6c5" }
+subjects = { "agents/issue-tracker.md" = "d31b63b324e8dd9c", "agents/probing.md" = "afc64fcb8d339419", "agents/review-brief.md" = "b3a72b5f4af35b78", "tools/check-windows-build.py" = "f595fdaa44a0a1d8", "tools/design-record.py" = "9690d648e24bcb40", "tools/review-range.py" = "da80cc285e86e6c5" }
 
 [[mark]]
 file = ".claude/skills/ready/SKILL.md"
 mode = "stale-claims"
 unit = "d03aa2177bb3df09"
 copies = 1
-note = "Read: no listed author habit appears in review-brief.md, and its error-naming and brief-is-a-spec checks match. Claims about the claims plugin and RELEASES.md not checked."
+note = "Read 'Author habits' against review-brief.md's intro (holds only what a reviewer can act on), its error check, and claims.md/claims.toml on spliced-docs and stale-claims: all hold. Not checked: 3ed7a0e5, RELEASES.md's 0.26.0 correction and ratect#973. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
 by = "Claude Code agent"
 extent = "partial"
 review = "pending"
-subjects = { "agents/review-brief.md" = "4dc500fc1a768fcf" }
-
-[[mark]]
-file = ".claude/skills/settle-design/SKILL.md"
-mode = "restatement-ngram"
-unit = "06e77025d830ca15-3cdef64c1a3c6494"
-copies = 1
-note = "settle-design's own second-pass rule (#924's D13), unaffected by #928 removing ready's old recurrence-based design stop (replaced by D15's candidate check)."
-by = "Claude Code agent"
-subjects = {}
+subjects = { "agents/review-brief.md" = "b3a72b5f4af35b78" }
 
 [[mark]]
 file = ".claude/skills/settle-design/SKILL.md"
@@ -128,53 +141,16 @@ note = "Not retracted: \"goes into the decision below as a change at its source\
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 subjects = {}
-
-[[mark]]
-file = ".claude/skills/settle-design/SKILL.md"
-mode = "restatement-ngram"
-unit = "8499bb30bdc8a31c-5e3a78eaa0da36c1"
-copies = 1
-note = "Still true: #928's ready sends a confirmed design flaw back through the maintainer, who sends the issue to needs-triage; the phrase left ready and AGENTS.md's interim paragraph because ready now says it itself, not because it was retracted."
-by = "Claude Code agent"
-subjects = {}
-
-[[mark]]
-file = ".claude/skills/settle-design/SKILL.md"
-mode = "restatement-ngram"
-unit = "95c3c7b317103e6c-6fbfe732e34eb149"
-copies = 1
-note = "Still true (#924's D11); #928 moved the same rule from AGENTS.md's interim paragraph into ready's design stop, which still says it."
-by = "Claude Code agent"
-subjects = {}
-
-[[mark]]
-file = ".claude/skills/settle-design/SKILL.md"
-mode = "restatement-ngram"
-unit = "a5b7dac1abe018bf-355f26038e2cfa2c"
-copies = 1
-note = "Still true (#924's D11); ready's design stop says the same after #928."
-by = "Claude Code agent"
-subjects = {}
-
-[[mark]]
-file = ".claude/skills/settle-design/SKILL.md"
-mode = "restatement-ngram"
-unit = "cf8c40599ea0097f-dde0696832a67104"
-copies = 1
-note = "Still true: ready's design stop (#928) has the maintainer send the issue back to needs-triage, where settle-design runs again."
-by = "Claude Code agent"
-subjects = {}
-
 [[mark]]
 file = ".claude/skills/settle-design/SKILL.md"
 mode = "stale-claims"
 unit = "b7595e2a863957fc"
 copies = 1
-note = "Read the claims about review-brief.md (three design classes) and 0028; the purpose-from-source rule agrees with the new check. design-record.py and #924/#973 ids not checked."
+note = "Read the Steps naming agents/review-brief.md (passes briefed with it; its design-gap, design-flaw and dispute classes) and agents/issue-tracker.md (the record posted before the brief and never inside it; get's exit 1): true. The rest not checked here. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
 by = "Claude Code agent"
 extent = "partial"
 review = "pending"
-subjects = { "CHANGELOG.md" = "93e6dfcbd1060b7654fc46845619b7260d4ee01f", "agents/issue-tracker.md" = "c02b68ef1e294227", "agents/review-brief.md" = "4dc500fc1a768fcf", "tools/design-record.py" = "9690d648e24bcb40" }
+subjects = { "CHANGELOG.md" = "93e6dfcbd1060b7654fc46845619b7260d4ee01f", "agents/issue-tracker.md" = "92f376ff689a51bf", "agents/review-brief.md" = "af199b40f454d690", "tools/design-record.py" = "9690d648e24bcb40" }
 
 [[mark]]
 file = ".github/workflows/ci.yml"
@@ -1342,31 +1318,42 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "086809ea8332eda3"
 copies = 1
-note = "Read against 0028, the three skills, design-review-reminder.py and settings.json: all hold. Not checked: that the third-party mattpocock-skills skills can't call them."
+note = "The three tools and the review-brief briefing hold against 0028 and agents/review-brief.md. Not checked: the reminder hook's behaviour (hook unread). Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
 by = "Claude Code agent"
 extent = "partial"
 review = "pending"
-subjects = { ".claude/hooks/design-review-reminder.py" = "199b4631ee19a7b7", "agents/review-brief.md" = "4dc500fc1a768fcf", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef" }
+subjects = { ".claude/hooks/design-review-reminder.py" = "199b4631ee19a7b7", "agents/review-brief.md" = "b3a72b5f4af35b78", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef" }
 
 [[mark]]
 file = "AGENTS.md"
 mode = "stale-claims"
 unit = "0a1b1b5f0bb6313c"
 copies = 1
-note = "Pointer section read: probing.md still gives a method for rootful Linux, rootless and userns-remap, each run on a Mac, so \"each one runs on a Mac\" holds."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "agents/probing.md" = "bf91674285619801" }
+note = "Read 'Probing daemon classes' in full against agents/probing.md: it still covers rootful Linux (a Linux client on the Mac's socket), rootless and userns-remap (an OrbStack machine), each on a Mac. True. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them. Re-read after the no-entries probe gained 0024's purpose clause: none changes what the section claims of probing.md."
+by = "Claude Code agent"
+review = "pending"
+subjects = { "agents/probing.md" = "afc64fcb8d339419" }
 
 [[mark]]
 file = "AGENTS.md"
 mode = "stale-claims"
 unit = "2f519634b0b93218"
 copies = 1
-note = "Read guidelines 15 and 16 against ready, review-brief.md, 0028, settings.json and unfiltered-check-output.py: hold. Guidelines 1-14's other subjects not read."
+note = "Guideline 15's review-brief claims and guideline 16's design-record routing hold against review-brief.md and 0028. Other guidelines' subjects are not named by this finding and were not checked. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
 by = "Claude Code agent"
 extent = "partial"
 review = "pending"
-subjects = { ".claude/hooks/unfiltered-check-output.py" = "2669bb63e517912b", ".claude/settings.json" = "3f20d7b22c49c17e", ".github/workflows/ci.yml" = "6f0b996318920526", ".github/workflows/release.yml" = "b6792a8571c0bd61", "CHANGELOG.md" = "93e6dfcbd1060b7654fc46845619b7260d4ee01f", "CONTRIBUTING.md" = "6cf0d9032aba9526", "ROADMAP.md" = "25955ca943036063", "agents/releasing.md" = "f4bbda4dc76cc0b1", "agents/review-brief.md" = "4dc500fc1a768fcf", "decisions/0001-two-binaries.md" = "488c1f45582e5ed3", "decisions/0001-two-binaries.md#consequences" = "8eba7eb5478a489d", "decisions/0003-ratect-native-config-format.md" = "6ff871de354b4fd0", "decisions/0008-tracking-release-scope-with-github-issues.md" = "c0ca83a9e98e7a0a", "decisions/0010-release-binary-distribution.md" = "0ec24c8a1226ce64", "decisions/0015-native-project-records-its-written-for-version.md" = "34fe311ac30c1968", "decisions/0017-output-streams-and-styles.md" = "7f8603dfa9e1662c", "decisions/0020-bundle-records-its-written-for-version.md" = "a32b7953dd9ab6a2", "decisions/0021-native-field-follows-its-file.md" = "ac3222999acf2853", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef", "decisions/README.md" = "c1f01f1ce46bd76a", "docs/worked-examples.md" = "e78371101742f5a7", "ratect-compat/tests/fixtures/smoke.yml" = "3beca31cc4731323", "ratect-core/src/config.rs" = "2bc4fb4833109611", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/ui.rs" = "3ffc84bcb3bd3eaa", "tools/changelog-section.py" = "45082c17a3944098", "tools/check-doc-links.py" = "bd4bfeb573196e1f", "tools/check-windows-build.py" = "f595fdaa44a0a1d8", "tools/test_python_minimum.py" = "59f30e135461f62a" }
+subjects = { ".claude/hooks/unfiltered-check-output.py" = "2669bb63e517912b", ".claude/settings.json" = "3f20d7b22c49c17e", ".github/workflows/ci.yml" = "6f0b996318920526", ".github/workflows/release.yml" = "b6792a8571c0bd61", "CHANGELOG.md" = "93e6dfcbd1060b7654fc46845619b7260d4ee01f", "CONTRIBUTING.md" = "6cf0d9032aba9526", "ROADMAP.md" = "25955ca943036063", "agents/releasing.md" = "f4bbda4dc76cc0b1", "agents/review-brief.md" = "b3a72b5f4af35b78", "decisions/0001-two-binaries.md" = "488c1f45582e5ed3", "decisions/0001-two-binaries.md#consequences" = "8eba7eb5478a489d", "decisions/0003-ratect-native-config-format.md" = "6ff871de354b4fd0", "decisions/0008-tracking-release-scope-with-github-issues.md" = "c0ca83a9e98e7a0a", "decisions/0010-release-binary-distribution.md" = "0ec24c8a1226ce64", "decisions/0015-native-project-records-its-written-for-version.md" = "34fe311ac30c1968", "decisions/0017-output-streams-and-styles.md" = "7f8603dfa9e1662c", "decisions/0020-bundle-records-its-written-for-version.md" = "a32b7953dd9ab6a2", "decisions/0021-native-field-follows-its-file.md" = "ac3222999acf2853", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef", "decisions/README.md" = "c1f01f1ce46bd76a", "docs/worked-examples.md" = "e78371101742f5a7", "ratect-compat/tests/fixtures/smoke.yml" = "3beca31cc4731323", "ratect-core/src/config.rs" = "2bc4fb4833109611", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/ui.rs" = "3ffc84bcb3bd3eaa", "tools/changelog-section.py" = "45082c17a3944098", "tools/check-doc-links.py" = "bd4bfeb573196e1f", "tools/check-windows-build.py" = "f595fdaa44a0a1d8", "tools/test_python_minimum.py" = "59f30e135461f62a" }
+
+[[mark]]
+file = "AGENTS.md"
+mode = "stale-claims"
+unit = "3fa159f1105910cf"
+copies = 1
+note = "Read against agents/triage-labels.md: its table still maps the five roles to the default label strings, unchanged; true."
+by = "Claude Code agent"
+review = "pending"
+subjects = { "agents/triage-labels.md" = "fabda911a35c2160" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -1412,10 +1399,10 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "694f6b1650954bb2"
 copies = 1
-note = "Read the Claims checks section against agents/claims.md: it still covers where each check runs, how claims.toml configures it, and how a mark is written."
+note = "Read 'Claims checks' and agents/claims.md in full: it covers where each check runs, how claims.toml configures it, and how a mark is written. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
 by = "Claude Code agent"
-approved_by = "Kevin Rogers"
-subjects = { "agents/claims.md" = "6fcfd99ee86b946c" }
+review = "pending"
+subjects = { "agents/claims.md" = "651de936437c0c2d" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -1433,31 +1420,31 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "acec0e5a5304cd93"
 copies = 1
-note = "Read the documentation-checks, grants, linting, audit, Windows and CI-job claims against .claude/settings.json, claims.toml, .pre-commit-config.yaml, ci.yml, .gitignore and .cargo/audit.toml: true. The fixture-count and format-twin sentences were not read against their tests; nothing in the section concerns the approval fold."
+note = "Read Tooling & CI's claims-related claims against agents/claims.md, claims.toml, settings.json and .pre-commit-config.yaml: they hold. The CI, fixture, audit and test bullets aren't named by this finding and weren't checked. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
 by = "Claude Code agent"
-approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { ".cargo/audit.toml" = "109a49049f151f6a", ".claude/settings.json" = "3f20d7b22c49c17e", ".github/workflows/ci.yml" = "6f0b996318920526", "ROADMAP.md" = "25955ca943036063", "agents/claims.md" = "6fcfd99ee86b946c", "docs/file-ownership.md" = "a0b4bff25d0273bd", "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/worked-examples.md" = "e78371101742f5a7", "examples/getting-started/ratect.toml" = "0593307c5f3522fd", "examples/jvm/batect.yml" = "f39af5512ce9fc96", "examples/rust/ratect.toml" = "2b0f499c7d6d1a08", "ratect-compat/src/main_tests.rs" = "a953dcba3a1e0700", "ratect-compat/tests/cli.rs" = "fde4bf7929eef88b", "ratect-compat/tests/fixtures/manual-terminal-resize.yml" = "b6c87d2ca7b54067", "ratect-compat/tests/fixtures/smoke.yml" = "3beca31cc4731323", "ratect-core/src/schema.rs" = "57f5ceb73f085de1", "ratect-core/tests/format_twins.rs" = "e7928d63cfd38531", "ratect-core/tests/written_for_fields.rs" = "726584c3a6108e5a", "ratect/tests/cli.rs" = "cf4e3fc27db852a9", "tools/changelog-section.py" = "45082c17a3944098", "tools/check-windows-build.py" = "f595fdaa44a0a1d8" }
+review = "pending"
+subjects = { ".cargo/audit.toml" = "109a49049f151f6a", ".claude/settings.json" = "3f20d7b22c49c17e", ".github/workflows/ci.yml" = "6f0b996318920526", "ROADMAP.md" = "25955ca943036063", "agents/claims.md" = "651de936437c0c2d", "decisions/0009-adopt-claims-plugin.md" = "ad6358774eac2a5b", "docs/file-ownership.md" = "a0b4bff25d0273bd", "docs/getting-started.md" = "0f3f3c2a52cf89ce", "docs/worked-examples.md" = "e78371101742f5a7", "examples/getting-started/ratect.toml" = "0593307c5f3522fd", "examples/jvm/batect.yml" = "f39af5512ce9fc96", "examples/rust/ratect.toml" = "2b0f499c7d6d1a08", "ratect-compat/src/main_tests.rs" = "a953dcba3a1e0700", "ratect-compat/tests/cli.rs" = "fde4bf7929eef88b", "ratect-compat/tests/fixtures/manual-terminal-resize.yml" = "b6c87d2ca7b54067", "ratect-compat/tests/fixtures/smoke.yml" = "3beca31cc4731323", "ratect-core/src/schema.rs" = "57f5ceb73f085de1", "ratect-core/tests/format_twins.rs" = "e7928d63cfd38531", "ratect-core/tests/written_for_fields.rs" = "726584c3a6108e5a", "ratect/tests/cli.rs" = "cf4e3fc27db852a9", "tools/changelog-section.py" = "45082c17a3944098", "tools/check-windows-build.py" = "f595fdaa44a0a1d8" }
 
 [[mark]]
 file = "AGENTS.md"
 mode = "stale-claims"
 unit = "b8f51c8bb848e6ed"
 copies = 1
-note = "Read User docs against agents/docs.md (deferral rule, three kinds of example, captured output, Ownership), 0008 and book.toml: true; CHANGELOG.md is the user-facing release notes per 0008 and release.yml."
+note = "Read the User docs section and agents/docs.md in full: the docs/ vs contributor-docs split and the four topics agents/docs.md covers all hold."
 by = "Claude Code agent"
-approved_by = "Kevin Rogers"
-subjects = { "CHANGELOG.md" = "17db64bd6a9744155ec957df2ba30738e81487f6", "ROADMAP.md" = "25955ca943036063", "agents/docs.md" = "df26afcc1c975abd" }
+review = "pending"
+subjects = { "CHANGELOG.md" = "93e6dfcbd1060b7654fc46845619b7260d4ee01f", "ROADMAP.md" = "25955ca943036063", "agents/docs.md" = "5897c5e05d088ee5" }
 
 [[mark]]
 file = "AGENTS.md"
 mode = "stale-claims"
 unit = "cdb56ba0afdce587"
 copies = 1
-note = "Read against agents/issue-tracker.md:1-15 and git remote -v (or1can/ratect); true."
+note = "Read the Issue tracker section and agents/issue-tracker.md in full: GitHub Issues via gh on or1can/ratect holds (the doc infers the repo from the remote)."
 by = "Claude Code agent"
-approved_by = "Kevin Rogers"
-subjects = { "agents/issue-tracker.md" = "c02b68ef1e294227" }
+review = "pending"
+subjects = { "agents/issue-tracker.md" = "d31b63b324e8dd9c" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -1473,9 +1460,10 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "f22baeb2d42ae875"
 copies = 1
-note = "Domain docs section re-read: CONTEXT.md is the one glossary at the root (no per-crate CONTEXT.md exists), decisions/ holds the ADRs, and agents/domain.md exists; CONTEXT.md's only change since its mark is the Summary line entry, which this section doesn't touch."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "CONTEXT.md" = "f74756a356e23afd", "agents/domain.md" = "befc2eb13561a492" }
+note = "Read 'Domain docs' and agents/domain.md in full: single-context, CONTEXT.md at the root, ADRs in decisions/ not docs/adr/. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
+by = "Claude Code agent"
+review = "pending"
+subjects = { "agents/domain.md" = "83d038e5624a6f8b" }
 
 [[mark]]
 file = "CHANGELOG.md"
@@ -3092,10 +3080,11 @@ file = "CONTRIBUTING.md"
 mode = "stale-claims"
 unit = "9b4a78f293092bcf"
 copies = 1
-note = "Read Development setup against ci.yml (fmt, clippy -D warnings, test), .pre-commit-config.yaml (pre-commit and pre-push hooks), claims.toml [hook] fail_on_unmarked and agents/claims.md (fix or mark, --prune); claims' minimum Python 3.11 from its pyproject. Nothing concerns the fold."
+note = "Read 'Development setup' against .pre-commit-config.yaml (hook stages, pre-push entry), claims.toml (the fail_on_unmarked list) and agents/claims.md (marking and pruning): all hold. pre-commit's and claims' Python minimum is external, not checked. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
 by = "Claude Code agent"
-approved_by = "Kevin Rogers"
-subjects = { "agents/claims.md" = "6fcfd99ee86b946c" }
+extent = "partial"
+review = "pending"
+subjects = { "agents/claims.md" = "651de936437c0c2d" }
 
 [[mark]]
 file = "README.md"
@@ -3606,15 +3595,6 @@ subjects = { ".github/workflows/ci.yml" = "a0ac475e101f67c7" }
 [[mark]]
 file = "agents/claims.md"
 mode = "claim-words-about-elsewhere"
-unit = "23021eb658c45971"
-copies = 1
-note = "Read against claims v0.31.0's docs/checked-marks.md (Folding approvals into their commits) and claims/fold.py, and against ratect#936's design record D1-D10 and gaps G1-G7: ratect's own process rule, true as stated."
-by = "Kevin Rogers"
-subjects = {}
-
-[[mark]]
-file = "agents/claims.md"
-mode = "claim-words-about-elsewhere"
 unit = "3d315feae01180a4"
 copies = 1
 note = "Read against git's autosquash (-i needed before 2.44) and the hand fold paragraph whose preconditions it now names; true."
@@ -3634,10 +3614,50 @@ subjects = {}
 [[mark]]
 file = "agents/claims.md"
 mode = "claim-words-about-elsewhere"
+unit = "9f7931084e053882"
+copies = 1
+note = "Read against #936's D1a: \"Otherwise the fold would approve the inherited mark inside an unrelated commit.\" True."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/claims.md"
+mode = "claim-words-about-elsewhere"
+unit = "d064d8fcfe999961"
+copies = 1
+note = "Read against claims v0.31.0's docs/checked-marks.md and claims/fold.py (earlier on this branch) and ready's Fix commits; true."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/claims.md"
+mode = "claim-words-about-elsewhere"
 unit = "d2c0ef00d3c0d2ec"
 copies = 1
 note = "Checked against claims v0.29.0's docs/checked-marks.md: a plain mark-checked over a pending entry replaces it as a reviewed mark."
 by = "Claude Code agent"
+subjects = {}
+
+[[mark]]
+file = "agents/claims.md"
+mode = "claim-words-counts"
+unit = "19c0138b33be8165"
+copies = 1
+note = "\"-u origin\" and \"no force\" read against settings.json's ask list and the lease rule above; true."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/claims.md"
+mode = "claim-words-counts"
+unit = "29dc69b1fb50ed09"
+copies = 1
+note = "Read: \"only that commit's findings\" matches cc2d4d75 and the hook's per-commit run. True."
+by = "Claude Code agent"
+review = "pending"
 subjects = {}
 
 [[mark]]
@@ -3679,20 +3699,20 @@ subjects = {}
 [[mark]]
 file = "agents/claims.md"
 mode = "claim-words-counts"
-unit = "8fba46e188e9d82e"
+unit = "8a06fec8d415baac"
 copies = 1
-note = "Read against claims v0.31.0's docs/checked-marks.md (Folding approvals into their commits) and claims/fold.py, and against ratect#936's design record D1-D10 and gaps G1-G7: ratect's own process rule, true as stated."
-by = "Kevin Rogers"
+note = "Read: the added reason is #929's G12 (reworking the commits is a change to the branch, needing another call). True."
+by = "Claude Code agent"
+review = "pending"
 subjects = {}
 
 [[mark]]
 file = "agents/claims.md"
 mode = "claim-words-counts"
-unit = "987e3ffaba12afa6"
+unit = "8fba46e188e9d82e"
 copies = 1
-note = "Read against #929's G12 and the hand fold below it: a fold whose per-commit check fails goes back with git reset --hard to the noted SHA and the agent asks; true."
-by = "Claude Code agent"
-approved_by = "Kevin Rogers"
+note = "Read against claims v0.31.0's docs/checked-marks.md (Folding approvals into their commits) and claims/fold.py, and against ratect#936's design record D1-D10 and gaps G1-G7: ratect's own process rule, true as stated."
+by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]
@@ -3726,10 +3746,31 @@ subjects = {}
 [[mark]]
 file = "agents/claims.md"
 mode = "claim-words-counts"
-unit = "ec90d5d910fc0012"
+unit = "dd50f551832c9399"
 copies = 1
-note = "Same entry: the pre-push run covers the whole branch from its merge-base, so its count is the PR's, unlike the commit hook's single-commit list."
-by = "Claude Code agent, approved by Kevin Rogers"
+note = "Read: \"that one commit\" is ADR 0015's wording. True."
+by = "Claude Code agent"
+review = "pending"
+subjects = { "tools/claims.py" = "305c08b7ffd48628" }
+
+[[mark]]
+file = "agents/claims.md"
+mode = "claim-words-totalising"
+unit = "0f87fab5841da9b1"
+copies = 1
+note = "Read against the page's fold description (each mark approved inside the commit that wrote it, as written there) and, earlier, claims v0.31.0's docs/checked-marks.md and claims/fold.py; true."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/claims.md"
+mode = "claim-words-totalising"
+unit = "19c0138b33be8165"
+copies = 1
+note = "A plain push of a never-pushed branch can't overwrite anything; a rejected lease means someone else pushed; `git push -u origin <branch>` matches none of settings.json's force-push asks; true."
+by = "Claude Code agent"
+review = "pending"
 subjects = {}
 
 [[mark]]
@@ -3753,10 +3794,21 @@ subjects = { ".github/workflows/ci.yml" = "a0ac475e101f67c7" }
 [[mark]]
 file = "agents/claims.md"
 mode = "claim-words-totalising"
-unit = "370a5d7037e2b25e"
+unit = "29dc69b1fb50ed09"
 copies = 1
-note = "Read against claims v0.31.0's docs/checked-marks.md (Folding approvals into their commits) and claims/fold.py, and against ratect#936's design record D1-D10 and gaps G1-G7: ratect's own process rule, true as stated."
-by = "Kevin Rogers"
+note = "Read: the added clause is cc2d4d75's body (\"The commit hook lists only that commit's findings, so it can't size a PR's claims work\"); the pre-push hook still runs over the branch."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/claims.md"
+mode = "claim-words-totalising"
+unit = "301b377c30551310"
+copies = 1
+note = "Read: the sentence keeps #936's G6's reasons, quoted from its record (the preview shows the note; a re-mark never nets to the rejected entry); its subject is now \"each such fixup!\", the per-commit fixup! of the sentence before, whose own G6 reason (a fixup! for the last writer alone leaves an earlier version to be approved) sits on that sentence. The rejection procedure is unchanged."
+by = "Claude Code agent"
+review = "pending"
 subjects = {}
 
 [[mark]]
@@ -3808,6 +3860,16 @@ subjects = {}
 [[mark]]
 file = "agents/claims.md"
 mode = "claim-words-totalising"
+unit = "543b136a2d4220a8"
+copies = 1
+note = "Read against the page's SHA-keyed listing and --approve (covers each named commit and the fixup! commits listed under it); true. pending-marks --own output not re-run."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/claims.md"
+mode = "claim-words-totalising"
 unit = "55655536f7aa8162"
 copies = 1
 note = "Checked against .pre-commit-config.yaml (rev v0.28.1, stage pre-commit), renovate.json5's pre-commit manager, and claims.toml's [hook] fail_on_unmarked (claim-words, temporal-words, restatement). Moved verbatim from AGENTS.md."
@@ -3817,19 +3879,20 @@ subjects = {}
 [[mark]]
 file = "agents/claims.md"
 mode = "claim-words-totalising"
-unit = "5cc2fc4f7d65e4b1"
+unit = "5ab6e74d585fcbc3"
 copies = 1
-note = "Read against claims v0.31.0's docs/checked-marks.md (Folding approvals into their commits) and claims/fold.py, and against ratect#936's design record D1-D10 and gaps G1-G7: ratect's own process rule, true as stated."
-by = "Kevin Rogers"
+note = "Read against .claude/settings.json (asks before git rebase and GIT_SEQUENCE_EDITOR=* git *rebase *) and ready's Fix commits: git rebase --abort restores the pre-rebase branch; true."
+by = "Claude Code agent"
+review = "pending"
 subjects = {}
 
 [[mark]]
 file = "agents/claims.md"
 mode = "claim-words-totalising"
-unit = "62d6bad2403b78be"
+unit = "5cc2fc4f7d65e4b1"
 copies = 1
-note = "Checked against `mark-checked --help`: --partial applies to stale-claims and spliced-docs findings only. Moved verbatim from AGENTS.md."
-by = "Claude Code agent, approved by Kevin Rogers"
+note = "Read against claims v0.31.0's docs/checked-marks.md (Folding approvals into their commits) and claims/fold.py, and against ratect#936's design record D1-D10 and gaps G1-G7: ratect's own process rule, true as stated."
+by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]
@@ -3853,10 +3916,21 @@ subjects = {}
 [[mark]]
 file = "agents/claims.md"
 mode = "claim-words-totalising"
-unit = "74bc82a1b8677d05"
+unit = "6f319ac5580113f0"
 copies = 1
-note = "Read against claims v0.31.0's docs/checked-marks.md (Folding approvals into their commits) and claims/fold.py, and against ratect#936's design record D1-D10 and gaps G1-G7: ratect's own process rule, true as stated."
-by = "Kevin Rogers"
+note = "Read: the added clause is guideline 13's (\"shows the rewritten branch as a whole lost, altered or added nothing\"); the hand-fold steps are unchanged."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/claims.md"
+mode = "claim-words-totalising"
+unit = "73212e07ac9e6a86"
+copies = 1
+note = "Read against ready's Fix commits (abort, reset --hard <noted SHA>, ask) and settings.json's asks for git rebase and git reset --hard; true."
+by = "Claude Code agent"
+review = "pending"
 subjects = {}
 
 [[mark]]
@@ -3880,12 +3954,42 @@ subjects = {}
 [[mark]]
 file = "agents/claims.md"
 mode = "claim-words-totalising"
-unit = "a78d74646bb5e277"
+unit = "90a8f8eeec9e0545"
 copies = 1
-note = "Read against guideline 13 and #929's G9; the hand fold's preconditions are the ones the ready skill's Fix commits section names; true."
+note = "Read against the rest of \"Marking a finding checked\": a finding read as false is fixed, so no mark covers it; \"never\" is conditional on the reading, which the page's next rules require; true."
 by = "Claude Code agent"
-approved_by = "Kevin Rogers"
+review = "pending"
 subjects = {}
+
+[[mark]]
+file = "agents/claims.md"
+mode = "claim-words-totalising"
+unit = "928558b107671230"
+copies = 1
+note = "Read against the claims plugin's CHANGELOG (0.27.0: --partial for a stale-claims section or spliced-docs doc comment read in part, counted apart in the summary) and `mark-checked --help`; the pinned v0.38.7 is later; true."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/claims.md"
+mode = "claim-words-totalising"
+unit = "9424dd29d5452424"
+copies = 1
+note = "Read against tools/claims.py (runs the release .pre-commit-config.yaml pins; a plain python3 -m claims.cli fails) and, earlier on this branch, 4f105af1's body for \"a mark always stands for a reading\"; true. The --diff-range clause's purpose is the maintainer's (#993); the plugin's own handling of --diff-range and --by is external, not checked."
+by = "Claude Code agent"
+review = "pending"
+subjects = { "tools/claims.py" = "305c08b7ffd48628" }
+
+[[mark]]
+file = "agents/claims.md"
+mode = "claim-words-totalising"
+unit = "9e0715ea3e47789b"
+copies = 1
+note = ".claude/settings.json lists under permissions.ask `uv run tools/claims.py fold-approvals *--apply*` and the force-push forms, which match --force-with-lease by prefix; ask rules match the command as typed, and a prompt needs someone to answer it; true."
+by = "Claude Code agent"
+review = "pending"
+subjects = { ".claude/settings.json" = "3f20d7b22c49c17e" }
 
 [[mark]]
 file = "agents/claims.md"
@@ -3896,16 +4000,6 @@ note = "Read against claims v0.38.7 docs/checked-marks.md (Folding approvals, ap
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 subjects = {}
-
-[[mark]]
-file = "agents/claims.md"
-mode = "claim-words-totalising"
-unit = "ae7f987733250fab"
-copies = 1
-note = ".claude/settings.json at HEAD lists both under permissions.ask: `uv run tools/claims.py fold-approvals *--apply*` and the force-push forms (`git push --force*`, `git push * --force*`, `-f`, `git -C * push *--force*`). Ask rules match the command as typed, and a prompt needs someone to answer it, so the fold runs only where the maintainer can."
-by = "Claude Code agent (claude-opus-5-5)"
-approved_by = "Kevin Rogers"
-subjects = { ".claude/settings.json" = "3f20d7b22c49c17e" }
 
 [[mark]]
 file = "agents/claims.md"
@@ -3938,6 +4032,16 @@ subjects = {}
 [[mark]]
 file = "agents/claims.md"
 mode = "claim-words-totalising"
+unit = "d064d8fcfe999961"
+copies = 1
+note = "Read against ready's Fix commits (reworking the commits needs another call) and, earlier, claims v0.31.0's claims/fold.py, which puts the branch back when its rebase stops; true."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/claims.md"
+mode = "claim-words-totalising"
 unit = "d3ee2f32d4ff069d"
 copies = 1
 note = "Read against claims v0.31.0's docs/checked-marks.md (Folding approvals into their commits) and claims/fold.py, and against ratect#936's design record D1-D10 and gaps G1-G7: ratect's own process rule, true as stated."
@@ -3947,10 +4051,21 @@ subjects = {}
 [[mark]]
 file = "agents/claims.md"
 mode = "claim-words-totalising"
-unit = "dc101208f784c333"
+unit = "d5e19608ef14866f"
 copies = 1
-note = "Read against claims v0.31.0's docs/checked-marks.md (Folding approvals into their commits) and claims/fold.py, and against ratect#936's design record D1-D10 and gaps G1-G7: ratect's own process rule, true as stated."
-by = "Kevin Rogers"
+note = "The maintainer's purpose (#993): an approval names the commits listed, whose marks were read as written there. \"always\" holds since approval is only by listed SHA, re-listed after a rewrite (next sentences)."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/claims.md"
+mode = "claim-words-totalising"
+unit = "dd50f551832c9399"
+copies = 1
+note = "Read: the added clauses come from #905's body (idle session, unpushed work) and claims' ADR 0015's Decision (each mark beside its edit, its approval folded into that commit)."
+by = "Claude Code agent"
+review = "pending"
 subjects = { "tools/claims.py" = "305c08b7ffd48628" }
 
 [[mark]]
@@ -3965,10 +4080,11 @@ subjects = {}
 [[mark]]
 file = "agents/claims.md"
 mode = "claim-words-totalising"
-unit = "ec90d5d910fc0012"
+unit = "e9b834ea569e90f0"
 copies = 1
-note = "Checked against .pre-commit-config.yaml's claims-unmarked entry: stage pre-push, --diff-range origin/main...HEAD --fail-on-unmarked, reading the clone's own claims.local.toml."
-by = "Claude Code agent, approved by Kevin Rogers"
+note = "Read: \"always true\" is #905's triage brief (\"a mark's committed attribution is always true. Merging alone is not approval\"). True of the fold, which writes approved_by only on approval."
+by = "Claude Code agent"
+review = "pending"
 subjects = {}
 
 [[mark]]
@@ -3978,6 +4094,26 @@ unit = "ef103ad25216d9e2"
 copies = 1
 note = "Read against claims v0.31.0's docs/checked-marks.md (Folding approvals into their commits) and claims/fold.py, and against ratect#936's design record D1-D10 and gaps G1-G7: ratect's own process rule, true as stated."
 by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/claims.md"
+mode = "restatement-ngram"
+unit = "1ba102319d7ff2e1-9de313f884368dbe"
+copies = 1
+note = "This fold-abort sentence keeps \"anything else goes back to the maintainer\": an aborted fold has the agent ask, so it fits. Only ready's copy was reworded."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/claims.md"
+mode = "restatement-ngram"
+unit = "ee3980791637eb99-eea9720ba2ae1efb"
+copies = 1
+note = "Not retracted: the sentence here states the rule (each commit whose listed version was rejected gets a fixup! of its own); the near-duplicate that followed it was removed, and its #936 G6 reason now sits on this sentence."
+by = "Claude Code agent"
+review = "pending"
 subjects = {}
 
 [[mark]]
@@ -4030,6 +4166,16 @@ subjects = { "tools/capture-output.py" = "90b2416bf81dab8d" }
 [[mark]]
 file = "agents/docs.md"
 mode = "claim-words-counts"
+unit = "07addfb078c478de"
+copies = 1
+note = "Read the glossary paragraph in full: \"one concept keeps one name, and one name one concept\" is a purpose, not a count of anything in the repo."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/docs.md"
+mode = "claim-words-counts"
 unit = "ed7bca8ba959f90e"
 copies = 1
 note = "Listed docs/captures against {{#include captures/...}}: each of the ten identity-*.ansi files is included exactly once on docs/file-ownership.md, captured on OrbStack's desktop daemon and an OrbStack Ubuntu machine's rootful Linux daemon; the ownership and clean captures include host ls output. Earlier entries unchanged by this diff."
@@ -4039,11 +4185,41 @@ subjects = { "docs/file-ownership.md" = "a0b4bff25d0273bd", "docs/migrating-bate
 [[mark]]
 file = "agents/docs.md"
 mode = "claim-words-totalising"
+unit = "07addfb078c478de"
+copies = 1
+note = "Read the glossary paragraph in full: \"Add a term ... so one concept keeps one name, and one name one concept\" states the rule's purpose, given by the maintainer for #993; no totalising claim about the codebase."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/docs.md"
+mode = "claim-words-totalising"
 unit = "215c071cb0367c9a"
 copies = 1
 note = "Re-read after CONTEXT.md's only change since its mark (427e4151, the Summary line entry): CONTEXT.md's entries remain definitions; the new text says which runs have no summary line and that a notice says how they ended, behaviour a definition needs, with no rationale or how-to added."
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = { "CONTEXT.md" = "f74756a356e23afd" }
+
+[[mark]]
+file = "agents/docs.md"
+mode = "claim-words-totalising"
+unit = "4e9bf8668d81510b"
+copies = 1
+note = "The maintainer's purpose clause (#993); tools/check-readme-docs-list.py, named in the next sentence, is what keeps the README list matching docs/SUMMARY.md."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/docs.md"
+mode = "claim-words-totalising"
+unit = "76d37b1da3c54b98"
+copies = 1
+note = "The maintainer's purpose clause for rule 1 (#993): what the rule aims at, which rule 1's captured-from-a-real-run and provenance requirements give."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
 
 [[mark]]
 file = "agents/docs.md"
@@ -4127,31 +4303,63 @@ subjects = { "CHANGELOG.md" = "17db64bd6a9744155ec957df2ba30738e81487f6", "ROADM
 [[mark]]
 file = "agents/domain.md"
 mode = "claim-words-about-elsewhere"
-unit = "1bf7d540dd5f5ec8"
+unit = "08938ee1a4d9d51b"
 copies = 1
-note = "Guideline 14 is unchanged by the diff and still says cross-cutting means an ADR and version-scoped stays inline in the release issue's Implementation Decisions section. Earlier reading: The \"Implementation Decisions\" section name matches decisions/0008:67 and AGENTS.md:512 guideline 14, and guideline 14 does say which is which (cross-cutting means an ADR, version-scoped stays inline in the release issue)."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "AGENTS.md" = "ffd5702f09a657c0", "decisions/0008-tracking-release-scope-with-github-issues.md" = "657042ecbcb3f9e6" }
+note = "Read against decisions/0008 and AGENTS.md guideline 14; both say where a version-scoped decision lives; true."
+by = "Claude Code agent"
+review = "pending"
+subjects = { "decisions/0008-tracking-release-scope-with-github-issues.md" = "c0ca83a9e98e7a0a" }
+
+[[mark]]
+file = "agents/domain.md"
+mode = "claim-words-about-elsewhere"
+unit = "5167aa793f35925f"
+copies = 1
+note = "Read against 0028, review-brief.md and issue-tracker.md: the rule agrees with the dispute routing, and the decisions/0004 example exists; true."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
 
 [[mark]]
 file = "agents/domain.md"
 mode = "claim-words-counts"
-unit = "1bf7d540dd5f5ec8"
+unit = "08938ee1a4d9d51b"
 copies = 1
-note = "AGENTS.md's diff didn't touch guideline 14; decisions/0008 still moves version-scoped decisions from RELEASES.md into the release issue's Implementation Decisions section, so the prior reading stands. Earlier reading: \"for releases before decisions/0008, in its RELEASES.md entry\" checked against decisions/0008:65-70, which moves a version-scoped decision from RELEASES.md's \"Scope, settled before\" into the release issue's \"Implementation Decisions\" section; AGENTS.md:512 guideline 14 is the cross-cutting vs version-scoped rule cited."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "AGENTS.md" = "ffd5702f09a657c0", "decisions/0008-tracking-release-scope-with-github-issues.md" = "657042ecbcb3f9e6" }
+note = "Read against decisions/0008's Decision and guideline 14: version-scoped decisions live inline in the release's issue, or in RELEASES.md before 0008; true."
+by = "Claude Code agent"
+review = "pending"
+subjects = { "decisions/0008-tracking-release-scope-with-github-issues.md" = "c0ca83a9e98e7a0a" }
+
+[[mark]]
+file = "agents/domain.md"
+mode = "claim-words-counts"
+unit = "f32b352e063129c1"
+copies = 1
+note = "Read against CONTEXT.md: Grant and Effective boundary are separately defined terms; the purpose clause is the maintainer's (#993); true."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/domain.md"
+mode = "claim-words-totalising"
+unit = "5167aa793f35925f"
+copies = 1
+note = "Read against 0028's dispute rule, review-brief.md's Disputes and issue-tracker.md's resuming rule: a recorded decision is reopened only by putting it to the maintainer; decisions/0004 exists; true."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
 
 [[mark]]
 file = "agents/domain.md"
 mode = "stale-claims"
 unit = "57c8e234debc95bb"
 copies = 1
-note = "Read the section against CONTEXT.md, decisions/README.md, agents/docs.md and dockerignore/Cargo.toml: true. The domain-modeling skill's lazy creation is external and not checked."
+note = "Read the section against agents/docs.md's \"Around docs/\": it says decisions/ deliberately isn't docs/adr/, docs/ is user-facing, and moving would break released CHANGELOG links; CONTEXT.md and decisions/README.md exist; true. The /domain-modeling skill's lazy creation is external and not checked. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them. Re-read after docs.md's glossary rule gained a purpose clause: none changes what the section claims of it."
 by = "Claude Code agent"
-approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { "CHANGELOG.md" = "17db64bd6a9744155ec957df2ba30738e81487f6", "agents/docs.md" = "df26afcc1c975abd", "decisions/README.md" = "c1f01f1ce46bd76a" }
+review = "pending"
+subjects = { "CHANGELOG.md" = "93e6dfcbd1060b7654fc46845619b7260d4ee01f", "agents/docs.md" = "5897c5e05d088ee5", "decisions/README.md" = "c1f01f1ce46bd76a" }
 
 [[mark]]
 file = "agents/domain.md"
@@ -4181,21 +4389,63 @@ by = "Claude Code agent"
 subjects = { "decisions/0008-tracking-release-scope-with-github-issues.md" = "c0ca83a9e98e7a0a" }
 
 [[mark]]
-file = "agents/issue-tracker.md"
-mode = "claim-words-counts"
-unit = "39c6b6e6756e67c6"
+file = "agents/domain.md"
+mode = "temporal-words-phrase"
+unit = "91840e2d890c4ce4"
 copies = 1
-note = "Read against design-record.py --help \"Which record\": exit 1 is its refusal for two design records, several legacy ones, or a legacy one posted after the design record, all of which settle-design merges with the maintainer confirming."
+note = "\"yet\" means not in the glossary when read, the case the rule handles. Not a dated claim."
 by = "Claude Code agent"
+review = "pending"
 subjects = {}
 
 [[mark]]
 file = "agents/issue-tracker.md"
 mode = "claim-words-counts"
-unit = "6aa2bc4311523835"
+unit = "60547c721e655cc8"
 copies = 1
-note = "Read against #924's D7 and D9 as amended 2026-11-18: criteria come from the record, cite D-ids, and restate no decision."
+note = "\"The three design tools\" read against .claude/skills/ (settle-design, check-design, ready, each reading the record through design-record.py) and 0028's Decision 2 (\"the seam between them\"); true."
 by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "claim-words-counts"
+unit = "7a667d96eb7e9624"
+copies = 1
+note = "Read the Writing a brief bullet in full: \"D1, D2…\" names the decision-id form, not a count; holds against tools/design-record.py's record format as cited in 0028."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "claim-words-counts"
+unit = "817ce89e80a36224"
+copies = 1
+note = "Read against the same file's frontier query, which drops any child with an assignee, so the claim keeps a second session off the ticket; true."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "claim-words-counts"
+unit = "8436d41f774de195"
+copies = 1
+note = "Read against review-brief.md's Disputes, 0028 and settle-design: a settled decision isn't re-argued, and a reason to reopen goes to the maintainer once as \"reopen Dn?\"; true."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "claim-words-counts"
+unit = "877c06c5ee2d2671"
+copies = 1
+note = "Read against tools/design-record.py's refusals (exit 1 on two design records, a legacy record posted after one, or several legacy records), settle-design's merge step and 0028's Decision 2 (readers change no decision); true. The maintainer gave the purpose in #993's session."
+by = "Claude Code agent"
+review = "pending"
 subjects = {}
 
 [[mark]]
@@ -4209,11 +4459,12 @@ subjects = { "decisions/0028-design-and-implementation-review.md" = "744c94496a1
 
 [[mark]]
 file = "agents/issue-tracker.md"
-mode = "claim-words-counts"
-unit = "fa3347cab6f1114d"
+mode = "claim-words-totalising"
+unit = "7a667d96eb7e9624"
 copies = 1
-note = "Read against #924's D16 (dispute goes to the maintainer as \"reopen Dn?\")."
+note = "Read the Writing a brief bullet in full: \"the record holds every decision\" is the rule's purpose (the maintainer, #993), matching 0028's Decision 2 and settle-design step 4."
 by = "Claude Code agent"
+review = "pending"
 subjects = {}
 
 [[mark]]
@@ -4267,10 +4518,11 @@ subjects = { "tools/design-record.py" = "9690d648e24bcb40" }
 [[mark]]
 file = "agents/issue-tracker.md"
 mode = "temporal-words-phrase"
-unit = "39c6b6e6756e67c6"
+unit = "877c06c5ee2d2671"
 copies = 1
-note = "\"not yet merged\" names a state the record can be in (legacy records awaiting settle-design's rewrite), not a moment in time; true against design-record.py --help."
+note = "\"Not yet merged\" read against tools/design-record.py's legacy refusals and settle-design's merge step: the legacy records are merged by settle-design's next run; true."
 by = "Claude Code agent"
+review = "pending"
 subjects = {}
 
 [[mark]]
@@ -4287,8 +4539,9 @@ file = "agents/probing.md"
 mode = "claim-words-about-elsewhere"
 unit = "6acb3dbc68b8fb20"
 copies = 1
-note = "Matches #813's 2026-11-10 comment and #847: three older real-daemon tests fail only from the probe container's /tmp and pass on CI's docker-integration job."
-by = "Claude Code agent, approved by Kevin Rogers"
+note = "Read against probing.md's same-path rule (its \"Rootful Linux: a Linux client on the Mac's socket\" section): a bind mount's source is resolved on the daemon's side, so a probe container's own /tmp is invisible to the daemon; CI runs on the host, where it isn't. Matches 2dacbd15 and ratect#847."
+by = "Claude Code agent"
+review = "pending"
 subjects = {}
 
 [[mark]]
@@ -4307,6 +4560,16 @@ unit = "c918d76e5d667640"
 copies = 1
 note = "hedged 'may fail'; matches the replaced bullet in git show origin/main:agents/probing.md"
 by = "Claude Code agent, approved by Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/probing.md"
+mode = "claim-words-counts"
+unit = "1c45073829d9454f"
+copies = 1
+note = "Purpose clause the maintainer gave in this session for #993; coherent with the bullet it follows."
+by = "Claude Code agent"
+review = "pending"
 subjects = {}
 
 [[mark]]
@@ -4343,6 +4606,16 @@ unit = "f75352de9e8f8ab8"
 copies = 1
 note = "About 40 lines is from ratect#813's #237 note; rootless and userns-remap follow from daemon_class::classify, which checks name=rootless and name=userns before host OS or transport."
 by = "Claude Code agent, approved by Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/probing.md"
+mode = "claim-words-totalising"
+unit = "151614fc2e22bc38"
+copies = 1
+note = "Read: the clause is 2dacbd15's body (a later prober could read the probe-only failures as a regression); the rest is unchanged."
+by = "Claude Code agent"
+review = "pending"
 subjects = {}
 
 [[mark]]
@@ -4457,7 +4730,7 @@ subjects = { "decisions/0024-host-identity.md" = "bc84ea5051abe040" }
 [[mark]]
 file = "agents/review-brief.md"
 mode = "claim-words-counts"
-unit = "0de1d842619a76ed"
+unit = "1236e725f77dcd71"
 copies = 1
 note = "Read against #924's record D16/D20 and, for each moved check, its former wording in ready/SKILL.md's Review rules (origin/main), unchanged apart from merging the two harness checks."
 by = "Claude Code agent, approved by Kevin Rogers"
@@ -4466,11 +4739,12 @@ subjects = {}
 [[mark]]
 file = "agents/review-brief.md"
 mode = "claim-words-counts"
-unit = "1236e725f77dcd71"
+unit = "1f91c3829f4d257a"
 copies = 1
-note = "Read against #924's record D16/D20 and, for each moved check, its former wording in ready/SKILL.md's Review rules (origin/main), unchanged apart from merging the two harness checks."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = {}
+note = "Read against 0028's Decision 3 (\"the class, and not the finding's severity, decides what happens next\"): the sentence now says the same."
+by = "Claude Code agent"
+review = "pending"
+subjects = { "decisions/0028-design-and-implementation-review.md" = "001345f558724fef" }
 
 [[mark]]
 file = "agents/review-brief.md"
@@ -4511,9 +4785,29 @@ subjects = { "ratect-core/src/docker.rs" = "18f229ca2b75ca4a" }
 [[mark]]
 file = "agents/review-brief.md"
 mode = "claim-words-counts"
+unit = "af34eebf4803a186"
+copies = 1
+note = "Purpose clause the maintainer gave in this session for #993; follows from the rule's wording."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/review-brief.md"
+mode = "claim-words-counts"
 unit = "b44d6da971fa5a5f"
 copies = 1
-note = "Read: \"one\" refers to the purpose clause; the Bug class is review-brief's own, and the reason quotes #991's D1's rejected alternative."
+note = "The two Bug cases: no purpose, or a purpose that neither the rule's source nor the maintainer gave. The sentence cites #991's D1, which #993's D1 follows for this check."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/review-brief.md"
+mode = "claim-words-counts"
+unit = "be40e7e17d178296"
+copies = 1
+note = "Purpose clause the maintainer gave in this session for #993. Not checked: #905 and #920's citation."
 by = "Claude Code agent"
 review = "pending"
 subjects = {}
@@ -4526,15 +4820,6 @@ copies = 1
 note = "\"Two tools\" is the definition of the case the check covers (one file, more than one writer); read against settle-design's mechanism definition in its opening, which counts a file two processes both write, and its step 3 revision paragraph, which counts a writer of state another tool also writes as a new mechanism."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = {}
-
-[[mark]]
-file = "agents/review-brief.md"
-mode = "claim-words-counts"
-unit = "d73cde3c1e3e5211"
-copies = 1
-note = "Read against #924's record D16/D20 and, for each moved check, its former wording in ready/SKILL.md's Review rules (origin/main), unchanged apart from merging the two harness checks."
-by = "Claude Code agent, approved by Kevin Rogers"
 subjects = {}
 
 [[mark]]
@@ -4586,16 +4871,47 @@ subjects = {}
 [[mark]]
 file = "agents/review-brief.md"
 mode = "claim-words-totalising"
-unit = "78fe80ee6e394ed4"
+unit = "32ab31c527fded4b"
 copies = 1
-note = "Read against #924's record D16/D20 and, for each moved check, its former wording in ready/SKILL.md's Review rules (origin/main), unchanged apart from merging the two harness checks."
-by = "Claude Code agent, approved by Kevin Rogers"
+note = "#993's D2: \"A procedure step ('run X, then Y') is not a rule unless it constrains.\" G1 keeps D2's definition in this check."
+by = "Claude Code agent"
+review = "pending"
 subjects = {}
 
 [[mark]]
 file = "agents/review-brief.md"
 mode = "claim-words-totalising"
-unit = "897f3032d6f6f5d1"
+unit = "51651e90385c6f1d"
+copies = 1
+note = "Read against ready's Routing findings, step 3 and step 7's report: a Bug is fixed or listed with why not, and step 7 reports both."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/review-brief.md"
+mode = "claim-words-totalising"
+unit = "5dd29f6ac3a67f44"
+copies = 1
+note = "Read against #973's Problem (\"At each tool, a design or a change may get smaller, not only bigger\"): the clause gives that purpose for the heavier-record rule."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/review-brief.md"
+mode = "claim-words-totalising"
+unit = "6849f32eb64c21c2"
+copies = 1
+note = "The maintainer's wording (#993): the brief holds reviewer checks and the classes a reviewer tags findings with; author habits are kept in ready's \"Author habits\", as the next sentence says."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/review-brief.md"
+mode = "claim-words-totalising"
+unit = "78fe80ee6e394ed4"
 copies = 1
 note = "Read against #924's record D16/D20 and, for each moved check, its former wording in ready/SKILL.md's Review rules (origin/main), unchanged apart from merging the two harness checks."
 by = "Claude Code agent, approved by Kevin Rogers"
@@ -4659,6 +4975,26 @@ subjects = {}
 [[mark]]
 file = "agents/review-brief.md"
 mode = "claim-words-totalising"
+unit = "dce00e2725a8e239"
+copies = 1
+note = "#991's D1 and #993's D1: the purpose comes from the rule's source or the maintainer, never the agent; a reviewer names that as the finding's fix."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/review-brief.md"
+mode = "claim-words-totalising"
+unit = "fe06483ec540af14"
+copies = 1
+note = "Read against 0028's Decisions 1-3 and ready's design stop: only settle-design changes a decision, and the stop sends the flaw back to it through the maintainer."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/review-brief.md"
+mode = "claim-words-totalising"
 unit = "fed5f2e3912fb4cc"
 copies = 1
 note = "Read against #924's record D16/D20 and, for each moved check, its former wording in ready/SKILL.md's Review rules (origin/main), unchanged apart from merging the two harness checks."
@@ -4670,10 +5006,10 @@ file = "agents/review-brief.md"
 mode = "stale-claims"
 unit = "2ac8ff8d7ace6258"
 copies = 1
-note = "Read the whole brief against ADR 0028 and the ready/settle-design SKILL.md files as of #986's fixes: both still brief reviewers with it, its four classes match 0028's Decision 3 and ready's Routing findings, and Author habits are still in ready's SKILL.md."
+note = "Read the intro against the settle-design and ready skills: settle-design briefs its passes with this file, ready briefs both reviews with it, and author habits are in ready's Author habits. True. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
 by = "Claude Code agent"
-approved_by = "Kevin Rogers"
-subjects = { ".claude/skills/ready/SKILL.md" = "ea2d62260b53eae3", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef" }
+review = "pending"
+subjects = { ".claude/skills/ready/SKILL.md" = "932352e45139ee73", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef" }
 
 [[mark]]
 file = "agents/review-brief.md"
@@ -4689,21 +5025,41 @@ subjects = { "decisions/0013-when-ratect-compat-copies-batect.md" = "51095d876c5
 [[mark]]
 file = "agents/skill-evals.md"
 mode = "claim-words-about-elsewhere"
-unit = "94f1bad7eb5be23b"
+unit = "4d95cbfc1b6880ac"
 copies = 1
-note = "Read the judgment-agent claim against the claims plugin's judgment_agent.py and check_citations.CITATION_RE: true as stated; claims.toml's other excludes checked in this commit."
+note = "Read against #983's G8 and G12. True."
 by = "Claude Code agent"
-approved_by = "Kevin Rogers"
+review = "pending"
 subjects = {}
 
 [[mark]]
 file = "agents/skill-evals.md"
 mode = "claim-words-about-elsewhere"
-unit = "f2bfa01de0a2ba56"
+unit = "6350332aba882f79"
 copies = 1
-note = "The sentence states this runner's own case format, which check_case() and bars() in tools/skill-eval.py define (D8, D9, G12); nothing elsewhere is claimed."
+note = "Read against #983's G12 (no expectation: passes with no evidence). True."
 by = "Claude Code agent"
-approved_by = "Kevin Rogers"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-about-elsewhere"
+unit = "826217ae92227939"
+copies = 1
+note = "Read against #983's G12 (a case with no output would pass with no evidence). True."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-about-elsewhere"
+unit = "b1e1a365c89628e5"
+copies = 1
+note = "The judgment-agent sentence is unchanged apart from rewrapping: the earlier, approved reading against judgment_agent.py and check_citations.CITATION_RE stands; claims.toml's other excludes unchanged."
+by = "Claude Code agent"
+review = "pending"
 subjects = {}
 
 [[mark]]
@@ -4724,6 +5080,16 @@ copies = 1
 note = "Read against tools/skill-eval.py: RUNS = 5 per condition by default; grading_job runs once per run with status valid (outputs present), each under a fresh session id."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-counts"
+unit = "4d95cbfc1b6880ac"
+copies = 1
+note = "Read: the 4 of 5 and 1 of 5 defaults are unchanged; the clause is #983's G12/G8 (a pass bar met by both conditions passes with no evidence)."
+by = "Claude Code agent"
+review = "pending"
 subjects = {}
 
 [[mark]]
@@ -4799,19 +5165,19 @@ subjects = {}
 [[mark]]
 file = "agents/skill-evals.md"
 mode = "claim-words-counts"
-unit = "de1d1dc3ed05d3b2"
+unit = "d5ebca4de8029581"
 copies = 1
-note = "Read against start() in tools/skill-eval.py: a skill file at neither SHA raises a Refusal before any session; one missing at one SHA goes into missing_skill_files for that condition only, which materialise_run leaves out."
+note = "Read against #983's G10 and tools/skill-eval.py's check_case, which requires ticket. True."
 by = "Claude Code agent"
-approved_by = "Kevin Rogers"
+review = "pending"
 subjects = {}
 
 [[mark]]
 file = "agents/skill-evals.md"
 mode = "claim-words-counts"
-unit = "f2bfa01de0a2ba56"
+unit = "de1d1dc3ed05d3b2"
 copies = 1
-note = "Read against bars() and check_case() in tools/skill-eval.py: the defaults are ceil(4/5 of runs) and floor(1/5 of runs), and check_case refuses a pass override whose baseline bar isn't below its after bar (#983's G12, which replaced G8); tested."
+note = "Read against start() in tools/skill-eval.py: a skill file at neither SHA raises a Refusal before any session; one missing at one SHA goes into missing_skill_files for that condition only, which materialise_run leaves out."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 subjects = {}
@@ -4909,19 +5275,19 @@ subjects = {}
 [[mark]]
 file = "agents/skill-evals.md"
 mode = "claim-words-totalising"
-unit = "91bcfe7d22564a49"
+unit = "871a2f9a664ea0d7"
 copies = 1
-note = "Read against tools/skill-eval.py and .github/workflows/ci.yml: no CI job runs it; Tools Tests runs only tools/test_skill_eval.py, which uses a fake claude."
+note = "The maintainer's purpose clause for #993; \"only the cases\" read against the paragraph: the summary goes in the record and nothing from a measurement is committed, so the repository holds the cases and their inputs."
 by = "Claude Code agent"
-approved_by = "Kevin Rogers"
+review = "pending"
 subjects = {}
 
 [[mark]]
 file = "agents/skill-evals.md"
 mode = "claim-words-totalising"
-unit = "94f1bad7eb5be23b"
+unit = "91bcfe7d22564a49"
 copies = 1
-note = "Read against the claims plugin's judgment_agent.py: _citations reads CITATION_RE matches (a name standing alone in backticks) in every tracked *.md file, the check has no exclude key (its only filters are fixed defaults for test code), and a name a diff adds or removes makes each citation of it a candidate. claims.toml gives every other check an exclude for the inputs."
+note = "Read against tools/skill-eval.py and .github/workflows/ci.yml: no CI job runs it; Tools Tests runs only tools/test_skill_eval.py, which uses a fake claude."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 subjects = {}
@@ -4934,6 +5300,26 @@ copies = 1
 note = "Read against tools/skill-eval.py's start(): with no positional case ids every case read from the evals commit is kept."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-totalising"
+unit = "b1e1a365c89628e5"
+copies = 1
+note = "The judgment-agent sentence is unchanged apart from rewrapping: the earlier, approved reading against the claims plugin's judgment_agent.py stands (it reads CITATION_RE names in every tracked *.md file and has no exclude key). The added clause is the maintainer's purpose for #993."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "agents/skill-evals.md"
+mode = "claim-words-totalising"
+unit = "d5ebca4de8029581"
+copies = 1
+note = "Read against #983's G10 (\"A case without one could never be flagged\"). True."
+by = "Claude Code agent"
+review = "pending"
 subjects = {}
 
 [[mark]]
@@ -5001,11 +5387,11 @@ file = "agents/skill-evals.md"
 mode = "stale-claims"
 unit = "dc7d706ac5730ca3"
 copies = 1
-note = "Read the skill_files example paths (both exist) and the case fields against tools/skill-eval.py check_case: hold. Not checked: SHA-presence handling, SOURCES.md and claims.toml skipping."
+note = "Read 'Adding a case' against tools/skill-eval.py's validation (layout, required keys, bars) and claims.toml's excludes of the evals inputs: all hold. Issue attributions are tracker history, not checked. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
 by = "Claude Code agent"
 extent = "partial"
 review = "pending"
-subjects = { ".claude/skills/ready/SKILL.md" = "ea2d62260b53eae3", "agents/review-brief.md" = "4dc500fc1a768fcf" }
+subjects = { ".claude/skills/ready/SKILL.md" = "932352e45139ee73", "agents/review-brief.md" = "b3a72b5f4af35b78" }
 
 [[mark]]
 file = "decisions/0001-two-binaries.md"
@@ -5556,10 +5942,11 @@ file = "decisions/0007-where-agent-process-docs-live.md"
 mode = "stale-claims"
 unit = "86ae35d58a6aa3b5"
 copies = 1
-note = "Read in full; the list of agents/ files is as of the decision, and Consequences (line 72) defaults later process docs there; docs/ unchanged; true as a record."
+note = "Read the Decision section and the three named agents/ files in full: they exist as described (\"today\" lists the files at writing; agents/ now holds nine). The 0006 scope claim was not checked."
 by = "Claude Code agent"
-approved_by = "Kevin Rogers"
-subjects = { "agents/domain.md" = "befc2eb13561a492", "agents/issue-tracker.md" = "c02b68ef1e294227", "agents/triage-labels.md" = "4f53c9b40ce2651e" }
+extent = "partial"
+review = "pending"
+subjects = { "agents/domain.md" = "83d038e5624a6f8b", "agents/issue-tracker.md" = "d31b63b324e8dd9c", "agents/triage-labels.md" = "fabda911a35c2160" }
 
 [[mark]]
 file = "decisions/0007-where-agent-process-docs-live.md"
@@ -5575,21 +5962,22 @@ file = "decisions/0008-tracking-release-scope-with-github-issues.md"
 mode = "stale-claims"
 unit = "073c1634c496cdb6"
 copies = 1
-note = "Read the Status against agents/issue-tracker.md's to-tickets/to-spec bullet (needs-triage, only settle-design writes a record); true."
+note = "Read the Status in full: the ratect#926 amendment (needs-triage) and \"the first bullet describes the convention as it stood\" hold against agents/issue-tracker.md. The past release and RELEASES.md claims were not checked."
 by = "Claude Code agent"
-approved_by = "Kevin Rogers"
-subjects = { "agents/issue-tracker.md" = "c02b68ef1e294227" }
+extent = "partial"
+review = "pending"
+subjects = { "agents/issue-tracker.md" = "d31b63b324e8dd9c" }
 
 [[mark]]
 file = "decisions/0008-tracking-release-scope-with-github-issues.md"
 mode = "stale-claims"
 unit = "86ae35d58a6aa3b5"
 copies = 1
-note = "Read the Decision against AGENTS.md guidelines 8, 9 and 14, agents/issue-tracker.md, CHANGELOG headings and RELEASES.md's header: the current claims hold; the ready-for-agent clause is superseded by the Status's ratect#926 note, and \"existing entries untouched\" is past, neither checked. RELEASES.md read in part."
+note = "Read the Decision section with agents/issue-tracker.md and guidelines 8, 9 and 14: bullets 2-5 hold. Bullet 1's ready-for-agent label is superseded, as the Status says (ratect#926), and was not checked against a before-tree."
 by = "Claude Code agent"
-approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { "CHANGELOG.md" = "17db64bd6a9744155ec957df2ba30738e81487f6", "agents/issue-tracker.md" = "c02b68ef1e294227" }
+review = "pending"
+subjects = { "CHANGELOG.md" = "93e6dfcbd1060b7654fc46845619b7260d4ee01f", "agents/issue-tracker.md" = "d31b63b324e8dd9c" }
 
 [[mark]]
 file = "decisions/0008-tracking-release-scope-with-github-issues.md"
@@ -6663,7 +7051,7 @@ copies = 1
 note = "Read against agents/review-brief.md's reviewer checks (\"An error names something the user actually wrote\") and AGENTS.md guideline 15's heading (\"Review before push\"); true."
 by = "Claude Code agent"
 review = "pending"
-subjects = { "agents/review-brief.md" = "9d1d7bc08d2b19a9" }
+subjects = { "agents/review-brief.md" = "b3a72b5f4af35b78" }
 
 [[mark]]
 file = "decisions/0013-when-ratect-compat-copies-batect.md"
@@ -6674,6 +7062,17 @@ note = "Read against rule 4 below, which still cites AGENTS.md guideline 15 for 
 by = "Claude Code agent"
 review = "pending"
 subjects = {}
+
+[[mark]]
+file = "decisions/0013-when-ratect-compat-copies-batect.md"
+mode = "stale-claims"
+unit = "2c7167a346cfb609"
+copies = 1
+note = "Read the Status's Corrected-since paragraph against agents/review-brief.md: its reviewer checks hold \"An error names something the user actually wrote\"; true. The rest of the Status names no part of review-brief.md and wasn't re-read."
+by = "Claude Code agent"
+extent = "partial"
+review = "pending"
+subjects = { "agents/review-brief.md" = "b3a72b5f4af35b78" }
 
 [[mark]]
 file = "decisions/0013-when-ratect-compat-copies-batect.md"
@@ -11338,9 +11737,11 @@ file = "decisions/0024-host-identity.md"
 mode = "stale-claims"
 unit = "de00163e80311042"
 copies = 1
-note = "Re-read against the only change since its last mark, the exit-options rename (exit_condition/exit_code_from, ExitCondition, condition_met) and its doc fixes: the section names none of the renamed fields, types or functions, and its other claims were checked earlier this branch."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "agents/probing.md" = "bf91674285619801", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/written_for.rs" = "9f69f30a00185f2b" }
+note = "Read 'Consequences' for its probing.md claim: agents/probing.md still has the probe of a host user with no entries (uid and gid 4242 through setpriv, as ratect/tests/support/unnamed_host_user.rs does), and its purpose clause now quotes this section's own (the axis 0011's probes left fixed is varied). The other bullets name written_for.rs and docker.rs, not read here. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them. Re-read after the no-entries probe gained 0024's purpose clause: none changes what the section claims of probing.md."
+by = "Claude Code agent"
+extent = "partial"
+review = "pending"
+subjects = { "agents/probing.md" = "afc64fcb8d339419", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/written_for.rs" = "9f69f30a00185f2b" }
 
 [[mark]]
 file = "decisions/0025-task-run-lock.md"
@@ -13746,9 +14147,10 @@ file = "decisions/0028-design-and-implementation-review.md"
 mode = "claim-words-totalising"
 unit = "141e4c852c87cb26"
 copies = 1
-note = "Read against #924's design record (D1, D5-D9, D13-D17, D19, D20, D23, accepted costs) and #911's figures (1 of 98, 9 or 10, 28 in 18, present flipped three times)."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "agents/domain.md" = "befc2eb13561a492" }
+note = "agents/domain.md still names CONTEXT.md as the one glossary and the source of truth for project terms; CONTEXT.md's Design review section defines Design gap apart from Parity gap, so \"gap\" never collides."
+by = "Claude Code agent"
+review = "pending"
+subjects = { "agents/domain.md" = "83d038e5624a6f8b" }
 
 [[mark]]
 file = "decisions/0028-design-and-implementation-review.md"
@@ -13900,6 +14302,16 @@ subjects = {}
 [[mark]]
 file = "decisions/0028-design-and-implementation-review.md"
 mode = "restatement-ngram"
+unit = "1347bac580e1e07b-82cb3225ca696fb5"
+copies = 1
+note = "Not retracted: the phrase was a purpose clause settle-design's sweep took from this ADR and dropped as a restatement; the ADR's Alternatives still give it as the reason one skill with modes was rejected, which holds."
+by = "Claude Code agent"
+review = "pending"
+subjects = {}
+
+[[mark]]
+file = "decisions/0028-design-and-implementation-review.md"
+mode = "restatement-ngram"
 unit = "988757bc4e6c0fd0-5a31a20dd38c6b28"
 copies = 1
 note = "The ADR's Decision 2 is where this rule now lives; design-record.py's docstring was changed to point here instead of restating it. True against #924's D9."
@@ -13920,19 +14332,33 @@ file = "decisions/0028-design-and-implementation-review.md"
 mode = "stale-claims"
 unit = "02b5c0b9f0171be1"
 copies = 1
-note = "Read section 3 in full against review-brief.md: the four classes, the reviewer tags and author confirms, routes, and the brief holding reviewer checks once all hold; the new check is reviewer-actionable."
+note = "The four classes, tag-and-confirm, and the brief holding the classing, dispute rule and reviewer checks (author habits in ready) hold against review-brief.md. The reduction-routing sentences rest on the skills, not read here. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
 by = "Claude Code agent"
+extent = "partial"
 review = "pending"
-subjects = { "agents/review-brief.md" = "4dc500fc1a768fcf" }
+subjects = { "agents/review-brief.md" = "b3a72b5f4af35b78" }
 
 [[mark]]
 file = "decisions/0028-design-and-implementation-review.md"
 mode = "stale-claims"
 unit = "204787a676b2366f"
 copies = 1
-note = "Read Decision 2 against agents/issue-tracker.md after #927 removed its interim paragraph: it still tells the skills this repo can't edit that the record outranks the brief, and what to hand their subagents."
+note = "Read Decision 2 and agents/issue-tracker.md in full: the record outranks the brief, the brief cites D-ids and restates none, and the tracker doc says what to pass to subagents, all hold. The #926 ownership and design-record.py's content list were not checked."
 by = "Claude Code agent"
-subjects = { "agents/issue-tracker.md" = "0d9149df2f5cdc42" }
+extent = "partial"
+review = "pending"
+subjects = { "agents/issue-tracker.md" = "d31b63b324e8dd9c" }
+
+[[mark]]
+file = "decisions/0028-design-and-implementation-review.md"
+mode = "stale-claims"
+unit = "de00163e80311042"
+copies = 1
+note = "The glossary bullet holds: domain.md makes CONTEXT.md the single glossary and source of truth; CONTEXT.md keeps Design gap apart from Parity gap. Skill-behaviour and history bullets not checked. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
+by = "Claude Code agent"
+extent = "partial"
+review = "pending"
+subjects = { "agents/domain.md" = "83d038e5624a6f8b" }
 
 [[mark]]
 file = "decisions/README.md"

@@ -43,17 +43,24 @@ The captured-output rules (settled on #158; the tooling landed in #161):
    real run against a real, checked-in project — `examples/*`, or a
    `tests/fixtures/*` file when the point is a state no example has (a flat
    task list; a `doctor` finding). Not typed, not edited. Each block carries
-   a one-line provenance: the command and the project.
+   a one-line provenance: the command and the project. So a page never
+   shows output the binary didn't produce, and a reader can rerun what it
+   shows (the maintainer, #993).
 2. **Animated only where the output changes in place.** `fancy` mode, a
    pull/build progress line, the `Cleaning up:` countdown — those are
    asciinema recordings (`docs/demo.cast`, played by the self-hosted player
    `book.toml` loads; the homepage and the `fancy` section share the one
    recording). Everything else is static: `simple`, `quiet`, `all`,
-   listings, `doctor`, `caches`/`includes`/`resources`, errors.
-3. **Colour is captured, not added.** `uv run tools/capture-output.py
-   <name> -- <command...>` runs the command on a pseudo-terminal
-   (`TERM=xterm-256color`, 80×24, stdin included — so a task container gets
-   its TTY, as it would in a shell) and writes the raw bytes to
+   listings, `doctor`, `caches`/`includes`/`resources`, errors. A
+   recording is used for output that changes in place, since it shows
+   what happens more easily than a static block and a description of it
+   (the maintainer, #993).
+3. **Colour is captured, not added,** so the colours a reader sees are the
+   ones the binary prints (the maintainer, #993).
+   `uv run tools/capture-output.py <name> -- <command...>` runs the
+   command on a pseudo-terminal (`TERM=xterm-256color`, 80×24, stdin
+   included — so a task container gets its TTY, as it would in a shell)
+   and writes the raw bytes to
    `docs/captures/<name>.ansi`: the green/red exit code, `all`'s
    per-container prefix colours, whatever a container's own program
    coloured. The page includes it as
@@ -75,9 +82,11 @@ The captured-output rules (settled on #158; the tooling landed in #161):
    `<!-- verify: -->` marker keeps a plain listing honest exactly as before;
    the colour capture is the same command's TTY run.
 4. **Show, then clarify.** Where a capture can show it, prose doesn't
-   describe it. Prose says what the capture can't: that `all` allocates no
-   TTY; that `simple` hides the task container's own readiness milestones,
-   and why; that `db` takes longer because it seeds a million rows.
+   describe it, so the prose and the capture can't disagree, and the prose
+   is spent on what a capture can't show (the maintainer, #993). Prose
+   says what the capture can't: that `all` allocates no TTY; that
+   `simple` hides the task container's own readiness milestones, and why;
+   that `db` takes longer because it seeds a million rows.
 5. **One project per comparison.** Blocks meant to be compared (the four
    output styles; grouped vs quiet listings) come from the same project, so
    the reader compares styles rather than projects. Task listings can't all
@@ -166,11 +175,11 @@ not restated here:
    first clause; for the second, `docs/using-ratect-with.md`'s, which ends
    New to Ratect by handing to Using Ratect.
 
-A new page also goes in `README.md`'s Documentation list, which mirrors
-`docs/SUMMARY.md` group for group and page for page —
+A new page also goes in `README.md`'s Documentation list, so a reader of
+the README finds every page the site has (the maintainer, #993). The list
+mirrors `docs/SUMMARY.md` group for group and page for page —
 `tools/check-readme-docs-list.py` (run by CI's Tools Tests job) fails with a
-diff on any drift between the two; the list fell behind the sidebar twice
-before it existed.
+diff on any drift between the two.
 
 ## Around `docs/`
 
@@ -183,7 +192,8 @@ belongs in `docs/`. It exists because several of this project's bugs
 have been one word covering two concepts (a *grant* is written on an include
 entry, an *effective boundary* is what a file ends up with; `ConfigFormat` is a
 *project's* dialect, not a *file's* syntax). Add a term when settling one
-resolves an ambiguity, not to catalogue vocabulary that was never in doubt.
+resolves an ambiguity, not to catalogue vocabulary that was never in doubt,
+so one concept keeps one name, and one name one concept (the maintainer, #993).
 
 So: glossary at the root, cross-cutting rationale in `decisions/`, user-facing
 behaviour in `docs/`, contributor process in `AGENTS.md`. `decisions/` deliberately is
