@@ -512,7 +512,11 @@ own trigger fires only sometimes, and this makes loading it the default
 helps, give one of what to do; add no story of a past session and no
 measured evidence behind a rule, which go in the comment of the code
 that enforces it, or else in the body of the commit that adds or changes
-it (#986).
+it (#986). State what each rule in them is for, outside this file's
+Working principles and the eval inputs under `.claude/skills/*/evals/`,
+in a clause taken from its source or from the maintainer, never one of
+your own, so that `settle-design` and its reviewers can test the rule by
+its purpose rather than its wording (#924's D22, #993).
 
 ### Domain docs
 
