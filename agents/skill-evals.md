@@ -8,7 +8,9 @@ record is the specification. This page is how to use it.
 
 Measuring is optional, and run by hand, never in CI: every session is
 billed. A ticket that changes a review skill says in its design record
-whether it measures and why. A wording fix rarely does.
+whether it measures and why, so a review can see whether the change was
+measured, and why or why not (the maintainer, #993). A wording fix rarely
+does.
 
 ## What a measurement costs
 
@@ -36,7 +38,9 @@ resolved to SHAs once, so a ref that moves later changes nothing.
 The measurement lives in a new directory under
 `~/.cache/ratect-skill-eval/`, which the script prints. When it pauses,
 continue it with `--resume <that directory>`. Delete it with
-`--clean <that directory>` once its summary is recorded.
+`--clean <that directory>` once its summary is recorded, so the result
+isn't lost with the directory, and old measurements don't pile up (the
+maintainer, #993).
 
 It pauses when:
 
@@ -79,7 +83,9 @@ classified.
 
 The script prints a Markdown summary, and saves it as `summary.md` in the
 measurement's directory. Put it in the measuring ticket's design record.
-Nothing from a measurement is committed.
+Nothing from a measurement is committed. So the result sits with the
+decision it informs, and the repository holds only the cases (the
+maintainer, #993).
 
 Each expectation is a **check**, which a run meets or doesn't, or a
 **count**. A check is either **discriminating**, the change's point, or
@@ -106,7 +112,8 @@ if reproducing it matters, measure again at the merged SHAs.
 A case is an entry in its skill's `.claude/skills/<skill>/evals/cases.json`:
 
 - `id`: names the case, and its inputs directory.
-- `ticket`: the issue the decision point came from, as a number. Required.
+- `ticket`: the issue the decision point came from, as a number. Required,
+  since a case without one could never be flagged (#983's G10).
 - `prompt`: the replay. It names the skill files at their repository
   paths, says what to do and where to stop, and names the output files.
 - `expected_output`: one sentence on what a good run writes. Nothing reads
@@ -114,32 +121,39 @@ A case is an entry in its skill's `.claude/skills/<skill>/evals/cases.json`:
 - `files`: the case's inputs, under `inputs/<id>/`.
 - `skill_files`: repository paths read at each condition's SHA, such as
   `.claude/skills/ready/SKILL.md` and `agents/review-brief.md`, at least
-  one. A path at neither SHA is refused; one at only one SHA is left out of
-  that condition, and the summary says so.
-- `outputs`: the files a run must write, at least one.
+  one, since a case with no skill text can't tell the conditions apart
+  (#983's G13). A path at neither SHA is refused; one at only one SHA is
+  left out of that condition, and the summary says so.
+- `outputs`: the files a run must write, at least one, since a case with
+  none would pass with no evidence (#983's G12).
 
   No two paths across `files`, `skill_files` and `outputs` may name one
   file, under any capitalisation, or one sit inside another, since they
   all land in one session directory.
-- `expectations`: at least one, each with an `id`, a `kind` (`check` or
-  `count`) and its `text`. A check has a `role`, `discriminating` or
-  `sanity`. A count has a `compare`: `after < baseline`,
-  `after <= baseline`, `after > baseline` or `after >= baseline`. At least
-  one expectation is a discriminating check or a strict count (`<` or
-  `>`), or the case couldn't tell the conditions apart.
+- `expectations`: at least one, since a case with none would pass with no
+  evidence (#983's G12), each with an `id`, a `kind` (`check` or `count`)
+  and its `text`. A check has a `role`, `discriminating` or `sanity`. A
+  count has a `compare`: `after < baseline`, `after <= baseline`,
+  `after > baseline` or `after >= baseline`. At least one expectation is
+  a discriminating check or a strict count (`<` or `>`), or the case
+  couldn't tell the conditions apart.
 - `runs` and `pass`: optional. `pass` takes `after_at_least` and
   `baseline_at_most`, which otherwise scale 4 of 5 and 1 of 5 to `runs`;
-  the baseline bar has to be below the after bar.
+  the baseline bar has to be below the after bar, or the case would pass
+  with no evidence (#983's G12).
 
 Each case's `inputs/<id>/` holds its inputs and a `SOURCES.md`, which is
-never copied into a session. `SOURCES.md` says where each input came from:
-a commit, or a comment as edited at a stated time, read from its
-`userContentEdits`. It also says what anything reconstructed was built
-from. An input is kept as it was, except that the name of a Rust item
-this repository declares, standing alone in backticks, loses them, and
-`SOURCES.md` says so: `claims`' `judgment-agent` reads such names in every
-tracked Markdown file and has no way to skip one, so a later rename would
-raise the snapshot against it. A name declared after the case was
+never copied into a session. `SOURCES.md` says where each input came
+from, so each input can be traced back and checked against its source
+(the maintainer, #993): a commit, or a comment as edited at a stated
+time, read from its `userContentEdits`. It also says what anything
+reconstructed was built from. An input is kept as it was, so a case
+replays the decision point as it was met (the maintainer, #993), except
+that the name of a Rust item this repository declares, standing alone in
+backticks, loses them, and `SOURCES.md` says so: `claims`'
+`judgment-agent` reads such names in every tracked Markdown file and has
+no way to skip one, so a later rename would raise the snapshot against
+it. A name declared after the case was
 committed can still raise one; mark it as a snapshot's, since the input
 isn't edited to match. The other `claims` checks skip these directories
 (`claims.toml`).
@@ -147,5 +161,7 @@ isn't edited to match. The other `claims` checks skip these directories
 Write and commit the expectations before any session of the case runs. A
 bar written after seeing outputs can't tell a working change from a lucky
 one. An expectation that turns out unscorable is changed in its own
-commit, which says why, and any measurement that used it is run again.
+commit, which says why, and any measurement that used it is run again,
+so no result is read against a bar it wasn't measured by, and the bar's
+change can be seen on its own (the maintainer, #993).
 Prefer a decision point from a ticket the skill text doesn't cite.
