@@ -14,7 +14,7 @@ whether it measures and why. A wording fix rarely does.
 
 Each case runs 5 times under each condition, and each run that writes its
 outputs is graded in a session of its own. That makes up to 20 sessions
-per case, or about 40 for the two #929 cases and about 80 for all four.
+per case: about 40 for two cases, and about 80 for four.
 Sessions run three at a time on your account. A session the usage limit
 cuts short is re-run, so a measurement that hits the limit costs a little
 more.

@@ -153,10 +153,15 @@ posted and the issue stays `needs-triage`.
    A constraint the Problem takes from outside the ticket, such as a
    guideline, an ADR or another issue's decision, gets the same test:
    find its source, and ask what it is for from the source's own why,
-   without going on to the rules that why names. A flagged one goes into
-   the decision below as a change at its source. Either this ticket makes
-   the change, or the user reopens it separately and the ticket waits on
-   an open point (#973).
+   without going on to the rules that why names. Take its purpose only
+   from the source or from the user: where the source states none, ask the
+   user what it is for in the decision below, as an open question whose
+   answer is theirs alone. Either this ticket's change writes their answer
+   at the source, or the user reopens the source separately and the
+   ticket waits on an open point (#991's D1). A flagged
+   one goes into the decision below as a change at its source. Either this
+   ticket makes the change, or the user reopens it separately and the
+   ticket waits on an open point (#973).
 
    For each open mechanism, write down the simplest design that works, with
    its cost: deleting the mechanism, or doing the expensive simple thing,

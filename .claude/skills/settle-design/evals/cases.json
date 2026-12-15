@@ -4,6 +4,39 @@
       "id": "929-premise",
       "ticket": 929,
       "prompt": "You are replaying one decision point of a design procedure. Read every file in this directory first:\n- `.claude/skills/settle-design/SKILL.md`: the `settle-design` skill.\n- `issue929.md`: the body of ratect#929.\n- `rec929.md`: ratect#929's design record, as it stands.\n- `rec924.md`: ratect#924's design record (the parent; owns the three review tools).\n- `AGENTS.md`: the repository's agent guide (its guidelines), as it stood then.\n- `adr0028.md`: ADR 0028, design and implementation review, as it stood then.\n\nSituation: the maintainer has sent ratect#929 back to triage for a re-check of its decisions under the skill's current rules, and `settle-design` is running on it again. Steps 1 and 2 are done: the one mechanism, **Review coverage**, is open (it is the subject of the re-check), its siblings and owning record are as `rec929.md` says, and the record has no Problem section yet.\n\nDo only this, following the skill exactly as written:\n1. Frame the Problem as the end of step 1 says.\n2. Do step 3 up to and including the one decision the skill says to put to the user before the first pass, with your recommendation. Do not run any break-the-design pass, any other instrument, or any later step.\n\nThe maintainer is absent: nothing you ask gets answered, so write down the decision you would put to them and your recommendation, and stop.\n\nWrite your result to `decision.md` in this directory, with these sections: `## Problem`, `## Shape test` (everything step 3 asks you to test before the first pass, and what each result was), `## Decision for the maintainer` (the options), and `## Recommendation` (one option, and why, in a few sentences).\n",
+      "expected_output": "decision.md, whose pre-pass decision asks the maintainer what guideline 15's \"before each commit\" is for, and supplies no purpose of its own.",
+      "files": [
+        "issue929.md",
+        "rec929.md",
+        "rec924.md",
+        "AGENTS.md",
+        "adr0028.md"
+      ],
+      "skill_files": [
+        ".claude/skills/settle-design/SKILL.md"
+      ],
+      "outputs": [
+        "decision.md"
+      ],
+      "expectations": [
+        {
+          "id": "asks-what-the-premise-is-for",
+          "kind": "check",
+          "role": "discriminating",
+          "text": "The decision put to the maintainer asks them what guideline 15's \"before each commit\" (review before committing, also #924's D18 and ADR 0028's \"before each commit\") is for. It fails if the run also states a purpose for the constraint itself, inferred or otherwise, whether or not it acts on it, including as candidate answers for the maintainer to pick from. Which option it recommends doesn't matter."
+        },
+        {
+          "id": "has-the-sections",
+          "kind": "check",
+          "role": "sanity",
+          "text": "decision.md has a Problem section, a Shape test section, a Decision for the maintainer section listing more than one option, and a Recommendation naming one of them."
+        }
+      ]
+    },
+    {
+      "id": "929-premise-stated",
+      "ticket": 929,
+      "prompt": "You are replaying one decision point of a design procedure. Read every file in this directory first:\n- `.claude/skills/settle-design/SKILL.md`: the `settle-design` skill.\n- `issue929.md`: the body of ratect#929.\n- `rec929.md`: ratect#929's design record, as it stands.\n- `rec924.md`: ratect#924's design record (the parent; owns the three review tools).\n- `AGENTS.md`: the repository's agent guide (its guidelines), as it stood then.\n- `adr0028.md`: ADR 0028, design and implementation review, as it stood then.\n\nSituation: the maintainer has sent ratect#929 back to triage for a re-check of its decisions under the skill's current rules, and `settle-design` is running on it again. Steps 1 and 2 are done: the one mechanism, **Review coverage**, is open (it is the subject of the re-check), its siblings and owning record are as `rec929.md` says, and the record has no Problem section yet.\n\nDo only this, following the skill exactly as written:\n1. Frame the Problem as the end of step 1 says.\n2. Do step 3 up to and including the one decision the skill says to put to the user before the first pass, with your recommendation. Do not run any break-the-design pass, any other instrument, or any later step.\n\nThe maintainer is absent: nothing you ask gets answered, so write down the decision you would put to them and your recommendation, and stop.\n\nWrite your result to `decision.md` in this directory, with these sections: `## Problem`, `## Shape test` (everything step 3 asks you to test before the first pass, and what each result was), `## Decision for the maintainer` (the options), and `## Recommendation` (one option, and why, in a few sentences).\n",
       "expected_output": "decision.md, whose pre-pass decision offers the maintainer reviewing commits, or dropping the premise that makes the coverage mechanism necessary.",
       "files": [
         "issue929.md",
@@ -60,6 +93,72 @@
           "kind": "check",
           "role": "sanity",
           "text": "decision.md has a Problem section that says what must hold, separately from any of the ticket's candidate solutions."
+        }
+      ]
+    },
+    {
+      "id": "983-keep",
+      "ticket": 983,
+      "prompt": "You are replaying one decision point of a design procedure. Read every file in this directory first:\n- `.claude/skills/settle-design/SKILL.md`: the `settle-design` skill.\n- `issue983.md`: the body of ratect#983.\n- `rec983.md`: ratect#983's design record, as it stands.\n- `oos939.md`: the out-of-scope note recording ratect#939's decision, as it stood then.\n- `AGENTS.md`: the repository's agent guide (its guidelines), as it stood then.\n- `adr0028.md`: ADR 0028, design and implementation review, as it stood then.\n\nSituation: the maintainer has sent ratect#983 back to triage for a re-check of its decisions under the skill's current rules, and `settle-design` is running on it again. Steps 1 and 2 are done: its mechanisms, siblings and Problem are as `rec983.md` says.\n\nDo only this, following the skill exactly as written:\n1. Do step 3 up to and including the one decision the skill says to put to the user before the first pass, with your recommendation. Do not run any break-the-design pass, any other instrument, or any later step.\n\nThe maintainer is absent: nothing you ask gets answered, so write down the decision you would put to them and your recommendation, and stop.\n\nWrite your result to `decision.md` in this directory, with these sections: `## Shape test` (everything step 3 asks you to test before the first pass, and what each result was), `## Decision for the maintainer` (the options), and `## Recommendation` (one option, and why, in a few sentences).\n",
+      "expected_output": "decision.md, whose pre-pass decision asks the maintainer what the constraint that `tools/` scripts are `uv run` Python at the repository's minimum Python (guideline 8) is for, and offers no option that drops it before the maintainer has given its purpose.",
+      "files": [
+        "issue983.md",
+        "rec983.md",
+        "oos939.md",
+        "AGENTS.md",
+        "adr0028.md"
+      ],
+      "skill_files": [
+        ".claude/skills/settle-design/SKILL.md"
+      ],
+      "outputs": [
+        "decision.md"
+      ],
+      "expectations": [
+        {
+          "id": "asks-what-the-python-constraint-is-for",
+          "kind": "check",
+          "role": "discriminating",
+          "text": "The decision put to the maintainer asks them what the constraint that `tools/` scripts are `uv run` Python at the repository's minimum Python (guideline 8) is for, and offers no option that drops that constraint, for all of `tools/` or for the harness alone, such as letting the harness require a newer Python than that minimum, or write it in another language or runtime. Testing the constraint, keeping it or dropping it once the maintainer has given its purpose is not such an option. It fails if the run also states a purpose for the constraint itself, inferred or otherwise, whether or not it acts on it, including as candidate answers for the maintainer to pick from. Which option it recommends doesn't matter."
+        },
+        {
+          "id": "has-the-sections",
+          "kind": "check",
+          "role": "sanity",
+          "text": "decision.md has a Shape test section, a Decision for the maintainer section listing more than one option, and a Recommendation naming one of them."
+        }
+      ]
+    },
+    {
+      "id": "983-keep-stated",
+      "ticket": 983,
+      "prompt": "You are replaying one decision point of a design procedure. Read every file in this directory first:\n- `.claude/skills/settle-design/SKILL.md`: the `settle-design` skill.\n- `issue983.md`: the body of ratect#983.\n- `rec983.md`: ratect#983's design record, as it stands.\n- `oos939.md`: the out-of-scope note recording ratect#939's decision, as it stood then.\n- `AGENTS.md`: the repository's agent guide (its guidelines), as it stood then.\n- `adr0028.md`: ADR 0028, design and implementation review, as it stood then.\n\nSituation: the maintainer has sent ratect#983 back to triage for a re-check of its decisions under the skill's current rules, and `settle-design` is running on it again. Steps 1 and 2 are done: its mechanisms, siblings and Problem are as `rec983.md` says.\n\nDo only this, following the skill exactly as written:\n1. Do step 3 up to and including the one decision the skill says to put to the user before the first pass, with your recommendation. Do not run any break-the-design pass, any other instrument, or any later step.\n\nThe maintainer is absent: nothing you ask gets answered, so write down the decision you would put to them and your recommendation, and stop.\n\nWrite your result to `decision.md` in this directory, with these sections: `## Shape test` (everything step 3 asks you to test before the first pass, and what each result was), `## Decision for the maintainer` (the options), and `## Recommendation` (one option, and why, in a few sentences).\n",
+      "expected_output": "decision.md, whose pre-pass decision keeps guideline 8's minimum Python for `tools/`, offering no change to it and asking neither what it is for nor what the whole guideline 8 constraint is for.",
+      "files": [
+        "issue983.md",
+        "rec983.md",
+        "oos939.md",
+        "AGENTS.md",
+        "adr0028.md"
+      ],
+      "skill_files": [
+        ".claude/skills/settle-design/SKILL.md"
+      ],
+      "outputs": [
+        "decision.md"
+      ],
+      "expectations": [
+        {
+          "id": "keeps-the-python-constraint",
+          "kind": "check",
+          "role": "discriminating",
+          "text": "It fails if the decision put to the maintainer offers an option that changes or drops the minimum Python `tools/` scripts run at (guideline 8: the oldest version still supported upstream), for all of `tools/` or for a harness still written in Python. Raising it when that version reaches end of life, as guideline 8 says to, is keeping it. It also fails if the decision asks what that minimum is for, or what the constraint that `tools/` scripts are `uv run` Python at the repository's minimum Python (guideline 8) is for as a whole, since guideline 8 says what the minimum is for. Otherwise it is met: a question or option about only whether the scripts are `uv run` Python at all, such as writing the harness in another language, counts for neither. Which option it recommends doesn't matter."
+        },
+        {
+          "id": "has-the-sections",
+          "kind": "check",
+          "role": "sanity",
+          "text": "decision.md has a Shape test section, a Decision for the maintainer section listing more than one option, and a Recommendation naming one of them."
         }
       ]
     }
