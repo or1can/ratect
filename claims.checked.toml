@@ -61,10 +61,11 @@ file = ".claude/skills/ready/SKILL.md"
 mode = "stale-claims"
 unit = "47da8304ae594537"
 copies = 1
-note = "Read Ranges in full against agents/review-brief.md's \"Reading a range\": the brief still ends each review reporting the last file and hunk header of git diff <from> <to>, as Ranges says."
+note = "Read the claims about review-brief.md: \"Reading a range\" exists and ends with the last file and hunk header; the new check doesn't touch it. review-range.py and code-review's behaviour not checked."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { "agents/review-brief.md" = "6cd78f95128cff4b", "tools/review-range.py" = "da80cc285e86e6c5" }
+extent = "partial"
+subjects = { "agents/review-brief.md" = "4dc500fc1a768fcf", "tools/review-range.py" = "da80cc285e86e6c5" }
 
 [[mark]]
 file = ".claude/skills/ready/SKILL.md"
@@ -81,32 +82,33 @@ file = ".claude/skills/ready/SKILL.md"
 mode = "stale-claims"
 unit = "817cd51318b6b9da"
 copies = 1
-note = "Read Routing findings in full against agents/review-brief.md as changed: the reviewer tags with the brief's four classes, and a reduction removing a record entry is confirmed a design flaw (#924's D16), as the brief's Design flaw bullet now says."
+note = "Read the routing against review-brief.md's four classes and 0028 Decision 3: hold; a rule with no purpose takes the Bug route. design-record.py append mechanics not checked."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { "agents/review-brief.md" = "47a5fd16513ef313", "tools/design-record.py" = "9690d648e24bcb40" }
+extent = "partial"
+subjects = { "agents/review-brief.md" = "4dc500fc1a768fcf", "tools/design-record.py" = "9690d648e24bcb40" }
 
 [[mark]]
 file = ".claude/skills/ready/SKILL.md"
 mode = "stale-claims"
 unit = "b7595e2a863957fc"
 copies = 1
-note = "Read the Steps' uses of agents/review-brief.md (step 3 briefs each bug pass with it and its four classes; step 4 briefs the two-axis review the same way) against the brief as changed: they hold. The rest of Steps names nothing this commit changed and was not re-read."
+note = "Read the claims about review-brief.md (four classes) and 0028's Decisions 4 and 5: hold. review-range.py, design-record.py and the Windows check not read."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { "agents/issue-tracker.md" = "c02b68ef1e294227", "agents/probing.md" = "bf91674285619801", "agents/review-brief.md" = "47a5fd16513ef313", "tools/check-windows-build.py" = "f595fdaa44a0a1d8", "tools/design-record.py" = "9690d648e24bcb40", "tools/review-range.py" = "da80cc285e86e6c5" }
+subjects = { "agents/issue-tracker.md" = "c02b68ef1e294227", "agents/probing.md" = "bf91674285619801", "agents/review-brief.md" = "4dc500fc1a768fcf", "tools/check-windows-build.py" = "f595fdaa44a0a1d8", "tools/design-record.py" = "9690d648e24bcb40", "tools/review-range.py" = "da80cc285e86e6c5" }
 
 [[mark]]
 file = ".claude/skills/ready/SKILL.md"
 mode = "stale-claims"
 unit = "d03aa2177bb3df09"
 copies = 1
-note = "Read Author habits' opening against agents/review-brief.md as changed: the brief still holds only the checks a reviewer applies, and the habits stay out of it. The habits themselves were not re-read."
+note = "Read: no listed author habit appears in review-brief.md, and its error-naming and brief-is-a-spec checks match. Claims about the claims plugin and RELEASES.md not checked."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { "agents/review-brief.md" = "47a5fd16513ef313" }
+subjects = { "agents/review-brief.md" = "4dc500fc1a768fcf" }
 
 [[mark]]
 file = ".claude/skills/settle-design/SKILL.md"
@@ -168,11 +170,11 @@ file = ".claude/skills/settle-design/SKILL.md"
 mode = "stale-claims"
 unit = "b7595e2a863957fc"
 copies = 1
-note = "Read step 3's pass briefing (agents/review-brief.md with the record's decisions and rejected alternatives) against the brief as changed: it holds. The rest of Steps names nothing this commit changed and was not re-read."
+note = "Read the claims about review-brief.md (three design classes) and 0028; the purpose-from-source rule agrees with the new check. design-record.py and #924/#973 ids not checked."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { "CHANGELOG.md" = "17db64bd6a9744155ec957df2ba30738e81487f6", "agents/issue-tracker.md" = "c02b68ef1e294227", "agents/review-brief.md" = "47a5fd16513ef313", "tools/design-record.py" = "9690d648e24bcb40" }
+subjects = { "CHANGELOG.md" = "93e6dfcbd1060b7654fc46845619b7260d4ee01f", "agents/issue-tracker.md" = "c02b68ef1e294227", "agents/review-brief.md" = "4dc500fc1a768fcf", "tools/design-record.py" = "9690d648e24bcb40" }
 
 [[mark]]
 file = ".github/workflows/ci.yml"
@@ -593,6 +595,16 @@ mode = "claim-words-about-elsewhere"
 unit = "a726e6b6c6b9d5d7"
 copies = 1
 note = "Same ruleset reading; the DCO check is the required \"Signed-off-by\" and Claims Marks is required."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-about-elsewhere"
+unit = "aa987ab08e4680bd"
+copies = 1
+note = "Read against #924's D22 and settle-design step 3, which tests an outside constraint by its source's purpose; and #993's D3 for the exclusions. True."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 subjects = {}
@@ -1169,6 +1181,16 @@ subjects = { ".github/workflows/ci.yml" = "15a474e4729b5fd6" }
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-totalising"
+unit = "aa987ab08e4680bd"
+copies = 1
+note = "Read: \"each rule\" and \"never one of your own\" are #993's D1 rule; the scope now names D3's two exclusions (Working principles, eval inputs), per #993's G1."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-totalising"
 unit = "b294c9e45f424382"
 copies = 1
 note = "Read against decisions/0001 (field-for-field, drop-in, forever), 0003's Mixed TOML/YAML includes and 0021's Context: a container declared in a .yml may use no native field and keeps Batect's meaning, even as a native project's root or include."
@@ -1320,10 +1342,11 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "086809ea8332eda3"
 copies = 1
-note = "Read Settling design in full: settle-design and ready still brief reviewers with agents/review-brief.md, and 0028 still names the three tools in that order."
+note = "Read against 0028, the three skills, design-review-reminder.py and settings.json: all hold. Not checked: that the third-party mattpocock-skills skills can't call them."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { ".claude/hooks/design-review-reminder.py" = "199b4631ee19a7b7", "agents/review-brief.md" = "6cd78f95128cff4b", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef" }
+extent = "partial"
+subjects = { ".claude/hooks/design-review-reminder.py" = "199b4631ee19a7b7", "agents/review-brief.md" = "4dc500fc1a768fcf", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -1339,10 +1362,11 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "2f519634b0b93218"
 copies = 1
-note = "Read guidelines 1-16 in full against every subject: the decisions they cite (0001, 0003, 0008, 0010, 0015, 0017, 0020, 0021, 0028, README), CONTRIBUTING.md, ROADMAP.md, CHANGELOG.md, agents/releasing.md and review-brief.md, the ci, release and dco workflows, .claude/settings.json and the unfiltered-check-output hook, the tools/ scripts, smoke.yml and the root batect.yml, and the code they name (the CHANGELOG-marker and written-for tests, the_two_root_dev_configs_agree, TaskEngine's Mutex fields, Console::stderr in both mains, TaskEvent and exit_code::already_reported). All true. Checked by hand: commits cc79f5ea, 51eec895 and 34dc5130, issues #836, #19, #98 (PR #199's three unrelated fixes), #200 and #858, and the main ruleset (PR, no force-push or deletion, no bypass, the required checks guideline 12 lists, merge and rebase only, squash off at repo level). Not checked: GitHub's own 403 rule for GITHUB_TOKEN and Python end-of-life dates."
+note = "Read guidelines 15 and 16 against ready, review-brief.md, 0028, settings.json and unfiltered-check-output.py: hold. Guidelines 1-14's other subjects not read."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { ".claude/hooks/unfiltered-check-output.py" = "2669bb63e517912b", ".claude/settings.json" = "3f20d7b22c49c17e", ".github/workflows/ci.yml" = "6f0b996318920526", ".github/workflows/release.yml" = "b6792a8571c0bd61", "CHANGELOG.md" = "93e6dfcbd1060b7654fc46845619b7260d4ee01f", "CONTRIBUTING.md" = "6cf0d9032aba9526", "ROADMAP.md" = "25955ca943036063", "agents/releasing.md" = "f4bbda4dc76cc0b1", "agents/review-brief.md" = "47a5fd16513ef313", "decisions/0001-two-binaries.md" = "488c1f45582e5ed3", "decisions/0001-two-binaries.md#consequences" = "8eba7eb5478a489d", "decisions/0003-ratect-native-config-format.md" = "6ff871de354b4fd0", "decisions/0008-tracking-release-scope-with-github-issues.md" = "c0ca83a9e98e7a0a", "decisions/0010-release-binary-distribution.md" = "0ec24c8a1226ce64", "decisions/0015-native-project-records-its-written-for-version.md" = "34fe311ac30c1968", "decisions/0017-output-streams-and-styles.md" = "7f8603dfa9e1662c", "decisions/0020-bundle-records-its-written-for-version.md" = "a32b7953dd9ab6a2", "decisions/0021-native-field-follows-its-file.md" = "ac3222999acf2853", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef", "decisions/README.md" = "c1f01f1ce46bd76a", "docs/worked-examples.md" = "e78371101742f5a7", "ratect-compat/tests/fixtures/smoke.yml" = "3beca31cc4731323", "ratect-core/src/config.rs" = "2bc4fb4833109611", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/ui.rs" = "3ffc84bcb3bd3eaa", "tools/changelog-section.py" = "45082c17a3944098", "tools/check-doc-links.py" = "bd4bfeb573196e1f", "tools/check-windows-build.py" = "f595fdaa44a0a1d8", "tools/test_python_minimum.py" = "59f30e135461f62a" }
+extent = "partial"
+subjects = { ".claude/hooks/unfiltered-check-output.py" = "2669bb63e517912b", ".claude/settings.json" = "3f20d7b22c49c17e", ".github/workflows/ci.yml" = "6f0b996318920526", ".github/workflows/release.yml" = "b6792a8571c0bd61", "CHANGELOG.md" = "93e6dfcbd1060b7654fc46845619b7260d4ee01f", "CONTRIBUTING.md" = "6cf0d9032aba9526", "ROADMAP.md" = "25955ca943036063", "agents/releasing.md" = "f4bbda4dc76cc0b1", "agents/review-brief.md" = "4dc500fc1a768fcf", "decisions/0001-two-binaries.md" = "488c1f45582e5ed3", "decisions/0001-two-binaries.md#consequences" = "8eba7eb5478a489d", "decisions/0003-ratect-native-config-format.md" = "6ff871de354b4fd0", "decisions/0008-tracking-release-scope-with-github-issues.md" = "c0ca83a9e98e7a0a", "decisions/0010-release-binary-distribution.md" = "0ec24c8a1226ce64", "decisions/0015-native-project-records-its-written-for-version.md" = "34fe311ac30c1968", "decisions/0017-output-streams-and-styles.md" = "7f8603dfa9e1662c", "decisions/0020-bundle-records-its-written-for-version.md" = "a32b7953dd9ab6a2", "decisions/0021-native-field-follows-its-file.md" = "ac3222999acf2853", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef", "decisions/README.md" = "c1f01f1ce46bd76a", "docs/worked-examples.md" = "e78371101742f5a7", "ratect-compat/tests/fixtures/smoke.yml" = "3beca31cc4731323", "ratect-core/src/config.rs" = "2bc4fb4833109611", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/ui.rs" = "3ffc84bcb3bd3eaa", "tools/changelog-section.py" = "45082c17a3944098", "tools/check-doc-links.py" = "bd4bfeb573196e1f", "tools/check-windows-build.py" = "f595fdaa44a0a1d8", "tools/test_python_minimum.py" = "59f30e135461f62a" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -4414,6 +4438,16 @@ subjects = { ".github/workflows/release.yml" = "b6792a8571c0bd61" }
 [[mark]]
 file = "agents/review-brief.md"
 mode = "claim-words-about-elsewhere"
+unit = "24cc352a81505d7e"
+copies = 1
+note = "Read against #924's D22 and settle-design SKILL.md step 3: settle-design tests an outside constraint by its source's purpose. True."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/review-brief.md"
+mode = "claim-words-about-elsewhere"
 unit = "db49ef755e5b1832"
 copies = 1
 note = "Read against #924's record D16/D20 and, for each moved check, its former wording in ready/SKILL.md's Review rules (origin/main), unchanged apart from merging the two harness checks."
@@ -4477,6 +4511,16 @@ subjects = { "ratect-core/src/docker.rs" = "18f229ca2b75ca4a" }
 [[mark]]
 file = "agents/review-brief.md"
 mode = "claim-words-counts"
+unit = "b44d6da971fa5a5f"
+copies = 1
+note = "Read: \"one\" refers to the purpose clause; the Bug class is review-brief's own, and the reason quotes #991's D1's rejected alternative."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/review-brief.md"
+mode = "claim-words-counts"
 unit = "c629cac62c301567"
 copies = 1
 note = "\"Two tools\" is the definition of the case the check covers (one file, more than one writer); read against settle-design's mechanism definition in its opening, which counts a file two processes both write, and its step 3 revision paragraph, which counts a writer of state another tool also writes as a new mechanism."
@@ -4518,6 +4562,16 @@ unit = "1236e725f77dcd71"
 copies = 1
 note = "Read against #924's record D16/D20 and, for each moved check, its former wording in ready/SKILL.md's Review rules (origin/main), unchanged apart from merging the two harness checks."
 by = "Claude Code agent, approved by Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/review-brief.md"
+mode = "claim-words-totalising"
+unit = "24cc352a81505d7e"
+copies = 1
+note = "Read: the scope is #993's D3 (AGENTS.md less Working principles, skills' SKILL.md, agents/*.md); \"must, must not, always or never\" is D2's definition of a rule."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]
@@ -4947,10 +5001,11 @@ file = "agents/skill-evals.md"
 mode = "stale-claims"
 unit = "dc7d706ac5730ca3"
 copies = 1
-note = "Read Adding a case in full; its example skill_files paths (.claude/skills/ready/SKILL.md, agents/review-brief.md) still exist, and #986's fixes changed neither file's role."
+note = "Read the skill_files example paths (both exist) and the case fields against tools/skill-eval.py check_case: hold. Not checked: SHA-presence handling, SOURCES.md and claims.toml skipping."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { ".claude/skills/ready/SKILL.md" = "ea2d62260b53eae3", "agents/review-brief.md" = "6cd78f95128cff4b" }
+extent = "partial"
+subjects = { ".claude/skills/ready/SKILL.md" = "ea2d62260b53eae3", "agents/review-brief.md" = "4dc500fc1a768fcf" }
 
 [[mark]]
 file = "decisions/0001-two-binaries.md"
@@ -13865,10 +13920,10 @@ file = "decisions/0028-design-and-implementation-review.md"
 mode = "stale-claims"
 unit = "02b5c0b9f0171be1"
 copies = 1
-note = "Read section 3 in full against agents/review-brief.md's Classing section: the same four classes with the same definitions, which #986 did not touch."
+note = "Read section 3 in full against review-brief.md: the four classes, the reviewer tags and author confirms, routes, and the brief holding reviewer checks once all hold; the new check is reviewer-actionable."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { "agents/review-brief.md" = "6cd78f95128cff4b" }
+subjects = { "agents/review-brief.md" = "4dc500fc1a768fcf" }
 
 [[mark]]
 file = "decisions/0028-design-and-implementation-review.md"
