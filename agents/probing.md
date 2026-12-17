@@ -54,9 +54,9 @@ Install Docker in rootless mode on one, or set `userns-remap` in
 `/etc/docker/daemon.json` on another, following Docker's own docs. Two
 things to record alongside a result:
 
-- An OrbStack machine shares the Mac's kernel. It isn't a separate VM.
-  Record it so a reader doesn't take the result for one from a separate
-  kernel (the maintainer, #993).
+- An OrbStack machine isn't a separate VM: it runs on the same Linux
+  kernel as OrbStack's own Docker engine. Record it so a reader doesn't
+  take the result for one from a separate kernel (the maintainer, #993).
 - The machine mounts `/Users` with ownership mapped, so a bind mount from
   the Mac's share can't show a root-owned file. Copy a probe project onto
   the machine's own filesystem first.
