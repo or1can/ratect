@@ -4537,7 +4537,7 @@ subjects = { "ratect/tests/support/unnamed_host_user.rs" = "7f4bfc83e06a1456" }
 [[mark]]
 file = "agents/probing.md"
 mode = "claim-words-about-elsewhere"
-unit = "6acb3dbc68b8fb20"
+unit = "9c7b1d5e3009d5eb"
 copies = 1
 note = "Read against probing.md's same-path rule (its \"Rootful Linux: a Linux client on the Mac's socket\" section): a bind mount's source is resolved on the daemon's side, so a probe container's own /tmp is invisible to the daemon; CI runs on the host, where it isn't. Matches 2dacbd15 and ratect#847."
 by = "Claude Code agent"
@@ -4624,15 +4624,6 @@ mode = "claim-words-totalising"
 unit = "7edf61f8ddea4cac"
 copies = 1
 note = "The sentence hedges with \"may differ\" and says none of Docker Desktop, Lima or Colima was tried, which matches #813's notes."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = {}
-
-[[mark]]
-file = "agents/probing.md"
-mode = "claim-words-totalising"
-unit = "8c3dcd34cfa25021"
-copies = 1
-note = "From ratect#813's #237 (#820) note: every read and write in the first run failed, root's included, because of $$, and those were the failures expected from a remapped daemon."
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = {}
 
@@ -6949,6 +6940,16 @@ unit = "02c03f5ca6d1168c-5df3744e32c37703"
 copies = 1
 note = "Read the line: the host uid as user on userns-remap behaved as other uids in #237's probe, and a subordinate mapping was seen, so it still holds."
 by = "Claude Code agent, approved by Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "decisions/0011-container-identity.md"
+mode = "restatement-ngram"
+unit = "3c60fbee98e95959-52fb71621fcad093"
+copies = 1
+note = "Read the Status paragraph in full: it records, as history, that 0011's probes varied the daemon and the user on stock images (#235's refinement). True of the ADR's own history; the probing.md sentence it echoed was a story, moved to a commit body."
+by = "Claude Code agent"
+review = "pending"
 subjects = {}
 
 [[mark]]

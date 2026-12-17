@@ -34,8 +34,7 @@ rootful path runs from a Linux container with the socket mounted:
   about the code.
 - Probe a user with **no** entries too, so the axis 0011's probes left
   fixed, Ratect's own host identity, is varied: Ratect supports one
-  ([decisions/0024](../decisions/0024-host-identity.md)), and leaving it
-  out is how a run of failures in that case went unseen. Run it as uid and
+  ([decisions/0024](../decisions/0024-host-identity.md)). Run it as uid and
   gid 4242 with `setpriv --reuid 4242 --regid 4242 --groups <socket gid>
   -- env -i PATH=/usr/bin:/bin`, with and without `HOME`, as
   `ratect/tests/support/unnamed_host_user.rs` does for the real-daemon
@@ -75,24 +74,19 @@ what the daemon does with files.
 
 - **Run a control first,** so a failure in the probe itself isn't read as
   the daemon's (the maintainer, #993). Probe on rootful before a remapped
-  daemon. On
-  ratect#820 a script bug (`$$` reaching `sh` as its PID) failed every
-  write, root's included, which is what a remapped daemon was expected to
-  show.
+  daemon.
 - **Name the axes the probe didn't vary**, so a reader knows which cases
-  the result doesn't cover (the maintainer, #993). A design round that
-  varied the daemon and the user missed what the image and the mounts
-  did; record the axes left fixed beside the result, in the ADR if there
-  is one.
+  the result doesn't cover (the maintainer, #993). Record the axes left
+  fixed beside the result, in the ADR if there is one.
 - **Spend ten minutes trying before writing "not probed",** so "not
   probed" means it couldn't be done, not that nobody tried (the
   maintainer, #993).
 - **Before reading a real-daemon test failure in the probe container as
   real, check where its project lives**, so a failure only the probe
-  container shows isn't read as a regression (2dacbd15). On ratect#847
-  three tests failed there and passed on CI, because they bind-mount
-  from the probe container's own `/tmp`, which the daemon can't see: the
-  same-path rule above, broken by the tests rather than the prober.
+  container shows isn't read as a regression (2dacbd15). A test that
+  bind-mounts from the probe container's own `/tmp` fails there and passes
+  on CI, since the daemon can't see that `/tmp`: the same-path rule above,
+  broken by the test rather than the prober.
   Mounting `/tmp` at the same path on both sides, or pointing `TMPDIR`
   at the mirrored scratch directory, should avoid it; neither has been
   tried.
