@@ -4622,6 +4622,17 @@ approved_by = "Kevin Rogers"
 subjects = { ".claude/skills/ready/SKILL.md" = "ea2d62260b53eae3", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef" }
 
 [[mark]]
+file = "agents/review-brief.md"
+mode = "stale-claims"
+unit = "eb27474c99dbdcc6"
+copies = 1
+note = "Read the check naming 0013: it judges Batect behaviour by 0013's rules, and 0024 declined to copy Batect's user.home under rule 3 (don't copy Batect's bugs), which 0013 still holds; true. 0013's body is unchanged since; its Status gained a Corrected-since paragraph pointing rule 4's error-wording citation at this section's own check. The section's other checks name no subject of this finding and weren't re-read."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+extent = "partial"
+subjects = { "decisions/0013-when-ratect-compat-copies-batect.md" = "51095d876c5fe6ad", "decisions/0024-host-identity.md" = "bc84ea5051abe040", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a" }
+
+[[mark]]
 file = "agents/skill-evals.md"
 mode = "claim-words-about-elsewhere"
 unit = "94f1bad7eb5be23b"
@@ -6588,6 +6599,26 @@ copies = 1
 note = "TASK_CONTAINER_EXIT_GRACE, task-lifecycle.md Known limitations, Inert row, TaskEngineSettings::dialect"
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = { "docs/differences-from-batect.md#container-fields" = "29c3b8d5d098835d", "docs/task-lifecycle.md" = "997c855099b026a7", "docs/task-lifecycle.md#known-limitations" = "b24bc9481b6d7986" }
+
+[[mark]]
+file = "decisions/0013-when-ratect-compat-copies-batect.md"
+mode = "claim-words-counts"
+unit = "e413c5454c63943e"
+copies = 1
+note = "Read against agents/review-brief.md's reviewer checks (\"An error names something the user actually wrote\") and AGENTS.md guideline 15's heading (\"Review before push\"); true."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = { "agents/review-brief.md" = "9d1d7bc08d2b19a9" }
+
+[[mark]]
+file = "decisions/0013-when-ratect-compat-copies-batect.md"
+mode = "claim-words-counts"
+unit = "e7916236e385d0e7"
+copies = 1
+note = "Read against rule 4 below, which still cites AGENTS.md guideline 15 for an error naming what the user wrote; true."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
 
 [[mark]]
 file = "decisions/0013-when-ratect-compat-copies-batect.md"
@@ -15252,9 +15283,11 @@ file = "docs/differences-from-batect.md"
 mode = "stale-claims"
 unit = "16396f3e621b0738"
 copies = 1
-note = "Re-read against the only change since its last mark, the exit-options rename (exit_condition/exit_code_from, ExitCondition, condition_met) and its doc fixes: the section names none of the renamed fields, types or functions, and its other claims were checked earlier this branch."
-by = "Claude Code agent, approved by Kevin Rogers"
-subjects = { "decisions/0002-runtime-ownership-labels.md" = "c6ecf48326d11605", "decisions/0013-when-ratect-compat-copies-batect.md" = "3ff602b4f0fa6c6a", "decisions/0016-exit-codes.md" = "db82ab6fd68eb96d", "decisions/0017-output-streams-and-styles.md" = "7f8603dfa9e1662c", "decisions/0025-task-run-lock.md" = "5b9039361a52d57c" }
+note = "Read the bullets naming the three ADRs: the home-directory and SIGPIPE bullets cite 0013's rule 3 (don't copy Batect's bugs), which still says so, its body unchanged and only its Status corrected; the ownership-labels bullet against 0002 (eu.orican.ratect.* on containers and networks; its later change adds a service instance's role label); the task-run-lock bullet against 0025 (no home or an unwritable one takes no lock, a fully cleaned-up run deletes its file): true. What Batect does is external, not checked; the section's other bullets name none of these and weren't read."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+extent = "partial"
+subjects = { "decisions/0002-runtime-ownership-labels.md" = "c6ecf48326d11605", "decisions/0013-when-ratect-compat-copies-batect.md" = "51095d876c5fe6ad", "decisions/0016-exit-codes.md" = "db82ab6fd68eb96d", "decisions/0017-output-streams-and-styles.md" = "7f8603dfa9e1662c", "decisions/0025-task-run-lock.md" = "5b9039361a52d57c" }
 
 [[mark]]
 file = "docs/differences-from-batect.md"
