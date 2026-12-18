@@ -5000,7 +5000,7 @@ copies = 1
 note = "Read the intro against the settle-design and ready skills: settle-design briefs its passes with this file, ready briefs both reviews with it, and author habits are in ready's Author habits. True. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
 by = "Claude Code agent"
 review = "pending"
-subjects = { ".claude/skills/ready/SKILL.md" = "932352e45139ee73", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef" }
+subjects = { ".claude/skills/ready/SKILL.md" = "36695958a6074203", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef" }
 
 [[mark]]
 file = "agents/review-brief.md"
@@ -5382,7 +5382,7 @@ note = "Read 'Adding a case' against tools/skill-eval.py's validation (layout, r
 by = "Claude Code agent"
 extent = "partial"
 review = "pending"
-subjects = { ".claude/skills/ready/SKILL.md" = "932352e45139ee73", "agents/review-brief.md" = "b3a72b5f4af35b78" }
+subjects = { ".claude/skills/ready/SKILL.md" = "36695958a6074203", "agents/review-brief.md" = "b3a72b5f4af35b78" }
 
 [[mark]]
 file = "decisions/0001-two-binaries.md"
