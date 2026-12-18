@@ -4,6 +4,12 @@
 ([#284](https://github.com/or1can/ratect/issues/284)). Exit codes are decided
 separately, in [0016](0016-exit-codes.md).
 
+Corrected since (found by ratect#993's sweep): rule 4 cites
+[AGENTS.md](../AGENTS.md) guideline 15 for "an error names what the user
+wrote". That rule is now in
+[`agents/review-brief.md`](../agents/review-brief.md)'s reviewer checks, and
+guideline 15 is now "Review before push".
+
 ## Context
 
 `ratect-compat` is a drop-in replacement for Batect ([0001](0001-two-binaries.md)):

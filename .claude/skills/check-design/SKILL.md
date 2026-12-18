@@ -17,19 +17,26 @@ what it refuses to do. It does **not**:
 
 - critique the design, run a reviewer, or loop: it makes one pass;
 - grill, categorise, consult `.out-of-scope/`, or write a brief (#924's
-  D23): those are triage's;
+  D23): those are triage's, so `check-design` stays one light pass, and
+  triage's work is done once, at triage (the maintainer, #993);
 - change a recorded decision: a doubt goes back to `settle-design`,
-  through the maintainer;
+  through the maintainer, so the design doesn't loop through
+  `check-design` reopening the choices `settle-design` settled (0028; the
+  maintainer, #993);
 - apply a label, or start the implementation when its result isn't
-  "holds".
+  "holds", so no ticket is built to a record that doesn't hold (the
+  maintainer, #993); the label is the maintainer's call (step 5).
 
 Every read and write of a design record goes through
-`uv run tools/design-record.py`; its `--help` says which comment is the
-record, what a record holds, and what `check-design` may write to it.
+`uv run tools/design-record.py`, so that no hand-kept copy of its trust
+filter and section rules exists (#927's D3); its `--help` says which
+comment is the record, what a record holds, and what `check-design` may
+write to it.
 
 The maintainer is **present** in an interactive session: ask, and wait
-for the answer. They are **absent** in a non-interactive session or a
-subagent, where nothing asked gets answered.
+for the answer, so no step goes ahead on a question the maintainer hasn't
+answered (the maintainer, #993). They are **absent** in a non-interactive
+session or a subagent, where nothing asked gets answered.
 
 ## Steps
 
@@ -49,20 +56,23 @@ subagent, where nothing asked gets answered.
    moves on every append, a gap another ticket's `ready` added included,
    and so would hide the siblings this check is for.
 
-   A record that can't be checked ends the check: skip to step 5,
-   appending nothing, with a doubt recommending `needs-triage` that names
-   the record in place of a decision. That is any record step 1 reads,
-   a pointer's included, for which `get` exits 1 (its rules refuse it:
-   several records, or legacy ones not yet merged, which `settle-design`
-   merges), or which has nothing for `settle-design` to have settled:
-   `source` `none`, or a record holding no decision, no pointer, and no
-   statement that the ticket changes no mechanism, such as a comment
-   posted when `ready` appended a gap to an empty record (every ticket
-   goes through `settle-design` at triage, #924's D9). When any `get`
-   exits 2, that record couldn't be read: say so and stop, with no
-   result, and don't start the implementation until it can be. Work with
-   no issue at all has no record to check (#924's D11): say so and stop;
-   implementation goes ahead.
+   A record that can't be checked ends the check: skip to step 5 with a
+   doubt recommending `needs-triage` that names the record in place of a
+   decision, appending nothing, so nothing is added to a record that
+   `settle-design` hasn't settled or merged (the maintainer, #993). That
+   is any record step 1 reads, a pointer's included, for which `get` exits
+   1 (its rules refuse it: several records, or legacy ones not yet merged,
+   which `settle-design` merges), or which has nothing for `settle-design`
+   to have settled: `source` `none`, or a record holding no decision, no
+   pointer, and no statement that the ticket changes no mechanism, such as
+   a comment posted when `ready` appended a gap to an empty record (every
+   ticket goes through `settle-design` at triage, #924's D9). When any
+   `get` exits 2, that record couldn't be read: say so and stop, with no
+   result, and don't start the implementation until it can be, since a
+   record that couldn't be read can't be compared against (the maintainer,
+   #993). Work with no issue at all has no record to check (#924's D11):
+   say so and stop, since there is no design to compare against (the
+   maintainer, #993); implementation goes ahead.
 
    *Done when* you hold every record that governs the ticket, the
    window's start, and the acceptance criteria.
@@ -70,7 +80,9 @@ subagent, where nothing asked gets answered.
 2. **Already done?** Search the tracker for siblings closed since the
    window's start, once for the ticket's own number, once for each issue
    a pointer names (siblings cite their parent), and once for each
-   domain concept its mechanisms and criteria name, not only their files:
+   domain concept its mechanisms and criteria name, not only their files,
+   so a sibling that delivered the change through other files is still
+   found (the maintainer, #993):
    `gh issue list --state closed --limit 1000 --json number,title,stateReason,closedAt --search "<term>"`.
    Keep those whose `closedAt` falls on or after it. One that, read in
    full, delivered the change this ticket asks for makes the result
@@ -82,8 +94,11 @@ subagent, where nothing asked gets answered.
    command the brief or the record takes as existing now still exists
    (`git grep`, `ls`); one the ticket is to add, or rename something to,
    is no premise. A name found under another name is **moved**: it holds,
-   and the report gives the new name. For a bug, rerun its reproduction,
-   if the ticket gives one, and say whether it still fails; one that no
+   and the report gives the new name. So a ticket isn't doubted for what
+   it is to build, or for a rename that changed nothing (the maintainer,
+   #993). For a bug, rerun its reproduction, if the ticket gives one, and
+   say whether it still fails, so a bug fixed since triage isn't fixed
+   twice (the maintainer, #993); one that no
    longer fails is "already done" where step 2 found the issue that fixed
    it, and otherwise a doubt recommending `needs-triage`, naming the
    reproduction. A premise that is gone is a doubt on the decision that
@@ -96,9 +111,12 @@ subagent, where nothing asked gets answered.
    bug as reproducing or not.
 
 4. **Does the record still hold?** Read the current code of each module
-   the record names, its `//!` doc comment first, and each sibling from
-   step 2 that touches a mechanism the record covers, even one that
-   didn't deliver this change. For each decision, ask whether it still
+   the record names, its `//!` doc comment first, since a module's doc
+   comment holds its notes on the decisions that are easy to undo
+   (AGENTS.md's Architecture), and each sibling from step 2 that touches a
+   mechanism the record covers, even one that didn't deliver this change,
+   so a change to a mechanism the record covers is found, whoever made it
+   (the maintainer, #993). For each decision, ask whether it still
    holds given those: a sibling that changed the mechanism, code that no
    longer works the way the decision assumes. Ask whether any case the
    ticket will meet is one the record is silent on. And check each
@@ -120,7 +138,8 @@ subagent, where nothing asked gets answered.
    which is critique.
 
    - A **design gap**, a case the record is silent on whose answer changes
-     no decision, is appended without asking:
+     no decision, is appended without asking, since step 5's report lists
+     it for the maintainer to reopen (#924's D8):
      `uv run tools/design-record.py append <number> gap --by check-design`,
      with the case and how it is settled on stdin.
    - A **doubted decision** is appended with
@@ -129,7 +148,8 @@ subagent, where nothing asked gets answered.
      decision is a doubt on that decision.
 
    Write each to the record that owns the mechanism, which may be a
-   pointer's. If `append` exits 1, run `get` again before anything else:
+   pointer's, so no precedence rule between records is needed (#924's
+   D6). If `append` exits 1, run `get` again before anything else:
    some of its refusals come after the write may have landed. If the
    entry is there, it is recorded. If not, and the refusal says the record
    moved since it was read, run `append` once more; otherwise, as for a
@@ -151,17 +171,20 @@ subagent, where nothing asked gets answered.
    - **Already done**: recommend `wontfix` (already implemented), naming
      the issue that delivered it. Implementation doesn't start.
 
-   Report the result, and whichever of these ran: each search from
-   step 2, the premise checks from step 3, and each gap or doubt from
-   step 4, with its record. For a doubt or "already done", with the
-   maintainer present, they apply the label: wait for them. With the
-   maintainer absent, post the same report, whatever the result, as a
-   comment on the issue (`gh issue comment <number>`), and don't relabel:
-   a doubt or "already done" then ends the work there, unimplemented. Never put a line that is exactly
-   `## Design record` or `## settle-design record` in the comment outside
-   a code fence: `get` would take the comment for a record, and from then
-   on refuse the issue's record or, where it is the body's or there is
-   none, read the comment in its place.
+   Report the result, and whichever of these ran: each search from step 2,
+   the premise checks from step 3, and each gap or doubt from step 4, with
+   its record. For a doubt or "already done", with the maintainer present,
+   they apply the label, since it decides what happens next, a fresh
+   `settle-design` run or closing the ticket, and that is the maintainer's
+   call (the maintainer, #993): wait for them. With the maintainer absent,
+   post the same report, whatever the result, as a comment on the issue
+   (`gh issue comment <number>`), so the result is written down for them
+   (the maintainer, #993), and don't relabel: a doubt or "already done"
+   then ends the work there, unimplemented. Never put a line that is
+   exactly `## Design record` or `## settle-design record` in the comment
+   outside a code fence: `get` would take the comment for a record, and
+   from then on refuse the issue's record or, where it is the body's or
+   there is none, read the comment in its place.
 
    *Done when* the result is reported, and posted where the maintainer is
    absent.
