@@ -183,7 +183,9 @@ mid-call ends the call blocked, and the next call starts over at step 1
    the Windows build doesn't spend a build on it (the maintainer, #993). It
    builds the checkout it runs from, untracked and ignored files included,
    so run it from a clean one at `HEAD`, outside this checkout, sharing its
-   build cache: `git worktree add --detach "$(mktemp -d)/ratect" HEAD`, then
+   build cache:
+   `wt="$(mktemp -d)/ratect" && git worktree add --detach "$wt" HEAD && echo "$wt"`,
+   which prints that worktree's path, then
    `CARGO_TARGET_DIR="$(git rev-parse --show-toplevel)/target" uv run <that worktree>/tools/check-windows-build.py`,
    then `git worktree remove <that worktree>`. If it fails, fix it, list
    the fix as unreviewed, and re-run once, so the call ends in bounded time
