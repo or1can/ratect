@@ -501,7 +501,9 @@ a prompt starts one of them: `triage` to run `settle-design`, and
 ### Measuring a skill change
 
 Before changing `settle-design`, `check-design` or `ready`, measuring such a
-change, or adding an eval case for one, read `agents/skill-evals.md`.
+change, or adding an eval case for one, read `agents/skill-evals.md`, so a
+change to one is made knowing whether and how to measure it, and a case is
+added the way the tool reads it (the maintainer, #993).
 
 ### Writing skills and agent docs
 
@@ -512,7 +514,13 @@ own trigger fires only sometimes, and this makes loading it the default
 helps, give one of what to do; add no story of a past session and no
 measured evidence behind a rule, which go in the comment of the code
 that enforces it, or else in the body of the commit that adds or changes
-it (#986).
+it, so a run applies the rule rather than a past story it could match
+instead, and why the rule exists can still be found from it (#986).
+State what each rule in them is for, outside this file's Working
+principles and the eval inputs under `.claude/skills/*/evals/`, in a
+clause taken from its source or from the maintainer, never one of your
+own, so that `settle-design` and its reviewers can test the rule by its
+purpose rather than its wording (#924's D22, #993).
 
 ### Domain docs
 

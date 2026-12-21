@@ -27,12 +27,14 @@ rootful path runs from a Linux container with the socket mounted:
 - Mount the scratch directory at the same path on both sides. The daemon
   resolves a bind mount's source on its own side, so a path that differs
   fails in a way that looks like a product bug.
-- Run as a non-root user through `setpriv`. For most probes give it real
-  entries first (`groupadd`, `useradd`), since a harness of your own may
-  fail without them in ways that say nothing about the code.
-- Probe a user with **no** entries too: Ratect supports one
-  ([decisions/0024](../decisions/0024-host-identity.md)), and leaving it
-  out is how a run of failures in that case went unseen. Run it as uid and
+- Run as a non-root user through `setpriv`, so a permission a non-root
+  user lacks shows up in the probe (the maintainer, #993). For most
+  probes give it real entries first (`groupadd`, `useradd`), since a
+  harness of your own may fail without them in ways that say nothing
+  about the code.
+- Probe a user with **no** entries too, so the axis 0011's probes left
+  fixed, Ratect's own host identity, is varied: Ratect supports one
+  ([decisions/0024](../decisions/0024-host-identity.md)). Run it as uid and
   gid 4242 with `setpriv --reuid 4242 --regid 4242 --groups <socket gid>
   -- env -i PATH=/usr/bin:/bin`, with and without `HOME`, as
   `ratect/tests/support/unnamed_host_user.rs` does for the real-daemon
@@ -51,7 +53,9 @@ Install Docker in rootless mode on one, or set `userns-remap` in
 `/etc/docker/daemon.json` on another, following Docker's own docs. Two
 things to record alongside a result:
 
-- An OrbStack machine shares the Mac's kernel. It isn't a separate VM.
+- An OrbStack machine isn't a separate VM: it runs on the same Linux
+  kernel as OrbStack's own Docker engine. Record it so a reader doesn't
+  take the result for one from a separate kernel (the maintainer, #993).
 - The machine mounts `/Users` with ownership mapped, so a bind mount from
   the Mac's share can't show a root-owned file. Copy a probe project onto
   the machine's own filesystem first.
@@ -68,18 +72,21 @@ what the daemon does with files.
 
 ## Before trusting a result
 
-- **Run a control first.** Probe on rootful before a remapped daemon. On
-  ratect#820 a script bug (`$$` reaching `sh` as its PID) failed every
-  write, root's included, which is what a remapped daemon was expected to
-  show.
-- **Name the axes the probe didn't vary.** A design round that varied the
-  daemon and the user missed what the image and the mounts did; record
-  the axes left fixed beside the result, in the ADR if there is one.
-- **Spend ten minutes trying before writing "not probed".**
+- **Run a control first,** so a failure in the probe itself isn't read as
+  the daemon's (the maintainer, #993). Probe on rootful before a remapped
+  daemon.
+- **Name the axes the probe didn't vary**, so a reader knows which cases
+  the result doesn't cover (the maintainer, #993). Record the axes left
+  fixed beside the result, in the ADR if there is one.
+- **Spend ten minutes trying before writing "not probed",** so "not
+  probed" means it couldn't be done, not that nobody tried (the
+  maintainer, #993).
 - **Before reading a real-daemon test failure in the probe container as
-  real, check where its project lives.** On ratect#847 three tests failed
-  there and passed on CI, because they bind-mount from the probe
-  container's own `/tmp`, which the daemon can't see: the same-path rule
-  above, broken by the tests rather than the prober. Mounting `/tmp` at the same path on both sides, or
-  pointing `TMPDIR` at the mirrored scratch directory, should avoid it;
-  neither has been tried.
+  real, check where its project lives**, so a failure only the probe
+  container shows isn't read as a regression (2dacbd15). A test that
+  bind-mounts from the probe container's own `/tmp` fails there and passes
+  on CI, since the daemon can't see that `/tmp`: the same-path rule above,
+  broken by the test rather than the prober.
+  Mounting `/tmp` at the same path on both sides, or pointing `TMPDIR`
+  at the mirrored scratch directory, should avoid it; neither has been
+  tried.
