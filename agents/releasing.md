@@ -10,7 +10,7 @@ The `host` job of `.github/workflows/release.yml` fails with a bare
 succeeded, and the release stays a draft. `GITHUB_TOKEN` may not publish a
 release whose tagged commit's workflow files differ from `main`'s, so a
 `.github/workflows/` change merged while the run was in flight causes it,
-and every re-run then fails the same way (ratect#593).
+and every re-run then fails the same way.
 
 1. Publish the draft from an account whose token has the `workflow` scope:
    `gh release edit <tag> --draft=false`.
