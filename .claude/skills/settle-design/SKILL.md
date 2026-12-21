@@ -184,18 +184,22 @@ run ends while waiting, nothing is posted and the issue stays
    A constraint the Problem takes from outside the ticket, such as a
    guideline, an ADR or another issue's decision, gets the same test, so a
    rule from elsewhere is held to its purpose too, and the fix lands where
-   the rule lives (the maintainer, #993): find its source, and ask what it
-   is for from the source's own why, without going on to the rules that
-   why names. Take its purpose only from the source or from the user,
-   since an inferred purpose can justify the constraint it was meant to
-   test: where the source states none, ask the user what it is for in the
-   decision below, as an open question whose answer is theirs alone.
-   Either this ticket's change writes their answer at the source, so the
-   next ticket to meet the constraint needn't ask again, or the user
-   reopens the source separately and the ticket waits on an open point
-   (#991's D1). A flagged one goes into the decision below as a change at
-   its source. Either this ticket makes the change, or the user reopens it
-   separately and the ticket waits on an open point (#973).
+   the rule lives: find the rule, and ask what it is for from its own why,
+   without going on to the rules that why names. Where the rule states its
+   purpose, use that as it stands. Before flagging the constraint, or where
+   its rule states no purpose, trace where the rule came from through git:
+   `git blame` its line, or `git log -S` or `-L` where the line has changed
+   since, and read that commit's body and diff, and the issue or ADR they
+   name. Take its purpose only from the rule, from what git leads to, or
+   from the user, since an inferred purpose can justify the constraint it
+   was meant to test: where neither the rule nor git gives one, ask the user
+   what it is for in the decision below, as an open question whose answer is
+   theirs alone. Either this ticket's change writes their answer into the
+   rule, so the next ticket to meet the constraint needn't ask again, or the
+   user reopens the rule separately and the ticket waits on an open point. A
+   flagged one goes into the decision below as a change to the rule. Either
+   this ticket makes the change, or the user reopens it separately and the
+   ticket waits on an open point.
 
    For each open mechanism, write down the simplest design that works, with
    its cost: deleting the mechanism, or doing the expensive simple thing,

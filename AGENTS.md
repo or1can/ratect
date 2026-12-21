@@ -509,18 +509,31 @@ added the way the tool reads it (the maintainer, #993).
 
 Before writing or changing a skill under `.claude/skills/`, a doc under
 `agents/`, or this file, load `mattpocock-skills:writing-for-agents`: its
-own trigger fires only sometimes, and this makes loading it the default
-(a4ff977e). In those files, cite a rule's source and, where an example
-helps, give one of what to do; add no story of a past session and no
-measured evidence behind a rule, which go in the comment of the code
-that enforces it, or else in the body of the commit that adds or changes
-it, so a run applies the rule rather than a past story it could match
-instead, and why the rule exists can still be found from it (#986).
-State what each rule in them is for, outside this file's Working
-principles and the eval inputs under `.claude/skills/*/evals/`, in a
-clause taken from its source or from the maintainer, never one of your
-own, so that `settle-design` and its reviewers can test the rule by its
-purpose rather than its wording (#924's D22, #993).
+own trigger fires only sometimes, and this makes loading it the default.
+
+State what each rule in those files is for, outside this file's Working
+principles and the eval inputs under `.claude/skills/*/evals/`, so that
+`settle-design` and its reviewers can test the rule by its purpose rather
+than its wording. Put the rule first, and its purpose after it, in the same
+sentence or the next, since a run that meets a case the wording didn't
+foresee has no cue to look for a purpose kept elsewhere. Take the purpose
+from the rule's source (an issue, an ADR or a commit) or from the
+maintainer, never from yourself, since an inferred purpose can justify the
+constraint it is meant to test.
+
+Name that source, or the maintainer, in the body of the commit that adds the
+purpose or changes what it says. Leave out of the text a reference that only
+says where a rule or its purpose came from, so a run reads each rule and
+what it is for, without references it has no use for, and someone
+challenging the rule finds its source through git. Keep one that a reader
+applying the rule would follow, such as a link to the ADR that says how
+something works.
+
+Where an example helps, give one of what to do. Add no story of a past
+session and no measured evidence behind a rule: those go in the comment of
+the code that enforces it, or else in the body of the commit that adds or
+changes it, so a run applies the rule rather than a past story it could
+match instead, and why the rule exists can still be found.
 
 ### Domain docs
 

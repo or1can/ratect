@@ -83,11 +83,11 @@ file = ".claude/skills/ready/SKILL.md"
 mode = "stale-claims"
 unit = "47da8304ae594537"
 copies = 1
-note = "Read Ranges against review-range.py and review-brief.md's \"Reading a range\": all hold. How the two code-review tools take a range is external, not checked. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
+note = "Read against review-brief.md's Reading a range: it asks each review for the last file and hunk header. review-range.py not re-read."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { "agents/review-brief.md" = "b3a72b5f4af35b78", "tools/review-range.py" = "da80cc285e86e6c5" }
+subjects = { "agents/review-brief.md" = "3bb49ca1e54c69fe", "tools/review-range.py" = "da80cc285e86e6c5" }
 
 [[mark]]
 file = ".claude/skills/ready/SKILL.md"
@@ -104,33 +104,33 @@ file = ".claude/skills/ready/SKILL.md"
 mode = "stale-claims"
 unit = "817cd51318b6b9da"
 copies = 1
-note = "Read Routing findings against review-brief.md, 0028's Decision 3 and design-record.py's append; true. Not checked: the design stop's labels and #911. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
+note = "Read against review-brief.md's four classes: same classes and routes. design-record.py not re-read."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { "agents/review-brief.md" = "b3a72b5f4af35b78", "tools/design-record.py" = "9690d648e24bcb40" }
+subjects = { "agents/review-brief.md" = "3bb49ca1e54c69fe", "tools/design-record.py" = "9690d648e24bcb40" }
 
 [[mark]]
 file = ".claude/skills/ready/SKILL.md"
 mode = "stale-claims"
 unit = "b7595e2a863957fc"
 copies = 1
-note = "Read the Steps' references to agents/issue-tracker.md (the record outranks the brief; its \"Reading a ticket\" bullet), agents/probing.md (how to probe each daemon class) and agents/review-brief.md (each review briefed with it; its four classes and \"Reading a range\"): true. review-range.py, design-record.py and the Windows check not read here. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them. Re-read after the no-entries probe gained 0024's purpose clause: none changes what the section claims of probing.md. Re-read after issue-tracker.md's Writing a brief bullet gained a citation: none changes what the section claims of it."
+note = "Read the Steps' references to review-brief.md: its classes and Reading a range section are as the steps say. Rest not checked against tools."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { "agents/issue-tracker.md" = "d31b63b324e8dd9c", "agents/probing.md" = "afc64fcb8d339419", "agents/review-brief.md" = "b3a72b5f4af35b78", "tools/check-windows-build.py" = "f595fdaa44a0a1d8", "tools/design-record.py" = "9690d648e24bcb40", "tools/review-range.py" = "da80cc285e86e6c5" }
+subjects = { "agents/issue-tracker.md" = "d31b63b324e8dd9c", "agents/probing.md" = "afc64fcb8d339419", "agents/review-brief.md" = "3bb49ca1e54c69fe", "tools/check-windows-build.py" = "f595fdaa44a0a1d8", "tools/design-record.py" = "9690d648e24bcb40", "tools/review-range.py" = "da80cc285e86e6c5" }
 
 [[mark]]
 file = ".claude/skills/ready/SKILL.md"
 mode = "stale-claims"
 unit = "d03aa2177bb3df09"
 copies = 1
-note = "Read 'Author habits' against review-brief.md's intro (holds only what a reviewer can act on), its error check, and claims.md/claims.toml on spliced-docs and stale-claims: all hold. Not checked: 3ed7a0e5, RELEASES.md's 0.26.0 correction and ratect#973. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
+note = "Read against review-brief.md: it holds the reviewers' checks, the error-naming one included."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { "agents/review-brief.md" = "b3a72b5f4af35b78" }
+subjects = { "agents/review-brief.md" = "3bb49ca1e54c69fe" }
 
 [[mark]]
 file = ".claude/skills/settle-design/SKILL.md"
@@ -446,6 +446,16 @@ subjects = {}
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-about-elsewhere"
+unit = "1305963169959572"
+copies = 1
+note = "Read against settle-design's step 3 and review-brief.md's rule check: both test a rule by the purpose it states."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-about-elsewhere"
 unit = "2c8a2309c4a61993"
 copies = 1
 note = "Same reading of decisions/0008, which the clause links."
@@ -572,16 +582,6 @@ mode = "claim-words-about-elsewhere"
 unit = "a726e6b6c6b9d5d7"
 copies = 1
 note = "Same ruleset reading; the DCO check is the required \"Signed-off-by\" and Claims Marks is required."
-by = "Claude Code agent"
-approved_by = "Kevin Rogers"
-subjects = {}
-
-[[mark]]
-file = "AGENTS.md"
-mode = "claim-words-about-elsewhere"
-unit = "aa987ab08e4680bd"
-copies = 1
-note = "Read against #924's D22 and settle-design step 3, which tests an outside constraint by its source's purpose; and #993's D3 for the exclusions. True."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 subjects = {}
@@ -998,6 +998,16 @@ subjects = {}
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-totalising"
+unit = "55b1b024c2ee00a9"
+copies = 1
+note = "An instruction, per #998's D2: a reference giving only an origin leaves the text."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-totalising"
 unit = "58c9a92de8052373"
 copies = 1
 note = "Checked against tools/*.py at this commit: every non-test tools/*.py script's header declares `dependencies = []` and `requires-python = \">=3.11\"`, the MINIMUM tools/test_python_minimum.py enforces, so a contributor on any supported Python from 3.11 can run every script; an ast walk finds no import outside sys.stdlib_module_names. tools/claims.py launches the external `claims` package with `uv run --with`, a tool it runs rather than a module it imports. \"every contributor\" is the purpose the maintainer stated (2026-12-14)."
@@ -1158,16 +1168,6 @@ subjects = { ".github/workflows/ci.yml" = "15a474e4729b5fd6" }
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-totalising"
-unit = "aa987ab08e4680bd"
-copies = 1
-note = "Read: \"each rule\" and \"never one of your own\" are #993's D1 rule; the scope now names D3's two exclusions (Working principles, eval inputs), per #993's G1."
-by = "Claude Code agent"
-approved_by = "Kevin Rogers"
-subjects = {}
-
-[[mark]]
-file = "AGENTS.md"
-mode = "claim-words-totalising"
 unit = "b294c9e45f424382"
 copies = 1
 note = "Read against decisions/0001 (field-for-field, drop-in, forever), 0003's Mixed TOML/YAML includes and 0021's Context: a container declared in a .yml may use no native field and keeps Batect's meaning, even as a native project's root or include."
@@ -1262,20 +1262,30 @@ subjects = {}
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-totalising"
-unit = "e4c117692e663b81"
+unit = "e292b34430a9d2e0"
 copies = 1
-note = "\"tracing for diagnostics only ... stderr and respect RUST_LOG\" checked against ratect/src/main.rs:657-663 (EnvFilter::try_from_default_env, default info, writer ui::raw_mode::stderr) and ratect-compat/src/main.rs:585; the remaining tracing::warn! sites (git_include.rs:374/751/753/951/958/1026, docker.rs:1366/1392, connection.rs:818, ratect-compat main.rs:1018) are all best-effort failures that don't change the run's outcome, which decisions/0017:116-118 classes as diagnostics. | \"never routed through tracing\" checked: the interrupt notice, --no-cleanup reminder, warnings and errors go through TaskEvent::Notice/Warning/Error posts (engine.rs:1777/1944/1960/3173/3326/3647, docker.rs:1276/3057/3177), and no warn!/error! sits beside any of them; caveat: git_include.rs:374 logs a leftover staging directory through tracing, which this sentence's \"cleanup that left something behind\" could be read to cover, though 0017 is about task cleanup. | \"every logger prints on stderr whatever the style\" checked against ui.rs:1420 print_stderr_class, which is called first by simple.rs:71, fancy.rs:734, interleaved.rs:240 and QuietEventLogger (ui.rs:903); exit_code.rs:206-213 already_reported lists the run failures plus VerbFailuresReported, and both mains skip their Error: line for it (ratect/src/main.rs:809, ratect-compat/src/main.rs:862). | \"never both printed and logged above debug\" checked: every warn!/error! site listed above has no event-sink post beside it, and the one printed-with-breadcrumb pair (docker.rs:1274-1276, raw-mode restore) pairs a debug! with TaskEvent::Warning, the pattern 0017:125-127 allows. | Prior note still holds, since the fix commits change no .rs file (git diff origin/main..HEAD --stat -- '*.rs' is empty). Rechecked: ratect/src/main.rs:657-663 is EnvFilter::try_from_default_env with default info and writer ui::raw_mode::stderr. Updated: decisions/0017's diagnostics test now sits at 0017:114-119 (shifted +1 by the fix commit's survey edit). | \"never routed through tracing\" prior note still holds, with no .rs changes in the fix commits: the interrupt notice, --no-cleanup reminder, warnings and errors are TaskEvent posts (engine.rs:1777 and the others cited before), and decisions/0017:121-124 still lists them as printed. The git_include.rs:374 staging-dir caveat still applies. | \"every logger prints on stderr whatever the style\" rechecked: ui.rs:1420 print_stderr_class is unchanged, exit_code.rs:206 already_reported is unchanged, and the fix commits change no .rs file, so the prior note holds. | \"never both printed and logged above debug\" prior note still holds (no .rs changes); updated: 0017's matching rule (\"a printed message may have a debug! breadcrumb beside it, never a warn! twin\") is now at 0017:126-128."
-by = "Claude Code agent, approved by Kevin Rogers"
+note = "An instruction, per #998's D3 and #991's D1: a purpose comes only from a source or the maintainer."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-totalising"
-unit = "eefb8feb050e6cc4"
+unit = "e3c7996a751bded2"
 copies = 1
-note = "Read against a4ff977e's body: sessions loaded writing-for-agents only sometimes, since its own trigger depends on the model noticing; a repo pointer makes it the default."
+note = "Read against a4ff977e's body: sessions loaded the skill only sometimes, since its own trigger depends on the model noticing, and a repo pointer makes it the default. Only the reference to that commit was dropped."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-totalising"
+unit = "e4c117692e663b81"
+copies = 1
+note = "\"tracing for diagnostics only ... stderr and respect RUST_LOG\" checked against ratect/src/main.rs:657-663 (EnvFilter::try_from_default_env, default info, writer ui::raw_mode::stderr) and ratect-compat/src/main.rs:585; the remaining tracing::warn! sites (git_include.rs:374/751/753/951/958/1026, docker.rs:1366/1392, connection.rs:818, ratect-compat main.rs:1018) are all best-effort failures that don't change the run's outcome, which decisions/0017:116-118 classes as diagnostics. | \"never routed through tracing\" checked: the interrupt notice, --no-cleanup reminder, warnings and errors go through TaskEvent::Notice/Warning/Error posts (engine.rs:1777/1944/1960/3173/3326/3647, docker.rs:1276/3057/3177), and no warn!/error! sits beside any of them; caveat: git_include.rs:374 logs a leftover staging directory through tracing, which this sentence's \"cleanup that left something behind\" could be read to cover, though 0017 is about task cleanup. | \"every logger prints on stderr whatever the style\" checked against ui.rs:1420 print_stderr_class, which is called first by simple.rs:71, fancy.rs:734, interleaved.rs:240 and QuietEventLogger (ui.rs:903); exit_code.rs:206-213 already_reported lists the run failures plus VerbFailuresReported, and both mains skip their Error: line for it (ratect/src/main.rs:809, ratect-compat/src/main.rs:862). | \"never both printed and logged above debug\" checked: every warn!/error! site listed above has no event-sink post beside it, and the one printed-with-breadcrumb pair (docker.rs:1274-1276, raw-mode restore) pairs a debug! with TaskEvent::Warning, the pattern 0017:125-127 allows. | Prior note still holds, since the fix commits change no .rs file (git diff origin/main..HEAD --stat -- '*.rs' is empty). Rechecked: ratect/src/main.rs:657-663 is EnvFilter::try_from_default_env with default info and writer ui::raw_mode::stderr. Updated: decisions/0017's diagnostics test now sits at 0017:114-119 (shifted +1 by the fix commit's survey edit). | \"never routed through tracing\" prior note still holds, with no .rs changes in the fix commits: the interrupt notice, --no-cleanup reminder, warnings and errors are TaskEvent posts (engine.rs:1777 and the others cited before), and decisions/0017:121-124 still lists them as printed. The git_include.rs:374 staging-dir caveat still applies. | \"every logger prints on stderr whatever the style\" rechecked: ui.rs:1420 print_stderr_class is unchanged, exit_code.rs:206 already_reported is unchanged, and the fix commits change no .rs file, so the prior note holds. | \"never both printed and logged above debug\" prior note still holds (no .rs changes); updated: 0017's matching rule (\"a printed message may have a debug! breadcrumb beside it, never a warn! twin\") is now at 0017:126-128."
+by = "Claude Code agent, approved by Kevin Rogers"
 subjects = {}
 
 [[mark]]
@@ -1319,11 +1329,11 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "086809ea8332eda3"
 copies = 1
-note = "The three tools and the review-brief briefing hold against 0028 and agents/review-brief.md. Not checked: the reminder hook's behaviour (hook unread). Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
+note = "Read against review-brief.md and the three skills: both settle-design and ready brief their reviewers with it. ADR 0028's account was read only for its classification section."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { ".claude/hooks/design-review-reminder.py" = "199b4631ee19a7b7", "agents/review-brief.md" = "b3a72b5f4af35b78", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef" }
+subjects = { ".claude/hooks/design-review-reminder.py" = "199b4631ee19a7b7", "agents/review-brief.md" = "3bb49ca1e54c69fe", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -1340,11 +1350,11 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "2f519634b0b93218"
 copies = 1
-note = "Guideline 15's review-brief claims and guideline 16's design-record routing hold against review-brief.md and 0028. Other guidelines' subjects are not named by this finding and were not checked. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
+note = "Read guideline 15's and 16's sentences on review-brief.md against it: it holds the checks and the classes. The guidelines on other files not checked."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { ".claude/hooks/unfiltered-check-output.py" = "2669bb63e517912b", ".claude/settings.json" = "3f20d7b22c49c17e", ".github/workflows/ci.yml" = "6f0b996318920526", ".github/workflows/release.yml" = "b6792a8571c0bd61", "CHANGELOG.md" = "93e6dfcbd1060b7654fc46845619b7260d4ee01f", "CONTRIBUTING.md" = "6cf0d9032aba9526", "ROADMAP.md" = "25955ca943036063", "agents/releasing.md" = "f4bbda4dc76cc0b1", "agents/review-brief.md" = "b3a72b5f4af35b78", "decisions/0001-two-binaries.md" = "488c1f45582e5ed3", "decisions/0001-two-binaries.md#consequences" = "8eba7eb5478a489d", "decisions/0003-ratect-native-config-format.md" = "6ff871de354b4fd0", "decisions/0008-tracking-release-scope-with-github-issues.md" = "c0ca83a9e98e7a0a", "decisions/0010-release-binary-distribution.md" = "0ec24c8a1226ce64", "decisions/0015-native-project-records-its-written-for-version.md" = "34fe311ac30c1968", "decisions/0017-output-streams-and-styles.md" = "7f8603dfa9e1662c", "decisions/0020-bundle-records-its-written-for-version.md" = "a32b7953dd9ab6a2", "decisions/0021-native-field-follows-its-file.md" = "ac3222999acf2853", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef", "decisions/README.md" = "c1f01f1ce46bd76a", "docs/worked-examples.md" = "e78371101742f5a7", "ratect-compat/tests/fixtures/smoke.yml" = "3beca31cc4731323", "ratect-core/src/config.rs" = "2bc4fb4833109611", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/ui.rs" = "3ffc84bcb3bd3eaa", "tools/changelog-section.py" = "45082c17a3944098", "tools/check-doc-links.py" = "bd4bfeb573196e1f", "tools/check-windows-build.py" = "f595fdaa44a0a1d8", "tools/test_python_minimum.py" = "59f30e135461f62a" }
+subjects = { ".claude/hooks/unfiltered-check-output.py" = "2669bb63e517912b", ".claude/settings.json" = "3f20d7b22c49c17e", ".github/workflows/ci.yml" = "6f0b996318920526", ".github/workflows/release.yml" = "b6792a8571c0bd61", "CHANGELOG.md" = "93e6dfcbd1060b7654fc46845619b7260d4ee01f", "CONTRIBUTING.md" = "6cf0d9032aba9526", "ROADMAP.md" = "25955ca943036063", "agents/releasing.md" = "f4bbda4dc76cc0b1", "agents/review-brief.md" = "3bb49ca1e54c69fe", "decisions/0001-two-binaries.md" = "488c1f45582e5ed3", "decisions/0001-two-binaries.md#consequences" = "8eba7eb5478a489d", "decisions/0003-ratect-native-config-format.md" = "6ff871de354b4fd0", "decisions/0008-tracking-release-scope-with-github-issues.md" = "c0ca83a9e98e7a0a", "decisions/0010-release-binary-distribution.md" = "0ec24c8a1226ce64", "decisions/0015-native-project-records-its-written-for-version.md" = "34fe311ac30c1968", "decisions/0017-output-streams-and-styles.md" = "7f8603dfa9e1662c", "decisions/0020-bundle-records-its-written-for-version.md" = "a32b7953dd9ab6a2", "decisions/0021-native-field-follows-its-file.md" = "ac3222999acf2853", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef", "decisions/README.md" = "c1f01f1ce46bd76a", "docs/worked-examples.md" = "e78371101742f5a7", "ratect-compat/tests/fixtures/smoke.yml" = "3beca31cc4731323", "ratect-core/src/config.rs" = "2bc4fb4833109611", "ratect-core/src/docker.rs" = "18f229ca2b75ca4a", "ratect-core/src/engine.rs" = "9605e3afb6fcb847", "ratect-core/src/ui.rs" = "3ffc84bcb3bd3eaa", "tools/changelog-section.py" = "45082c17a3944098", "tools/check-doc-links.py" = "bd4bfeb573196e1f", "tools/check-windows-build.py" = "f595fdaa44a0a1d8", "tools/test_python_minimum.py" = "59f30e135461f62a" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -4703,9 +4713,9 @@ subjects = { ".github/workflows/release.yml" = "b6792a8571c0bd61" }
 [[mark]]
 file = "agents/review-brief.md"
 mode = "claim-words-about-elsewhere"
-unit = "24cc352a81505d7e"
+unit = "9b3f93b3d3f6ec10"
 copies = 1
-note = "Read against #924's D22 and settle-design SKILL.md step 3: settle-design tests an outside constraint by its source's purpose. True."
+note = "Read against AGENTS.md's \"Writing skills and agent docs\" and settle-design's step 3: same scope, and step 3 tests a rule by its purpose."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 subjects = {}
@@ -4787,16 +4797,6 @@ subjects = {}
 [[mark]]
 file = "agents/review-brief.md"
 mode = "claim-words-counts"
-unit = "b44d6da971fa5a5f"
-copies = 1
-note = "The two Bug cases: no purpose, or a purpose that neither the rule's source nor the maintainer gave. The sentence cites #991's D1, which #993's D1 follows for this check."
-by = "Claude Code agent"
-approved_by = "Kevin Rogers"
-subjects = {}
-
-[[mark]]
-file = "agents/review-brief.md"
-mode = "claim-words-counts"
 unit = "be40e7e17d178296"
 copies = 1
 note = "Purpose clause the maintainer gave in this session for #993. Not checked: #905 and #920's citation."
@@ -4844,30 +4844,10 @@ subjects = {}
 [[mark]]
 file = "agents/review-brief.md"
 mode = "claim-words-totalising"
-unit = "24cc352a81505d7e"
-copies = 1
-note = "Read: the scope is #993's D3 (AGENTS.md less Working principles, skills' SKILL.md, agents/*.md); \"must, must not, always or never\" is D2's definition of a rule."
-by = "Claude Code agent"
-approved_by = "Kevin Rogers"
-subjects = {}
-
-[[mark]]
-file = "agents/review-brief.md"
-mode = "claim-words-totalising"
 unit = "326868a062f6cf51"
 copies = 1
 note = "Read against #924's record D16/D20 and, for each moved check, its former wording in ready/SKILL.md's Review rules (origin/main), unchanged apart from merging the two harness checks."
 by = "Claude Code agent, approved by Kevin Rogers"
-subjects = {}
-
-[[mark]]
-file = "agents/review-brief.md"
-mode = "claim-words-totalising"
-unit = "32ab31c527fded4b"
-copies = 1
-note = "#993's D2: \"A procedure step ('run X, then Y') is not a rule unless it constrains.\" G1 keeps D2's definition in this check."
-by = "Claude Code agent"
-approved_by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]
@@ -4912,9 +4892,39 @@ subjects = {}
 [[mark]]
 file = "agents/review-brief.md"
 mode = "claim-words-totalising"
+unit = "94a6432ba44471c2"
+copies = 1
+note = "An instruction, per #998's D3 and #991's D1."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/review-brief.md"
+mode = "claim-words-totalising"
+unit = "9b3f93b3d3f6ec10"
+copies = 1
+note = "Read against AGENTS.md's \"Writing skills and agent docs\" and settle-design's step 3: same scope, and step 3 tests a rule by its purpose."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/review-brief.md"
+mode = "claim-words-totalising"
 unit = "a539ca051b8699f4"
 copies = 1
 note = "Heading only: the section applies to ready's reviews alone, since settle-design's passes read a design, not a commit range; true."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/review-brief.md"
+mode = "claim-words-totalising"
+unit = "a5a95332d5a633f6"
+copies = 1
+note = "#993's D2, wording unchanged but for the dropped reference."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 subjects = {}
@@ -4967,16 +4977,6 @@ subjects = {}
 [[mark]]
 file = "agents/review-brief.md"
 mode = "claim-words-totalising"
-unit = "dce00e2725a8e239"
-copies = 1
-note = "#991's D1 and #993's D1: the purpose comes from the rule's source or the maintainer, never the agent; a reviewer names that as the finding's fix."
-by = "Claude Code agent"
-approved_by = "Kevin Rogers"
-subjects = {}
-
-[[mark]]
-file = "agents/review-brief.md"
-mode = "claim-words-totalising"
 unit = "fe06483ec540af14"
 copies = 1
 note = "Read against 0028's Decisions 1-3 and ready's design stop: only settle-design changes a decision, and the stop sends the flaw back to it through the maintainer."
@@ -4998,10 +4998,11 @@ file = "agents/review-brief.md"
 mode = "stale-claims"
 unit = "2ac8ff8d7ace6258"
 copies = 1
-note = "Read the intro against the settle-design and ready skills: settle-design briefs its passes with this file, ready briefs both reviews with it, and author habits are in ready's Author habits. True. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
+note = "Read in full against ready and settle-design: both brief with it, and ready's Author habits section exists. CACHE_MOUNT_PROJECT and restricting not checked."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { ".claude/skills/ready/SKILL.md" = "36695958a6074203", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef" }
+extent = "partial"
+subjects = { ".claude/skills/ready/SKILL.md" = "85fc119070add5bb", "decisions/0028-design-and-implementation-review.md" = "001345f558724fef" }
 
 [[mark]]
 file = "agents/review-brief.md"
@@ -5379,11 +5380,11 @@ file = "agents/skill-evals.md"
 mode = "stale-claims"
 unit = "dc7d706ac5730ca3"
 copies = 1
-note = "Read 'Adding a case' against tools/skill-eval.py's validation (layout, required keys, bars) and claims.toml's excludes of the evals inputs: all hold. Issue attributions are tracker history, not checked. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
+note = "Read the skill_files bullet: both paths it names exist. The case format wasn't checked against skill-eval.py."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { ".claude/skills/ready/SKILL.md" = "36695958a6074203", "agents/review-brief.md" = "b3a72b5f4af35b78" }
+subjects = { ".claude/skills/ready/SKILL.md" = "85fc119070add5bb", "agents/review-brief.md" = "3bb49ca1e54c69fe" }
 
 [[mark]]
 file = "decisions/0001-two-binaries.md"
@@ -7050,10 +7051,10 @@ file = "decisions/0013-when-ratect-compat-copies-batect.md"
 mode = "claim-words-counts"
 unit = "e413c5454c63943e"
 copies = 1
-note = "Read against agents/review-brief.md's reviewer checks (\"An error names something the user actually wrote\") and AGENTS.md guideline 15's heading (\"Review before push\"); true."
+note = "Read against review-brief.md and AGENTS.md: the error-naming check is in Reviewer checks, and guideline 15 is Review before push."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { "agents/review-brief.md" = "b3a72b5f4af35b78" }
+subjects = { "agents/review-brief.md" = "3bb49ca1e54c69fe" }
 
 [[mark]]
 file = "decisions/0013-when-ratect-compat-copies-batect.md"
@@ -7070,11 +7071,11 @@ file = "decisions/0013-when-ratect-compat-copies-batect.md"
 mode = "stale-claims"
 unit = "2c7167a346cfb609"
 copies = 1
-note = "Read the Status's Corrected-since paragraph against agents/review-brief.md: its reviewer checks hold \"An error names something the user actually wrote\"; true. The rest of the Status names no part of review-brief.md and wasn't re-read."
+note = "Read the Status note naming review-brief.md: the error-naming check is there. Rest not checked."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { "agents/review-brief.md" = "b3a72b5f4af35b78" }
+subjects = { "agents/review-brief.md" = "3bb49ca1e54c69fe" }
 
 [[mark]]
 file = "decisions/0013-when-ratect-compat-copies-batect.md"
@@ -14334,11 +14335,10 @@ file = "decisions/0028-design-and-implementation-review.md"
 mode = "stale-claims"
 unit = "02b5c0b9f0171be1"
 copies = 1
-note = "The four classes, tag-and-confirm, and the brief holding the classing, dispute rule and reviewer checks (author habits in ready) hold against review-brief.md. The reduction-routing sentences rest on the skills, not read here. Re-read after this branch's later wording edits to its subjects: none changes what the section claims of them."
+note = "Read in full against review-brief.md's classes and disputes: they agree; this commit changes only the brief's rule check."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { "agents/review-brief.md" = "b3a72b5f4af35b78" }
+subjects = { "agents/review-brief.md" = "3bb49ca1e54c69fe" }
 
 [[mark]]
 file = "decisions/0028-design-and-implementation-review.md"

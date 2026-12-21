@@ -78,15 +78,17 @@ place of its default (ratect#929's D4):
   `AGENTS.md` outside its Working principles, a `.claude/skills/*/SKILL.md`
   or an `agents/*.md`, an instruction that says what an agent or
   contributor must, must not, always or never do carries a clause saying
-  what it protects or saves, from a cited source, so that `settle-design`
-  can test the rule by its purpose rather than its wording (#924's D22,
-  #993). A procedure step is a rule only where it constrains (#993's
-  D2). A clause that restates the rule states none. A rule without one
-  is a **Bug**, and so is one whose purpose neither the rule's issue, ADR
-  or commit nor the maintainer gave, since an inferred purpose can
-  justify the constraint it is meant to test (#991's D1). Name as its
-  fix: take the purpose from the rule's source, or ask the maintainer;
-  never write one (#991's D1).
+  what it protects or saves, so that `settle-design` can test the rule by
+  its purpose rather than its wording. A procedure step is a rule only where
+  it constrains. A clause that restates the rule states none. A rule without
+  one is a **Bug**. Look for the source of a purpose the change adds, or
+  changes the meaning of, in the body of the commit that does so, which
+  `git log -p` shows: an issue, an ADR, a commit or the maintainer. A
+  purpose whose source neither that body names nor the maintainer gave is a
+  **Bug** too, since an inferred purpose can justify the constraint it is
+  meant to test. Name as the fix: take the purpose from the rule's source,
+  or ask the maintainer, and name which in the commit's body; never write
+  one.
 - **A comment the change made false means an invariant moved.** Check the
   invariant before accepting a reworded comment, so a reworded comment
   doesn't hide a behaviour change the code made (the maintainer, #993).

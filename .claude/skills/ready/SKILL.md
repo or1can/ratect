@@ -298,18 +298,20 @@ maintainer, #993): note `HEAD`'s SHA, then either run
 `git diff <noted SHA> HEAD` is empty, or run `fold-approvals` and check
 that `git diff <noted SHA> HEAD` changes only approval lines in
 `claims.checked.toml`: each approved entry loses `review = "pending"` and
-has `approved_by` written, its `by` unchanged. That diff checks the last
-commit's tree only, and a fix folded into an earlier commit can use
-something only a later one adds, so after every fold, also check that
-every commit in B..HEAD builds and passes its tests, as guideline 13 says.
-If one doesn't, put the branch back with `git reset --hard <noted SHA>`
-and ask the maintainer: reworking the commits is a change to the branch,
-which needs another call. [`agents/claims.md`](../../../agents/claims.md)
-says what to do when the rebase stops or the diff isn't what it should be.
-A fold needs the maintainer, since `.claude/settings.json` asks before a
-rebase and a force-push. Without them, push the `fixup!` commits as they
-are: Claims Marks fails a pull request while any is in it, so none merges
-unfolded.
+has `approved_by` written, its `by` unchanged. A fold discards a `fixup!`'s
+message, so where its body names a rule's source, add that to the body of
+the commit it folded into, by a `reword` that keeps the sign-off, so the
+source can still be found through git. That diff checks the last commit's
+tree only, and a fix folded into an earlier commit can use something only a
+later one adds, so after every fold, also check that every commit in B..HEAD
+builds and passes its tests, as guideline 13 says. If one doesn't, put the
+branch back with `git reset --hard <noted SHA>` and ask the maintainer:
+reworking the commits is a change to the branch, which needs another call.
+[`agents/claims.md`](../../../agents/claims.md) says what to do when the
+rebase stops or the diff isn't what it should be. A fold needs the
+maintainer, since `.claude/settings.json` asks before a rebase and a
+force-push. Without them, push the `fixup!` commits as they are: Claims
+Marks fails a pull request while any is in it, so none merges unfolded.
 
 ## After a done call
 
