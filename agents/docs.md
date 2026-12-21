@@ -37,7 +37,7 @@ example, chosen by what the real thing is:
   the next editor knows what to capture instead. The exception, not a third
   equal option.
 
-The captured-output rules (settled on #158; the tooling landed in #161):
+The captured-output rules:
 
 1. **Captured or absent.** A block showing the binary's output comes from a
    real run against a real, checked-in project — `examples/*`, or a
@@ -45,23 +45,21 @@ The captured-output rules (settled on #158; the tooling landed in #161):
    task list; a `doctor` finding). Not typed, not edited. Each block carries
    a one-line provenance: the command and the project. So a page never
    shows output the binary didn't produce, and a reader can rerun what it
-   shows (the maintainer, #993).
+   shows.
 2. **Animated only where the output changes in place.** `fancy` mode, a
    pull/build progress line, the `Cleaning up:` countdown — those are
    asciinema recordings (`docs/demo.cast`, played by the self-hosted player
    `book.toml` loads; the homepage and the `fancy` section share the one
    recording). Everything else is static: `simple`, `quiet`, `all`,
    listings, `doctor`, `caches`/`includes`/`resources`, errors. A
-   recording is used for output that changes in place, since it shows
-   what happens more easily than a static block and a description of it
-   (the maintainer, #993).
+   recording is used for output that changes in place, since it shows what
+   happens more easily than a static block and a description of it.
 3. **Colour is captured, not added,** so the colours a reader sees are the
-   ones the binary prints (the maintainer, #993).
-   `uv run tools/capture-output.py <name> -- <command...>` runs the
-   command on a pseudo-terminal (`TERM=xterm-256color`, 80×24, stdin
-   included — so a task container gets its TTY, as it would in a shell)
-   and writes the raw bytes to
-   `docs/captures/<name>.ansi`: the green/red exit code, `all`'s
+   ones the binary prints.
+   `uv run tools/capture-output.py <name> -- <command...>` runs the command
+   on a pseudo-terminal (`TERM=xterm-256color`, 80×24, stdin included — so a
+   task container gets its TTY, as it would in a shell) and writes the raw
+   bytes to `docs/captures/<name>.ansi`: the green/red exit code, `all`'s
    per-container prefix colours, whatever a container's own program
    coloured. The page includes it as
 
@@ -83,10 +81,10 @@ The captured-output rules (settled on #158; the tooling landed in #161):
    the colour capture is the same command's TTY run.
 4. **Show, then clarify.** Where a capture can show it, prose doesn't
    describe it, so the prose and the capture can't disagree, and the prose
-   is spent on what a capture can't show (the maintainer, #993). Prose
-   says what the capture can't: that `all` allocates no TTY; that
-   `simple` hides the task container's own readiness milestones, and why;
-   that `db` takes longer because it seeds a million rows.
+   is spent on what a capture can't show. Prose says what the capture can't:
+   that `all` allocates no TTY; that `simple` hides the task container's own
+   readiness milestones, and why; that `db` takes longer because it seeds a
+   million rows.
 5. **One project per comparison.** Blocks meant to be compared (the four
    output styles; grouped vs quiet listings) come from the same project, so
    the reader compares styles rather than projects. Task listings can't all
@@ -99,28 +97,26 @@ The captured-output rules (settled on #158; the tooling landed in #161):
    `{{#include}}`d step by step by anchor, so its transcripts are captures
    and the `worked-examples` job proves the tutorial still runs.
 
-Captured so far (#161, then #166's sweep): `simple`/`quiet`/`all` on `docs/output-styles.md`
-(`fancy` is the recording, per rule 2; each
-style is one subsection — clarifying prose beside its capture, not a
-description of every style followed by a gallery of them), Getting Started's first run, `docs/ratect-cli.md`'s
+Captured so far: `simple`/`quiet`/`all` on `docs/output-styles.md` (`fancy`
+is the recording, per rule 2; each style is one subsection — clarifying
+prose beside its capture, not a description of every style followed by a
+gallery of them), Getting Started's first run, `docs/ratect-cli.md`'s
 `caches`/`includes`/`resources`/`doctor` blocks,
 `docs/migrating-batect-project.md`'s `config convert`, and
 `docs/ratect-cli.md`'s `config convert --stdout` with something to check
-(#578, from `ratect/tests/fixtures/convert`), and
-`docs/ratect-config-reference.md`'s `ratect_version` refusal (#623, from
+(from `ratect/tests/fixtures/convert`), and
+`docs/ratect-config-reference.md`'s `ratect_version` refusal (from
 `ratect/tests/fixtures/written-for`), and `docs/file-ownership.md`'s runs of
-`examples/identity` on a `desktop` and a `rootful Linux` daemon (#816), whose
-captures also show a host `ls` of what the tasks wrote. Task listings are the
-plain `<!-- verify: -->` form instead — the binary prints them uncoloured, so
-a capture would add nothing the marker's re-run doesn't already prove.
+`examples/identity` on a `desktop` and a `rootful Linux` daemon, whose
+captures also show a host `ls` of what the tasks wrote. Task listings are
+the plain `<!-- verify: -->` form instead — the binary prints them
+uncoloured, so a capture would add nothing the marker's re-run doesn't
+already prove.
 
 ## Ownership
 
-Which page owns a fact, and which format and binary a page speaks in.
-Six rules, each with its purpose and the page that already models
-it; the evidence for each — the pages found breaking it — is in the
-[second-pass audit on #158](https://github.com/or1can/ratect/issues/158#issuecomment-5784985911),
-not restated here:
+Which page owns a fact, and which format and binary a page speaks in. Six
+rules, each with its purpose and the page that already models it:
 
 1. **Docs mirror the code split.** A per-binary reference documents that
    binary's interface only. Behaviour both binaries share is written once,
@@ -128,12 +124,11 @@ not restated here:
    shared flag is one line plus a link. The same holds for the two config
    references: a section with no config field of its own is a concept, not
    a reference entry. Purpose: `ratect-core` is shared and the binaries are
-   thin ([decisions/0001](../decisions/0001-two-binaries.md)), and a
-   paraphrase on the second page drifts from the first. Model: the
-   "Semantics" column of
-   [`docs/ratect-config-reference.md`'s field reference](../docs/ratect-config-reference.md#field-reference)
-   is a link, with at most a native-only qualifier beside it, never a
-   paraphrase of the linked section.
+   thin, and a paraphrase on the second page drifts from the first. Model:
+   the "Semantics" column of [`docs/ratect-config-reference.md`'s field
+   reference](../docs/ratect-config-reference.md#field-reference) is a link,
+   with at most a native-only qualifier beside it, never a paraphrase of the
+   linked section.
 2. **Concept pages are format-neutral.** Native spelling first, the
    `batect.yml` spelling only where the syntax differs, and `ratect run` as
    the command. Purpose: Getting Started is native-first, so a concept page
@@ -150,9 +145,9 @@ not restated here:
 4. **A user page links out of `docs/` for reasoning, never for the fact.**
    An ADR link for the why is fine; a `ROADMAP.md`/`RELEASES.md` link for
    what the tool is, is not. Purpose: `docs/` is self-contained, and
-   `ROADMAP.md` is freely rewritten (`AGENTS.md`'s guideline 9), so an
-   anchor into it can vanish from under a user page. Model: the
-   `decisions/` links already in `docs/` — `docs/installation.md`'s to
+   `ROADMAP.md` is freely rewritten, so an anchor into it can vanish from
+   under a user page. Model: the `decisions/` links already in `docs/` —
+   `docs/installation.md`'s to
    [0010](../decisions/0010-release-binary-distribution.md),
    `docs/includes.md`'s to
    [0004](../decisions/0004-git-include-host-path-trust.md) — each a why
@@ -175,11 +170,10 @@ not restated here:
    first clause; for the second, `docs/using-ratect-with.md`'s, which ends
    New to Ratect by handing to Using Ratect.
 
-A new page also goes in `README.md`'s Documentation list, so a reader of
-the README finds every page the site has (the maintainer, #993). The list
-mirrors `docs/SUMMARY.md` group for group and page for page —
-`tools/check-readme-docs-list.py` (run by CI's Tools Tests job) fails with a
-diff on any drift between the two.
+A new page also goes in `README.md`'s Documentation list, so a reader of the
+README finds every page the site has. The list mirrors `docs/SUMMARY.md`
+group for group and page for page — `tools/check-readme-docs-list.py` (run
+by CI's Tools Tests job) fails with a diff on any drift between the two.
 
 ## Around `docs/`
 
@@ -193,7 +187,7 @@ have been one word covering two concepts (a *grant* is written on an include
 entry, an *effective boundary* is what a file ends up with; `ConfigFormat` is a
 *project's* dialect, not a *file's* syntax). Add a term when settling one
 resolves an ambiguity, not to catalogue vocabulary that was never in doubt,
-so one concept keeps one name, and one name one concept (the maintainer, #993).
+so one concept keeps one name, and one name one concept.
 
 So: glossary at the root, cross-cutting rationale in `decisions/`, user-facing
 behaviour in `docs/`, contributor process in `AGENTS.md`. `decisions/` deliberately is
