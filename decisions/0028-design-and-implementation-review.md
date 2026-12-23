@@ -33,7 +33,9 @@ amended on 2026-12-08): the Context, Decision 1's table, and the "tools
 land one sub-issue at a time" consequence. Amended by
 [#973](https://github.com/or1can/ratect/issues/973), which gives each
 tool a way to make a design smaller, not only bigger (#924's D14, D15,
-D16, D22 and D27 amended): Decision 1 and Decision 3.
+D16, D22 and D27 amended): Decision 1 and Decision 3. Amended by
+[#969](https://github.com/or1can/ratect/issues/969): Decision 3, which
+no longer names where an author's habits live (#969's D4).
 
 ## Context
 
@@ -152,8 +154,7 @@ design gap.
 The classification's working definitions, the dispute rule and the checks
 a reviewer applies are written once, in [`agents/review-brief.md`](../agents/review-brief.md),
 which both tools brief their reviewers with. The habits an author follows
-while writing a fix are not in it: a reviewer can't act on them, so they
-stay in `ready`'s skill.
+while writing a fix stay out of it, since a reviewer can't act on them.
 
 ### 4. The bootstrap rule
 

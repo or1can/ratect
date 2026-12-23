@@ -7,9 +7,7 @@ with this file, and `ready` briefs both its reviews with it. There is one
 file so that the wording exists once, and the tools can't drift apart on it.
 
 This file holds only what a reviewer can act on while reading, so no detail
-it can't act on anchors the reviewer. The habits an author follows while
-writing a fix stay with the author, in `.claude/skills/ready/SKILL.md`'s
-"Author habits".
+it can't act on anchors the reviewer.
 
 ## Classing what a reviewer raises
 

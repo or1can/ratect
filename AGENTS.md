@@ -302,6 +302,10 @@ re-read and re-run, not remembered; it is also how you reload both. "The code"
 includes whatever the prose *names*: a sentence about something is written with
 that thing open.
 
+When a finding refutes prose, a review's or a claims check's, claim less
+before rewording it: point at the thing, or say only what is false, since
+each rewording is a new set of claims to refute.
+
 Red is omitted only where the change alters no behaviour; say so out loud when
 it is.
 

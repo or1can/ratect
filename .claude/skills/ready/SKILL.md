@@ -456,9 +456,6 @@ the checks a reviewer applies.
   is wrong" — it measures churn, so a true claim about a hot file looks
   suspicious. Don't record its candidate count anywhere: the number rises
   when code moves and falls when a doc is fixed, so it measures neither.
-- **When a finding refutes prose that summarises a mechanism, claim less
-  before rewording it**: point at the thing, or say only what is false. Each
-  rewording is a new set of claims to refute.
 - **Verify a claim before writing it, not after a reviewer questions it**,
   so a reviewer's time goes on what the author couldn't check — the
   review-time half of the change loop's write-prose step.
