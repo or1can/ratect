@@ -55,13 +55,28 @@ at step 1.
    *Done when* the script has printed B..HEAD and the branch, and you
    have noted both; or the call has ended blocked.
 
-2. **Read the record.** For a change with an issue, run
-   `uv run tools/design-record.py get <number>`, and `get` again for each
-   issue its `pointers` name: a mechanism's decisions live only in the
-   record a pointer names. Read, too, any other record one of them names
-   as settling part of the change, such as one linked by URL. Find the
-   acceptance criteria: the agent brief's, or the issue body's own section
-   where no brief was posted. A change with no issue is reviewed against an
+2. **Read the record.** For a change with an issue, run `uv run
+   tools/design-record.py get <number>`, and `get` again for each issue its
+   `pointers` name: a mechanism's decisions live only in the record a
+   pointer names. Read, too, any other record one of them names as settling
+   part of the change, such as one linked by URL. Find the acceptance
+   criteria: the current agent brief's, or the issue body's own section
+   where no brief was posted (`agents/issue-tracker.md`, "Which brief
+   counts", says which comment is a brief, which brief is current, and how
+   to read each comment's URL and date), so the change is reviewed against
+   the criteria triage last meant to stand. Two or more current briefs end
+   the call blocked, naming each of them, since picking one decides which
+   criteria stand, which is triage's, with the maintainer. Unless this
+   session shows `check-design` ran on the ticket after the current brief
+   was posted, run that doc's replacement check over every brief the current
+   one replaces, directly or through another, since `check-design` checked
+   only the briefs it saw. A criterion it finds dropped is reported, naming
+   the criterion and the brief it came from, with `needs-triage`
+   recommended, so no criterion is lost between briefs without anyone
+   choosing to drop it. A comment this call posts holds no
+   heading line whose text starts `Agent Brief`, at any level or case,
+   outside a code fence, since the comment would be taken for a brief and
+   become the current one. A change with no issue is reviewed against an
    empty record, and has no criteria, so it is still reviewed before it
    ships, and one that turns out to need a design gets a ticket at [the
    design stop](#the-design-stop). If `get` exits 1, the issue holds more
@@ -69,8 +84,9 @@ at step 1.
    `ready`; if it exits 2, the record couldn't be read. Either way the call
    ends blocked, since a review with no record to read isn't one against the
    record.
-   *Done when* you hold every record that governs the change, or know it
-   has none, and its acceptance criteria, if any.
+   *Done when* you hold every record that governs the change, or
+   know it has none, and its acceptance criteria, if any, with the
+   replacement check run where it is due.
 
 3. **Bug review, then its fix loop.** Invoke the built-in `code-review` at
    `high --max-findings all` over B..HEAD, as [Ranges](#ranges) says.
@@ -202,7 +218,10 @@ at step 1.
 
 7. **Report**:
    - whether the call ended done or blocked, and if blocked, the design
-     flaw, the record `get` couldn't give, or the failing check;
+     flaw, the record `get` couldn't give, the current briefs step 2 found,
+     or the failing check;
+   - each criterion step 2's replacement check found dropped, with
+     `needs-triage` recommended;
    - the branch and its tip, B, and the range each review read, with the
      last file and hunk it reported; and, for a change with no issue,
      that the Spec sub-agent skipped;

@@ -38,14 +38,25 @@ where nothing asked gets answered.
 
 ## Steps
 
-1. **Read the record and the brief.** Run
-   `uv run tools/design-record.py get <number>`, and `get` again for each
-   issue its `pointers` name, and for any other record one of them names
-   as settling part of the ticket, such as one linked by URL: a
-   mechanism's decisions live only in the record that owns it. Read the
-   ticket with `gh issue view <number> --comments`, and find its
-   acceptance criteria: the agent brief's, or the issue body's own
-   section where no brief was posted.
+1. **Read the record and the brief.** Run `uv run tools/design-record.py get
+   <number>`, and `get` again for each issue its `pointers` name, and for
+   any other record one of them names as settling part of the ticket, such
+   as one linked by URL: a mechanism's decisions live only in the record
+   that owns it. Read the ticket with `gh issue view <number> --comments`,
+   and find its acceptance criteria: the current agent brief's, or the issue
+   body's own section where no brief was posted (`agents/issue-tracker.md`,
+   "Which brief counts", says which comment is a brief, which brief is
+   current, and how to read each comment's URL and date), so the check reads
+   the criteria triage last meant to stand. Two or more current briefs end
+   the check: skip to step 5 with a doubt recommending `needs-triage` that
+   names each of them, since picking one decides which criteria stand, which
+   is triage's, with the maintainer.
+
+   Then run that doc's replacement check over every brief the current one
+   replaces, directly or through another. A criterion it finds dropped is a
+   doubt recommending `needs-triage`, naming the criterion and the brief it
+   came from, so no criterion is lost between briefs without anyone
+   choosing to drop it.
 
    Take as the **window's start** the earliest creation date of the
    issues whose records you read (`gh issue view <n> --json createdAt`).
@@ -72,7 +83,8 @@ where nothing asked gets answered.
    implementation goes ahead.
 
    *Done when* you hold every record that governs the ticket, the
-   window's start, and the acceptance criteria.
+   window's start, the acceptance criteria, and the replacement check's
+   result.
 
 2. **Already done?** Search the tracker for siblings closed since the
    window's start, once for the ticket's own number, once for each issue
@@ -158,14 +170,15 @@ where nothing asked gets answered.
    - **Holds**: nothing doubted and the change not already delivered.
      The issue keeps its label, and implementation starts.
    - **Doubt**: recommend `needs-triage`, naming each doubted decision and
-     why, or the record step 1 couldn't check, or the criterion or
-     reproduction step 3 found no longer holding, so that triage runs
-     `settle-design` again on it, or writes a new brief. Implementation
-     doesn't start.
+     why, or the record step 1 couldn't check, the current briefs or the
+     dropped criterion it found, or the criterion or reproduction step 3
+     found no longer holding, so that triage runs `settle-design` again on
+     it, or writes a new brief. Implementation doesn't start.
    - **Already done**: recommend `wontfix` (already implemented), naming
      the issue that delivered it. Implementation doesn't start.
 
-   Report the result, and whichever of these ran: each search from step 2,
+   Report the result, and whichever of these ran: the replacement check
+   from step 1, each search from step 2,
    the premise checks from step 3, and each gap or doubt from step 4, with
    its record. For a doubt or "already done", with the maintainer present,
    they apply the label, since it decides what happens next, a fresh
@@ -178,7 +191,9 @@ where nothing asked gets answered.
    `## settle-design record` in the comment outside a code fence: `get`
    would take the comment for a record, and from then on refuse the issue's
    record or, where it is the body's or there is none, read the comment in
-   its place.
+   its place. Nor put a heading line whose text starts `Agent Brief`, at
+   any level or case, outside a code fence: the comment would be taken for
+   a brief, and become the current one.
 
    *Done when* the result is reported, and posted where the maintainer is
    absent.

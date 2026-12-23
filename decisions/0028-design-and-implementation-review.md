@@ -37,7 +37,11 @@ D16, D22 and D27 amended): Decision 1 and Decision 3. Amended by
 [#969](https://github.com/or1can/ratect/issues/969): Decision 1, under
 which a cluster can be on one subject of prose as well as on a mechanism
 (#924's D15 amended), and Decision 3, which no longer names where an
-author's habits live (#969's D4).
+author's habits live (#969's D4). Amended by
+[#1002](https://github.com/or1can/ratect/issues/1002): Decision 1, under
+which `settle-design` reads every current brief on a re-run, and Decision
+2, which says which agent brief counts when a ticket carries several
+(#924's D9 amended).
 
 ## Context
 
@@ -79,28 +83,26 @@ argument.
 | **`ready`** | before push, and before reporting work done or opening its PR ([AGENTS.md](../AGENTS.md) guideline 15) | Is the implementation good, does it meet the record, the spec and this repo's standards, and does it have bugs? | change a recorded decision |
 
 `settle-design` reads the ticket, what triage has established so far (or
-its brief, on a re-run after one is posted), the ADRs they cite, its
-siblings' records and the `//!` doc of each module that owns a mechanism,
-and, for a ticket that changes a mechanism, frames the problem apart from
-any solution the ticket proposes. Before its first pass, it puts the
-simplest design that works for each open mechanism to the maintainer as a
-decision, beside each mechanism's deletion test and seam check, which
-cover its premises too, constraints taken from outside the ticket
-included. It
-runs at most two break-the-design passes, each a `code-review` at `high
---max-findings all` over the whole current design, briefed with the
-record's decisions and rejected alternatives and with no earlier
-findings; after each, before revising, it asks whether the findings, or
-a premise, point at a simpler design. `check-design` reads the
-record, the current code of the modules it names, and any issue closed
-since it was written that touches its mechanisms, and asks too whether
-the reason each alternative was rejected still holds. `ready` briefs
-every pass with the record, and its two-axis review's Spec axis reads the
-record and the acceptance criteria, not the issue body. Before settling
-a finding by adding, `ready` asks whether removing or reducing what it is
-about would answer it, and asks the same of a cluster: a mechanism, or
-one subject of prose the change touches or makes false, drawing findings
-in two or more passes of one call.
+every current brief, on a re-run after one is posted), the ADRs they cite,
+its siblings' records and the `//!` doc of each module that owns a
+mechanism, and, for a ticket that changes a mechanism, frames the problem
+apart from any solution the ticket proposes. Before its first pass, it puts
+the simplest design that works for each open mechanism to the maintainer as
+a decision, beside each mechanism's deletion test and seam check, which
+cover its premises too, constraints taken from outside the ticket included.
+It runs at most two break-the-design passes, each a `code-review` at `high
+--max-findings all` over the whole current design, briefed with the record's
+decisions and rejected alternatives and with no earlier findings; after
+each, before revising, it asks whether the findings, or a premise, point at
+a simpler design. `check-design` reads the record, the current code of the
+modules it names, and any issue closed since it was written that touches its
+mechanisms, and asks too whether the reason each alternative was rejected
+still holds. `ready` briefs every pass with the record, and its two-axis
+review's Spec axis reads the record and the acceptance criteria, not the
+issue body. Before settling a finding by adding, `ready` asks whether
+removing or reducing what it is about would answer it, and asks the same of
+a cluster: a mechanism, or one subject of prose the change touches or makes
+false, drawing findings in two or more passes of one call.
 
 ### 2. The design record is the seam between them
 
@@ -119,11 +121,19 @@ The record outranks the agent brief, acceptance criteria included. The
 record, so it takes the criteria from the record, citing its decision ids,
 and restates no decision; `check-design` checks they still agree, and a
 disagreement `ready` finds is a design flaw, not a choice for `ready` to
-make by picking a side. The skills this repo can't edit learn this from
+make by picking a side. A ticket can carry several briefs, since a re-run of
+`settle-design` leads to a new one, which names each brief it replaces and
+lists the criteria it drops. Every reader works from the current brief, the
+one no later brief replaces, and two or more current briefs stop every
+reader, `check-design`, `ready` and the skills that build or review to a
+brief, until triage posts one replacing them all. `check-design`, and
+`ready` unless its session shows `check-design` ran after the current brief
+was posted, check that each criterion of a replaced brief is carried over or
+listed as dropped. The skills this repo can't edit learn this from
 [`agents/issue-tracker.md`](../agents/issue-tracker.md), the tracker doc
-they consult for fetching and writing tickets, which also says what to
-hand their subagents, who don't read it. The record's format, write rules
-and tooling are #926's.
+they consult for fetching and writing tickets, which also says what to hand
+their subagents, who don't read it. The record's format, write rules and
+tooling are #926's.
 
 ### 3. One classification, shared by `settle-design` and `ready`
 
