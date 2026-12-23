@@ -126,7 +126,8 @@ at step 1.
    reduction would answer it, and why). Tell it to hunt its range as before,
    not only the ledger's items; not to re-report a rejected finding or a
    dispute without new evidence, so a pass doesn't spend the loop on
-   findings already settled; and to tag a finding that recurs on a mechanism
+   findings already settled; and to tag a finding that recurs on a
+   mechanism, or one subject of prose the change touches or makes false,
    in the ledger, so a recurrence is checked against the record as a
    candidate design flaw. So a pass neither repeats settled findings nor
    only re-checks them.
@@ -362,15 +363,16 @@ Where one would, route it by what it removes:
   confirmed as a design flaw, citing what it removes, and goes to the design
   stop.
 
-**A cluster gets the question too.** A mechanism that draws findings in
-two or more passes of one call, the two-axis review included, gets the
-routing question as a cluster before that pass's findings are routed,
+**A cluster gets the question too.** A mechanism, or one subject of prose
+the change touches or makes false, that draws findings in two or more
+passes of one call, the two-axis review included, gets the routing
+question as a cluster before that pass's findings are routed,
 and again at each later pass that adds to it, so the signal that review is
 pushing to fix a wrong design isn't lost. The report gives each answer.
 
 **A recurring finding is a candidate design flaw, not a design stop.** A
-finding the reviewer tags as recurring on a mechanism in the ledger, or one
-you see repeat what an earlier round fixed, is checked against the record:
+finding the reviewer tags as recurring in the ledger, or one you see
+repeat what an earlier round fixed, is checked against the record:
 one that argues against a decision is a dispute; one that shows the record
 wrong is a design flaw; one that shows it silent is a design gap; and one
 the record already answers, which the code doesn't yet meet, is a bug. So a
@@ -456,9 +458,6 @@ the checks a reviewer applies.
   is wrong" — it measures churn, so a true claim about a hot file looks
   suspicious. Don't record its candidate count anywhere: the number rises
   when code moves and falls when a doc is fixed, so it measures neither.
-- **When a finding refutes prose that summarises a mechanism, claim less
-  before rewording it**: point at the thing, or say only what is false. Each
-  rewording is a new set of claims to refute.
 - **Verify a claim before writing it, not after a reviewer questions it**,
   so a reviewer's time goes on what the author couldn't check — the
   review-time half of the change loop's write-prose step.
