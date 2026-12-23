@@ -13,11 +13,10 @@ file = ".claude/skills/check-design/SKILL.md"
 mode = "stale-claims"
 unit = "b7595e2a863957fc"
 copies = 1
-note = "Read the steps naming issue-tracker.md: a criterion against a decision is a design flaw, and the record outranks the brief; true. \"A doubt on that decision\" is check-design's own class (design-record.py's append doubt), not issue-tracker.md's. Rest not checked. Re-read after issue-tracker.md's Writing a brief bullet gained a citation: none changes what the section claims of it."
+note = "Read steps 1-5 in full against agents/issue-tracker.md as staged: its pointers to Which brief counts (which comment is a brief, current brief, reading URLs and dates, the replacement check) name what that section holds."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { "agents/issue-tracker.md" = "d31b63b324e8dd9c", "tools/design-record.py" = "9690d648e24bcb40" }
+subjects = { "agents/issue-tracker.md" = "964a038473fed889", "tools/design-record.py" = "9690d648e24bcb40" }
 
 [[mark]]
 file = ".claude/skills/ready/SKILL.md"
@@ -105,11 +104,10 @@ file = ".claude/skills/ready/SKILL.md"
 mode = "stale-claims"
 unit = "b7595e2a863957fc"
 copies = 1
-note = "Read only three citations in Steps. Step 3 briefs each bug pass with agents/review-brief.md and its four classes, and says agents/probing.md says how to probe each daemon class, which it does (rootful, rootless and userns-remap sections). Step 4 cites agents/issue-tracker.md's \"Reading a ticket\" for the record outranking the brief and a disagreement being reported, not resolved, which it says. probing.md and issue-tracker.md last changed before this branch, in 3c084c9a, which only drops origin references and rewraps. The rest of Steps wasn't re-read."
+note = "Read steps 1-7 in full against agents/issue-tracker.md as staged: step 2's pointers to Which brief counts and its replacement check, and step 4's \"Reading a ticket\" reference, name what that doc holds."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { "agents/issue-tracker.md" = "b1a4f9a37976ba41", "agents/probing.md" = "919d968405f50678", "agents/review-brief.md" = "791d58456bba2044", "tools/check-windows-build.py" = "f595fdaa44a0a1d8", "tools/design-record.py" = "9690d648e24bcb40", "tools/review-range.py" = "da80cc285e86e6c5" }
+subjects = { "agents/issue-tracker.md" = "964a038473fed889", "agents/probing.md" = "919d968405f50678", "agents/review-brief.md" = "791d58456bba2044", "tools/check-windows-build.py" = "f595fdaa44a0a1d8", "tools/design-record.py" = "9690d648e24bcb40", "tools/review-range.py" = "da80cc285e86e6c5" }
 
 [[mark]]
 file = ".claude/skills/ready/SKILL.md"
@@ -147,11 +145,11 @@ file = ".claude/skills/settle-design/SKILL.md"
 mode = "stale-claims"
 unit = "b7595e2a863957fc"
 copies = 1
-note = "Read only three citations in Steps. agents/review-brief.md is the pass's brief, which is still true. The reviewer classes a finding as a design gap, a design flaw or a dispute \"as the brief defines them\", and review-brief.md's \"Classing what a reviewer raises\" still defines all three. agents/issue-tracker.md says a brief cites the record's decision ids rather than restating them, which it still says; that file last changed before this branch, in 3c084c9a, which only drops origin references and rewraps. The rest of Steps wasn't re-read."
+note = "Re-read after ready's bounded-pass fix (the two-current-briefs stop names its readers; settle-design and triage read every current brief and go on, per #924's D9): steps 1 and 4 read in full against agents/issue-tracker.md's Which brief counts: every-current-brief reading and the whole-brief request hold. Not read in full: steps 2 and 3."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { "CHANGELOG.md" = "93e6dfcbd1060b7654fc46845619b7260d4ee01f", "agents/issue-tracker.md" = "b1a4f9a37976ba41", "agents/review-brief.md" = "791d58456bba2044", "tools/design-record.py" = "9690d648e24bcb40" }
+subjects = { "CHANGELOG.md" = "93e6dfcbd1060b7654fc46845619b7260d4ee01f", "agents/issue-tracker.md" = "964a038473fed889", "agents/review-brief.md" = "791d58456bba2044", "tools/design-record.py" = "9690d648e24bcb40" }
 
 [[mark]]
 file = ".github/workflows/ci.yml"
@@ -1401,11 +1399,10 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "086809ea8332eda3"
 copies = 1
-note = "Read only the section's two citations. decisions/0028 is cited for why there are three tools and what each must not do; its Decision 1 table still gives each tool's job and what it does not do, and this branch changes only Decision 1's cluster sentence, Decision 3's sentence on habits and the status line. agents/review-brief.md is still what settle-design and ready brief their reviewers with. The rest of the section wasn't re-read."
+note = "Re-read after ready's bounded-pass fix (the two-current-briefs stop names its readers; settle-design and triage read every current brief and go on, per #924's D9): three tools around one record, each one's job and its does-not, review-brief.md briefing and the reminder hook hold against ADR 0028, the skills and .claude/hooks/design-review-reminder.py."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { ".claude/hooks/design-review-reminder.py" = "199b4631ee19a7b7", "agents/review-brief.md" = "791d58456bba2044", "decisions/0028-design-and-implementation-review.md" = "b71172461055dd92" }
+subjects = { ".claude/hooks/design-review-reminder.py" = "199b4631ee19a7b7", "agents/review-brief.md" = "791d58456bba2044", "decisions/0028-design-and-implementation-review.md" = "751c2f7a9dddd501" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -1525,10 +1522,10 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "cdb56ba0afdce587"
 copies = 1
-note = "Read the Issue tracker section and agents/issue-tracker.md in full: GitHub Issues via gh on or1can/ratect holds (the doc infers the repo from the remote). Re-read after #998 against the agent docs it changed: this still holds."
+note = "Re-read after ready's bounded-pass fix (the two-current-briefs stop names its readers; settle-design and triage read every current brief and go on, per #924's D9): the section's two claims (GitHub Issues via gh on or1can/ratect; see agents/issue-tracker.md) still hold."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-subjects = { "agents/issue-tracker.md" = "b1a4f9a37976ba41" }
+subjects = { "agents/issue-tracker.md" = "964a038473fed889" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -3139,11 +3136,10 @@ file = "CONTEXT.md"
 mode = "stale-claims"
 unit = "8455c6b89596f6a9"
 copies = 1
-note = "Read after this branch's edits to ADR 0028 (Decision 1's cluster sentence, Decision 3's sentence on habits, the status line): checked only that the \"Design review\" glossary defines no term they change (it defines no cluster, and names no home for author habits). The terms weren't re-read against the rest of decisions/0028."
+note = "Re-read after ready's bounded-pass fix (the two-current-briefs stop names its readers; settle-design and triage read every current brief and go on, per #924's D9): the section's definitions hold against ADR 0028, design-record.py, review-brief.md and the three skills; this change adds no term there."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { "decisions/0028-design-and-implementation-review.md" = "b71172461055dd92" }
+subjects = { "decisions/0028-design-and-implementation-review.md" = "751c2f7a9dddd501" }
 
 [[mark]]
 file = "CONTEXT.md"
@@ -4509,10 +4505,60 @@ subjects = {}
 
 [[mark]]
 file = "agents/issue-tracker.md"
+mode = "claim-words-about-elsewhere"
+unit = "389fae1484f02e95"
+copies = 1
+note = "Read against check-design step 1/5 and ready step 2 as staged: both report a dropped criterion and recommend needs-triage."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "claim-words-counts"
+unit = "2e6a21ad06a5bb78"
+copies = 1
+note = "Read against #924's D9 as #1002 amended it: picking one decides which criteria stand, triage's with the maintainer; triage resolves with a brief replacing all."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "claim-words-counts"
+unit = "5db679e08462aac9"
+copies = 1
+note = "Read against #924's D9: every brief the current one replaces, directly or through another."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
 mode = "claim-words-counts"
 unit = "675cbc2c2e8b89a2"
 copies = 1
 note = "Read against the same file's frontier query, which drops any child with an assignee, so the claim keeps a second session off the ticket; true. Re-read after #998 dropped a source reference beside it: the claim is unchanged."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "claim-words-counts"
+unit = "7f266f95c8c152d2"
+copies = 1
+note = "Read against #924's D9 as #1002 amended it, its Replacing and current-brief bullets, and this section's own bullets below: a new brief names what it replaces, leaving one current brief."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "claim-words-counts"
+unit = "84434ae4a917ab52"
+copies = 1
+note = "Read against #924's D9's two-or-more bullet."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 subjects = {}
@@ -4569,10 +4615,121 @@ subjects = {}
 [[mark]]
 file = "agents/issue-tracker.md"
 mode = "claim-words-totalising"
-unit = "a2c421b4bbd93a86"
+unit = "10a1ccb3394ae2cc"
 copies = 1
-note = "Read against #924's D6 and design-record.py's pointers(): a shared mechanism's decisions live only in its owning record, which `get N` returns."
+note = "Read against #924's D9 as #1002 amended it, its Replacing bullet and its rejected in-place edit (GitHub sends no notification for an edited comment; old text only in edit history)."
 by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "claim-words-totalising"
+unit = "28653b0eff24d314"
+copies = 1
+note = "Read against #924's D9: triage resolves it with a brief replacing all of them, and settle-design, re-run in that state, lists the changed decisions' criteria from each; D9's readers are tools 2 and 3, implement, implement-spec and code-review."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "claim-words-totalising"
+unit = "37ee2f63dd62c55b"
+copies = 1
+note = "Read against tools/design-record.py's TRUSTED = {OWNER, MEMBER, COLLABORATOR} (line 180) and #924's gap G29; gh issue view --comments shows no URL or date, and the gh api command was run on #1002 and printed url, created_at and author_association."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = { "tools/design-record.py" = "9690d648e24bcb40" }
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "claim-words-totalising"
+unit = "389fae1484f02e95"
+copies = 1
+note = "Read against #924's D9 as #1002 amended it, its replacement check: each criterion reappears or is listed under Out of scope in the chain, else reported with needs-triage recommended."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "claim-words-totalising"
+unit = "520c88a8974c09a5"
+copies = 1
+note = "Read against #924's D9 as #1002 amended it: the pass-on to sub-agents hands them the current brief's criteria and its URL, not the issue's other comments."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "claim-words-totalising"
+unit = "5433bab56ed39b75"
+copies = 1
+note = "Read against #924's D9 as #1002 amended it, its opening (a re-run of settle-design leads to a new brief; every reader must work from the same one) and #1002's Problem (what must hold)."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "claim-words-totalising"
+unit = "5db679e08462aac9"
+copies = 1
+note = "Read against #924's D9 replacement check and gap G30, and ready step 2 and ADR 0028 Decision 2 as staged, which state the same condition."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "claim-words-totalising"
+unit = "710237a36e001a4c"
+copies = 1
+note = "Read against #924's D9 as #1002 amended it (readers work from the current brief alone) and #924's D6 with design-record.py's pointers(): a shared mechanism's decisions live only in its owning record, which get N returns."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "claim-words-totalising"
+unit = "84434ae4a917ab52"
+copies = 1
+note = "Read against #924's D9: two or more current briefs stop every reader, as two design records do; this doc's two-records rule says stop, no reader picks one."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "claim-words-totalising"
+unit = "8bce6877b3a5c62c"
+copies = 1
+note = "Read against #924's D9 as #1002 amended it, its Replacing bullet: restates every criterion in force, lists each drop under Out of scope with why."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "claim-words-totalising"
+unit = "8ce389b9bef614f6"
+copies = 1
+note = "Read against #924's D9 rejected alternative (inferring a drop from the amendment log): lines dated by day only, a pointer record's changes in another issue's log, a maintainer-chosen drop leaves no amendment."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "claim-words-totalising"
+unit = "9a084a0a53c846ff"
+copies = 1
+note = "Read against #924's gap G28: a brief replaces only briefs on its own issue; readers of a ticket read that ticket's comments."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]
@@ -4596,6 +4753,86 @@ subjects = {}
 
 [[mark]]
 file = "agents/issue-tracker.md"
+mode = "claim-words-totalising"
+unit = "e273ed8e3a4d509b"
+copies = 1
+note = "Read against #924's D9 as #1002 amended it, its current-brief bullet: readers work from it alone; with no brief the issue body's section serves."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "claim-words-totalising"
+unit = "e296d2115b45a130"
+copies = 1
+note = "Read against #924's D9 as #1002 amended it, its definition of a brief and #1002's constraint that only a writer's comments count, since anyone can comment on a public issue."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "restatement-ngram"
+unit = "1e146744d783b253-034d86dd58018c9d"
+copies = 1
+note = "Intended: check-design now points here; this bullet is the replacement check's single statement."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "restatement-ngram"
+unit = "4b43d66c02dbd0c3-bb659cc87253ee5c"
+copies = 1
+note = "Intended: check-design's restated replacement check was cut to a pointer, so this bullet is the one place it is stated."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "restatement-ngram"
+unit = "a98f9b942c77f591-7340fc09e695d1d9"
+copies = 1
+note = "Intended: check-design's texts-only sentence was cut; this bullet states it once, with D9's reason."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "restatement-ngram"
+unit = "cfc34a6455402214-a131504f8909b5a1"
+copies = 1
+note = "The phrase is the pre-existing design-flaw rule in Reading a ticket (a brief criterion disagreeing with the record), which stands; the deleted copy was the two-current-briefs bullet's, reduced to D9's \"as two design records do\"."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "restatement-ngram"
+unit = "eb34d7c2579c02ad-5ccb9146c27f28c6"
+copies = 1
+note = "Intended: check-design now points here; this bullet is the replacement check's single statement."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
+mode = "restatement-ngram"
+unit = "f64bb5426578db75-5c51cfe5aa83db43"
+copies = 1
+note = "Intended: check-design now points here; this bullet is the replacement check's single statement."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "agents/issue-tracker.md"
 mode = "stale-claims"
 unit = "04214ab48a17be41"
 copies = 1
@@ -4609,11 +4846,10 @@ file = "agents/issue-tracker.md"
 mode = "stale-claims"
 unit = "f42eb9b2d18902b7"
 copies = 1
-note = "Read only the section's claims about decisions/0028 (the design record is written at the end of triage, and it outranks the brief). This branch's edits to Decisions 1 and 3 and the status line don't touch them. The rest of the section and of 0028 wasn't re-read."
+note = "Re-read after ready's bounded-pass fix (the two-current-briefs stop names its readers; settle-design and triage read every current brief and go on, per #924's D9): whole section read against #924's D9, D6 and gaps G28-G30, tools/design-record.py (TRUSTED, get's exit codes) and ADR 0028 Decisions 1-2: all hold."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { "decisions/0028-design-and-implementation-review.md" = "b71172461055dd92", "tools/design-record.py" = "9690d648e24bcb40" }
+subjects = { "decisions/0028-design-and-implementation-review.md" = "751c2f7a9dddd501", "tools/design-record.py" = "9690d648e24bcb40" }
 
 [[mark]]
 file = "agents/issue-tracker.md"
@@ -5472,11 +5708,11 @@ file = "agents/skill-evals.md"
 mode = "stale-claims"
 unit = "dc7d706ac5730ca3"
 copies = 1
-note = "Read only the skill_files example naming .claude/skills/ready/SKILL.md and agents/review-brief.md. Both paths exist, and this branch's edits don't touch what that example says. The rest wasn't re-read."
+note = "Re-read after ready's two-axis fixes to SKILL.md files, which touched no evals: case fields, path rules, SOURCES.md handling and claims.toml excludes hold against tools/skill-eval.py and claims.toml. Not checked: judgment-agent's third-party behaviour."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { ".claude/skills/ready/SKILL.md" = "9eb01646265f379e", "agents/review-brief.md" = "791d58456bba2044" }
+subjects = { ".claude/skills/ready/SKILL.md" = "602fa2028ec94269", "agents/review-brief.md" = "791d58456bba2044" }
 
 [[mark]]
 file = "decisions/0001-two-binaries.md"
@@ -6027,11 +6263,10 @@ file = "decisions/0007-where-agent-process-docs-live.md"
 mode = "stale-claims"
 unit = "86ae35d58a6aa3b5"
 copies = 1
-note = "Read the Decision section and the three named agents/ files in full: they exist as described (\"today\" lists the files at writing; agents/ now holds nine). The 0006 scope claim was not checked. Re-read after #998 against the agent docs it changed: this still holds."
+note = "Re-read after ready's bounded-pass fix (the two-current-briefs stop names its readers; settle-design and triage read every current brief and go on, per #924's D9): agents/ still holds issue-tracker.md, domain.md and triage-labels.md; docs/ and decisions/ scopes unchanged."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { "agents/domain.md" = "b0fbdeb5a05ff56f", "agents/issue-tracker.md" = "b1a4f9a37976ba41", "agents/triage-labels.md" = "81d360ef6e6f322a" }
+subjects = { "agents/domain.md" = "b0fbdeb5a05ff56f", "agents/issue-tracker.md" = "964a038473fed889", "agents/triage-labels.md" = "81d360ef6e6f322a" }
 
 [[mark]]
 file = "decisions/0007-where-agent-process-docs-live.md"
@@ -6047,22 +6282,22 @@ file = "decisions/0008-tracking-release-scope-with-github-issues.md"
 mode = "stale-claims"
 unit = "073c1634c496cdb6"
 copies = 1
-note = "Read the Status in full: the ratect#926 amendment (needs-triage) and \"the first bullet describes the convention as it stood\" hold against agents/issue-tracker.md. The past release and RELEASES.md claims were not checked. Re-read after #998 against the agent docs it changed: this still holds."
+note = "Re-read after ready's bounded-pass fix (the two-current-briefs stop names its readers; settle-design and triage read every current brief and go on, per #924's D9): the #926 amendment note and the append-only rule still hold. Not checked: the past claims about adoption, the 0.6.0 rewrite and every release since."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { "agents/issue-tracker.md" = "b1a4f9a37976ba41" }
+subjects = { "agents/issue-tracker.md" = "964a038473fed889" }
 
 [[mark]]
 file = "decisions/0008-tracking-release-scope-with-github-issues.md"
 mode = "stale-claims"
 unit = "86ae35d58a6aa3b5"
 copies = 1
-note = "Read the Decision section with agents/issue-tracker.md and guidelines 8, 9 and 14: bullets 2-5 hold; RELEASES.md and the GitHub Milestones not read. Bullet 1 is superseded, as the Status says (ratect#926): issue-tracker.md now labels a to-spec ticket needs-triage (3b50fdd3). Read against issue-tracker.md at 0008's writing (d8b38b56) and just before 3b50fdd3: it made issues and specs GitHub issues, but never named to-spec or ready-for-agent, so that label was to-spec's own default, not that doc's convention. Re-read after #998 against the agent docs it changed: this still holds."
+note = "Re-read after ready's bounded-pass fix (the two-current-briefs stop names its readers; settle-design and triage read every current brief and go on, per #924's D9): bullets 2-5 hold as read before; to-spec tickets still labelled needs-triage. Not checked: bullet 1, past per the Status."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { "CHANGELOG.md" = "93e6dfcbd1060b7654fc46845619b7260d4ee01f", "agents/issue-tracker.md" = "b1a4f9a37976ba41" }
+subjects = { "CHANGELOG.md" = "93e6dfcbd1060b7654fc46845619b7260d4ee01f", "agents/issue-tracker.md" = "964a038473fed889" }
 
 [[mark]]
 file = "decisions/0008-tracking-release-scope-with-github-issues.md"
@@ -14114,6 +14349,16 @@ subjects = {}
 [[mark]]
 file = "decisions/0028-design-and-implementation-review.md"
 mode = "claim-words-counts"
+unit = "5f05ccb07bd3592a"
+copies = 1
+note = "Read against #924's D9: two or more current briefs stop every reader until triage posts one replacing them all."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "decisions/0028-design-and-implementation-review.md"
+mode = "claim-words-counts"
 unit = "64a9790aebab2e1f"
 copies = 1
 note = "Read against #924's design record (D1, D5-D9, D13-D17, D19, D20, D23, accepted costs) and #911's figures (1 of 98, 9 or 10, 28 in 18, present flipped three times)."
@@ -14280,6 +14525,16 @@ subjects = {}
 [[mark]]
 file = "decisions/0028-design-and-implementation-review.md"
 mode = "claim-words-totalising"
+unit = "1815ebb6ef8cddc8"
+copies = 1
+note = "Read against this branch's diff of ADR 0028: Decision 1 now says settle-design reads every current brief on a re-run; Decision 2 summarises the amended D9."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "decisions/0028-design-and-implementation-review.md"
+mode = "claim-words-totalising"
 unit = "1c29e96cf8ebe08f"
 copies = 1
 note = "Read against #924's design record (D1, D5-D9, D13-D17, D19, D20, D23, accepted costs) and #911's figures (1 of 98, 9 or 10, 28 in 18, present flipped three times)."
@@ -14293,6 +14548,16 @@ unit = "2de55f4e8af5c1a7"
 copies = 1
 note = "Read against #924's design record (D1, D5-D9, D13-D17, D19, D20, D23, accepted costs) and #911's figures (1 of 98, 9 or 10, 28 in 18, present flipped three times)."
 by = "Claude Code agent, approved by Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "decisions/0028-design-and-implementation-review.md"
+mode = "claim-words-totalising"
+unit = "368e5b265344ded5"
+copies = 1
+note = "Read against settle-design step 1 as staged: on a re-run it reads every current brief."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]
@@ -14320,6 +14585,16 @@ unit = "57029988afdb290e"
 copies = 1
 note = "Read against #924's design record (D1, D5-D9, D13-D17, D19, D20, D23, accepted costs) and #911's figures (1 of 98, 9 or 10, 28 in 18, present flipped three times)."
 by = "Claude Code agent, approved by Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "decisions/0028-design-and-implementation-review.md"
+mode = "claim-words-totalising"
+unit = "5f05ccb07bd3592a"
+copies = 1
+note = "Read against #924's D9 current-brief and two-or-more bullets and agents/issue-tracker.md's Which brief counts as staged: same readers, same stop."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]
@@ -14467,11 +14742,10 @@ file = "decisions/0028-design-and-implementation-review.md"
 mode = "stale-claims"
 unit = "204787a676b2366f"
 copies = 1
-note = "Read Decision 2 and agents/issue-tracker.md in full: the record outranks the brief, the brief cites D-ids and restates none, and the tracker doc says what to pass to subagents, all hold. The #926 ownership and design-record.py's content list were not checked. Re-read after #998 against the agent docs it changed: this still holds."
+note = "Read Decision 2 in full against #924's D5-D9 and agents/issue-tracker.md as committed: record contents and writers, outranking, and the which-brief-counts summary hold, including ready's condition for the replacement check as #924's gap G30 states it (re-read after the fold)."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { "agents/issue-tracker.md" = "b1a4f9a37976ba41" }
+subjects = { "agents/issue-tracker.md" = "2ae4200e9b5bec13" }
 
 [[mark]]
 file = "decisions/0028-design-and-implementation-review.md"

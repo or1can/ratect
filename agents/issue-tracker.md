@@ -5,7 +5,7 @@ Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all o
 ## Conventions
 
 - **Create an issue**: `gh issue create --title "..." --body "..."`. Use a heredoc for multi-line bodies.
-- **Read an issue**: `gh issue view <number> --comments`, filtering comments by `jq` and also fetching labels, plus its design record with `uv run tools/design-record.py get <number>` (see "The design record and the agent brief"), since a ticket's decisions are in its record, wherever `get` finds it, not in its brief.
+- **Read an issue**: `gh issue view <number> --comments`, filtering comments by `jq` and also fetching labels, plus its design record with `uv run tools/design-record.py get <number>` (see "The design record and the agent brief"), since a ticket's decisions are in its record, wherever `get` finds it, not in its brief. To find its briefs, read its comments as "Which brief counts" says, since this command prints no comment's URL or date.
 - **List issues**: `gh issue list --state open --json number,title,body,labels,comments --jq '[.[] | {number, title, body, labels: [.labels[].name], comments: [.comments[].body]}]'` with appropriate `--label` and `--state` filters.
 - **Comment on an issue**: `gh issue comment <number> --body "..."`
 - **Apply / remove labels**: `gh issue edit <number> --add-label "..."` / `--remove-label "..."`
@@ -43,7 +43,9 @@ Create a GitHub issue.
 ## When a skill says "fetch the relevant ticket"
 
 Run `gh issue view <number> --comments`, and read its design record with
-`uv run tools/design-record.py get <number>` (below).
+`uv run tools/design-record.py get <number>` (below), and its briefs as
+"Which brief counts", below, says, since that command prints no comment's
+URL or date, which telling the current brief needs.
 
 ## The design record and the agent brief
 
@@ -62,23 +64,25 @@ merging them is `settle-design`'s, with the maintainer confirming, and no
 reader picks one, since picking one decides between the records' choices,
 which is `settle-design`'s job, not a reader's.
 
-- **Reading a ticket** (`implement`, `implement-spec`, `code-review`):
-  read the brief and the record together, and for each pointer `get`
-  returns ("governed by #N"), read that issue's record with `get N` too: a
-  mechanism's decisions live only in the record it points to. A brief
-  criterion that disagrees with a record decision is a design flaw: raise
-  it with the maintainer before building to either one; with the
-  maintainer absent, stop and post it on the issue. So nothing is built to a
-  side the maintainer hasn't chosen. These skills don't pass this doc to
-  their subagents, so pass it on yourself, rule and record together:
+- **Reading a ticket** (`implement`, `implement-spec`, `code-review`): read
+  the current brief ("Which brief counts", below) and the record together,
+  and for each pointer `get` returns ("governed by #N"), read that issue's
+  record with `get N` too: a mechanism's decisions live only in the record
+  it points to. A brief criterion that disagrees with a record decision is a
+  design flaw: raise it with the maintainer before building to either one;
+  with the maintainer absent, stop and post it on the issue. So nothing is
+  built to a side the maintainer hasn't chosen. These skills don't pass this
+  doc to their subagents, so pass it on yourself, rule and record together:
   `code-review` puts the records into its Spec sub-agent's prompt beside the
   acceptance criteria, as the spec it checks against, and `implement-spec`
-  lists them among its implementers' context pointers; each is told that the
-  record outranks the brief, and that a disagreement between them is
-  reported, not resolved. A brief's D-id citations need no refreshing when a
-  decision is amended later: a reader reads the decision's current text, and
-  an amendment that leaves a criterion disagreeing with it is that same
-  design flaw.
+  lists them among its implementers' context pointers. Of the briefs, each
+  is handed the current brief's criteria and its URL only, not the issue's
+  other comments, so no sub-agent builds to a replaced brief. Each is told
+  that the record outranks the brief, and that a disagreement between them
+  is reported, not resolved. A brief's D-id citations need no refreshing
+  when a decision is amended later: a reader reads the decision's current
+  text, and an amendment that leaves a criterion disagreeing with it is that
+  same design flaw.
 - **Writing a brief** (`triage`): take its acceptance criteria from the
   record, citing the decision ids (D1, D2…) each one rests on, and don't
   restate the decisions themselves, so the record holds every decision and
@@ -88,7 +92,9 @@ which is `settle-design`'s job, not a reader's.
   read. A quick state override to `ready-for-agent` still runs
   `settle-design` first (AGENTS.md, "Settling design"), so there is a record
   to cite. Checking that a brief written before its record still agrees with
-  it is `check-design`'s, before implementation starts.
+  it is `check-design`'s, before implementation starts. A brief posted on a
+  ticket that already carries one replaces it as "Which brief counts", below,
+  says, so readers have one current brief.
 - **Resuming triage**: read the record too; a decision in it is settled.
   Don't ask it again, so a settled decision isn't re-litigated; a reason to
   reopen one goes to the maintainer as "reopen Dn?".
@@ -100,6 +106,65 @@ which is `settle-design`'s job, not a reader's.
   parent's record already governs every mechanism the ticket changes, the
   record it writes is a short "governed by #N's design record" one, plus its
   Problem where the run made a decision.
+
+### Which brief counts
+
+A re-run of `settle-design` leads to a new brief, so a ticket can carry
+several, and every reader works from the same one, so that no criterion
+from a replaced brief is built, and none raises a spurious design stop
+([#924's D9](https://github.com/or1can/ratect/issues/924#issuecomment-6954635807)).
+
+- **A brief** is a comment, from someone who can write to the repository,
+  holding a Markdown heading line outside a code fence, at any level and in
+  any case, whose text starts `Agent Brief`. Only a writer's comment
+  counts, since anyone can comment on a public issue. Any level and any
+  case count, so a brief in a variant form, such as `## Agent Brief
+  (consolidated)` or the `ready-for-human` brief, isn't silently left out
+  while the brief it meant to replace stays current. Since any such comment
+  from a writer is a brief, no tool posts a heading line like that outside
+  a code fence except in a brief itself. A writer is an author association
+  of `OWNER`, `MEMBER` or `COLLABORATOR`, the set `design-record.py`
+  trusts, so every reader counts the same comments. `gh issue view
+  --comments` prints no comment's URL or date, so read the briefs with
+  `gh api --paginate 'repos/{owner}/{repo}/issues/<number>/comments' --jq
+  '.[] | {url: .html_url, created_at, author_association, body}'`: a replace
+  line is matched to a brief by its URL, and a later brief is one with a
+  later `created_at`.
+- **Replacing.** A new brief names each brief it replaces, in a line saying
+  so and linking it ("This replaces <link>"), written when it is posted, so
+  readers can tell which brief is current without picking one. It is a new
+  whole brief: it restates every criterion still in force, so the current
+  brief alone holds them, and lists each criterion it drops under its Out of
+  scope section, with why, so a drop that was meant can be told from one
+  that wasn't. A brief's criteria and its replace line change only through
+  a new brief, never by editing the comment, since a new comment notifies
+  the issue's watchers and keeps the old text visible beside the new, and
+  an edit does neither. A typo or another link can be fixed in place. A
+  brief replaces only briefs on its own issue, since readers of a ticket
+  read that ticket's comments, so a sibling's brief is replaced by a new
+  brief posted on the sibling.
+- **The current brief** is a brief that no later brief replaces. Every
+  reader works from it alone; with no brief, the issue body's own section
+  serves. A "Replaced by" line edited into an old brief is a courtesy, not
+  what makes it replaced.
+- **Two or more current briefs** stop every reader, as two design records
+  do: name them, and build to none of them. Picking one decides which
+  criteria stand, which is triage's, with the maintainer. Triage resolves it
+  with a brief replacing all of them, so triage and `settle-design` read
+  every current brief and go on, `settle-design` listing the changed
+  decisions' criteria from each. The readers are `check-design`, `ready`,
+  `implement`, `implement-spec` and `code-review`.
+- **The replacement check**, run by `check-design`, and by `ready` unless
+  its session shows `check-design` ran after the current brief was posted,
+  takes every brief the current one replaces, directly or through
+  another. Each of their criteria must reappear in the current brief or be
+  listed under Out of scope by a brief in that chain; one that does neither
+  was dropped by mistake, and is reported with `needs-triage` recommended,
+  so a criterion isn't lost between briefs without anyone choosing to drop
+  it. It compares the briefs' texts only, and infers no drop from a
+  record's amendment log, since that log's lines are dated by day only, a
+  pointer record's changes are in another issue's log, and a drop the
+  maintainer chose leaves no amendment.
 
 ## When a ticket declares a Parent
 
