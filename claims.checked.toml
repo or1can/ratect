@@ -1401,11 +1401,11 @@ file = "AGENTS.md"
 mode = "stale-claims"
 unit = "086809ea8332eda3"
 copies = 1
-note = "Read only the section's sentence citing agents/review-brief.md: settle-design and ready still brief their reviewers with it. The deleted habits sentence isn't cited, and nothing in the section cites Decision 3 or the status line of decisions/0028. The rest of the section wasn't re-read."
+note = "Read only the section's two citations. decisions/0028 is cited for why there are three tools and what each must not do; its Decision 1 table still gives each tool's job and what it does not do, and this branch changes only Decision 1's cluster sentence, Decision 3's sentence on habits and the status line. agents/review-brief.md is still what settle-design and ready brief their reviewers with. The rest of the section wasn't re-read."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { ".claude/hooks/design-review-reminder.py" = "199b4631ee19a7b7", "agents/review-brief.md" = "791d58456bba2044", "decisions/0028-design-and-implementation-review.md" = "d9672bbd170a0fe3" }
+subjects = { ".claude/hooks/design-review-reminder.py" = "199b4631ee19a7b7", "agents/review-brief.md" = "791d58456bba2044", "decisions/0028-design-and-implementation-review.md" = "b71172461055dd92" }
 
 [[mark]]
 file = "AGENTS.md"
@@ -3139,11 +3139,11 @@ file = "CONTEXT.md"
 mode = "stale-claims"
 unit = "8455c6b89596f6a9"
 copies = 1
-note = "Read after this commit deletes review-brief.md's habits sentence and rewords ADR 0028's Decision 3 and status line: checked only that the \"Design review\" glossary defines no term this commit changes (it defines no cluster, and names no home for author habits). The terms weren't re-read against the rest of decisions/0028."
+note = "Read after this branch's edits to ADR 0028 (Decision 1's cluster sentence, Decision 3's sentence on habits, the status line): checked only that the \"Design review\" glossary defines no term they change (it defines no cluster, and names no home for author habits). The terms weren't re-read against the rest of decisions/0028."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { "decisions/0028-design-and-implementation-review.md" = "d9672bbd170a0fe3" }
+subjects = { "decisions/0028-design-and-implementation-review.md" = "b71172461055dd92" }
 
 [[mark]]
 file = "CONTEXT.md"
@@ -4609,11 +4609,11 @@ file = "agents/issue-tracker.md"
 mode = "stale-claims"
 unit = "f42eb9b2d18902b7"
 copies = 1
-note = "Read only the section's claims about decisions/0028 (the design record is written at the end of triage, and it outranks the brief). This commit's edits to Decision 3 and the status line don't touch them. The rest of the section and of 0028 wasn't re-read."
+note = "Read only the section's claims about decisions/0028 (the design record is written at the end of triage, and it outranks the brief). This branch's edits to Decisions 1 and 3 and the status line don't touch them. The rest of the section and of 0028 wasn't re-read."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { "decisions/0028-design-and-implementation-review.md" = "d9672bbd170a0fe3", "tools/design-record.py" = "9690d648e24bcb40" }
+subjects = { "decisions/0028-design-and-implementation-review.md" = "b71172461055dd92", "tools/design-record.py" = "9690d648e24bcb40" }
 
 [[mark]]
 file = "agents/issue-tracker.md"
@@ -5472,11 +5472,11 @@ file = "agents/skill-evals.md"
 mode = "stale-claims"
 unit = "dc7d706ac5730ca3"
 copies = 1
-note = "Read only the skill_files example naming .claude/skills/ready/SKILL.md and agents/review-brief.md. Both paths exist, and this commit's edits don't touch what that example says. The rest wasn't re-read."
+note = "Read only the skill_files example naming .claude/skills/ready/SKILL.md and agents/review-brief.md. Both paths exist, and this branch's edits don't touch what that example says. The rest wasn't re-read."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 extent = "partial"
-subjects = { ".claude/skills/ready/SKILL.md" = "ad22f69ff335a684", "agents/review-brief.md" = "791d58456bba2044" }
+subjects = { ".claude/skills/ready/SKILL.md" = "9eb01646265f379e", "agents/review-brief.md" = "791d58456bba2044" }
 
 [[mark]]
 file = "decisions/0001-two-binaries.md"
@@ -13945,9 +13945,9 @@ subjects = {}
 [[mark]]
 file = "decisions/0028-design-and-implementation-review.md"
 mode = "claim-words-about-elsewhere"
-unit = "640d94ec2229efc5"
+unit = "13b5cc4c6ad1cdbc"
 copies = 1
-note = "Read against .claude/skills/ready/SKILL.md's routing-question and cluster paragraphs: the sentence says what they say."
+note = "Checked against .claude/skills/ready/SKILL.md's routing question and \"A cluster gets the question too\": ready asks the routing question of a finding before settling it by adding, and of a mechanism, or one subject of prose the change touches or makes false, drawing findings in two or more passes of one call."
 by = "Claude Code agent"
 approved_by = "Kevin Rogers"
 subjects = {}
@@ -13997,6 +13997,16 @@ unit = "06e1a95cb031ff34"
 copies = 1
 note = "Read against #924's design record (D1, D5-D9, D13-D17, D19, D20, D23, accepted costs) and #911's figures (1 of 98, 9 or 10, 28 in 18, present flipped three times)."
 by = "Claude Code agent, approved by Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "decisions/0028-design-and-implementation-review.md"
+mode = "claim-words-counts"
+unit = "13b5cc4c6ad1cdbc"
+copies = 1
+note = "Checked against .claude/skills/ready/SKILL.md's routing question and \"A cluster gets the question too\": ready asks the routing question of a finding before settling it by adding, and of a mechanism, or one subject of prose the change touches or makes false, drawing findings in two or more passes of one call."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]
@@ -14104,16 +14114,6 @@ subjects = {}
 [[mark]]
 file = "decisions/0028-design-and-implementation-review.md"
 mode = "claim-words-counts"
-unit = "640d94ec2229efc5"
-copies = 1
-note = "Read against ready's Routing findings: the routing question precedes settling by adding, and a cluster is a mechanism drawing findings in two or more passes of one call (#924's D15)."
-by = "Claude Code agent"
-approved_by = "Kevin Rogers"
-subjects = {}
-
-[[mark]]
-file = "decisions/0028-design-and-implementation-review.md"
-mode = "claim-words-counts"
 unit = "64a9790aebab2e1f"
 copies = 1
 note = "Read against #924's design record (D1, D5-D9, D13-D17, D19, D20, D23, accepted costs) and #911's figures (1 of 98, 9 or 10, 28 in 18, present flipped three times)."
@@ -14154,6 +14154,16 @@ unit = "8941afb9d1ca1d1c"
 copies = 1
 note = "Read against #924's design record (D1, D5-D9, D13-D17, D19, D20, D23, accepted costs) and #911's figures (1 of 98, 9 or 10, 28 in 18, present flipped three times)."
 by = "Claude Code agent, approved by Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "decisions/0028-design-and-implementation-review.md"
+mode = "claim-words-counts"
+unit = "932f516c99541f2e"
+copies = 1
+note = "Read against the ADR as it now stands and ratect#969's D4 as amended: #969 amends Decision 1's cluster sentence (one subject of prose as well as a mechanism, from #924's D15) and Decision 3's sentence (author habits stay out of the brief, from #969's D4); no other part changed."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
 subjects = {}
 
 [[mark]]

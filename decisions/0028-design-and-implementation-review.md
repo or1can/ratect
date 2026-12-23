@@ -34,8 +34,10 @@ land one sub-issue at a time" consequence. Amended by
 [#973](https://github.com/or1can/ratect/issues/973), which gives each
 tool a way to make a design smaller, not only bigger (#924's D14, D15,
 D16, D22 and D27 amended): Decision 1 and Decision 3. Amended by
-[#969](https://github.com/or1can/ratect/issues/969): Decision 3, which
-no longer names where an author's habits live (#969's D4).
+[#969](https://github.com/or1can/ratect/issues/969): Decision 1, under
+which a cluster can be on one subject of prose as well as on a mechanism
+(#924's D15 amended), and Decision 3, which no longer names where an
+author's habits live (#969's D4).
 
 ## Context
 
@@ -96,8 +98,9 @@ the reason each alternative was rejected still holds. `ready` briefs
 every pass with the record, and its two-axis review's Spec axis reads the
 record and the acceptance criteria, not the issue body. Before settling
 a finding by adding, `ready` asks whether removing or reducing what it is
-about would answer it, and asks the same of a cluster: a mechanism
-drawing findings in two or more passes of one call.
+about would answer it, and asks the same of a cluster: a mechanism, or
+one subject of prose the change touches or makes false, drawing findings
+in two or more passes of one call.
 
 ### 2. The design record is the seam between them
 
