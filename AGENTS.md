@@ -285,6 +285,18 @@ independently — a red written from unstated intent is the code by another
 route. Usually one sentence, not a document; where the handoff or an ADR
 already settles it, cite that rather than restate it.
 
+For an update to a dependency whose behaviour this repo's prose or tests
+describe, the specification is what changes observably: run the cases that
+prose and those tests rely on, plus those in its changelog, through the old
+build and the new one, before writing prose, and before running `ready` on a
+bump already committed, such as a Renovate PR, so the author finds the
+specification rather than reviewers one round at a time. The dependency's
+release notes don't settle the specification, whatever the sentence above
+says of a handoff. When a finding shows the run missed a case, add that case
+and others of its kind, and re-run them through both builds before fixing
+the finding, so the author, not the next round's reviewers, finds the rest of
+that kind.
+
 Write the prose from the specification and the code **as delivered** —
 re-read and re-run, not remembered; it is also how you reload both. "The code"
 includes whatever the prose *names*: a sentence about something is written with

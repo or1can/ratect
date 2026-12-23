@@ -618,6 +618,16 @@ subjects = { "ratect-core/src/diagnostics.rs" = "e8322fb2ac9a3a3d" }
 [[mark]]
 file = "AGENTS.md"
 mode = "claim-words-about-elsewhere"
+unit = "c2c2262b19448485"
+copies = 1
+note = "Checked against .claude/skills/ready/SKILL.md (the `ready` skill exists and reviews committed bumps) and renovate.json5/.github/workflows/renovate.yml (Renovate opens this repo's dependency PRs); the sentence asserts nothing else about another file."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-about-elsewhere"
 unit = "c6edd3ea14797bc7"
 copies = 1
 note = "Checked against ROADMAP.md's Batect Parity section: it is now a pointer at docs/differences-from-batect.md and the conformance corpus, not an itemized list, as the sentence's example says."
@@ -810,6 +820,16 @@ copies = 1
 note = "Read ratect-core/src/diagnostics.rs and ratect/src/main.rs doctor/validate: Finding plus load_failure/config/wrapper_script/docker_environment/conversion checks and leftover_finding (which takes a caller's Option<&D>, no connection of its own) live in diagnostics.rs, while the binary pushes the single \"<file> loads (...)\" Fine line and the daemon reachable/unusable findings itself."
 by = "Claude Code agent, approved by Kevin Rogers"
 subjects = { "ratect-core/src/diagnostics.rs" = "e8322fb2ac9a3a3d" }
+
+[[mark]]
+file = "AGENTS.md"
+mode = "claim-words-counts"
+unit = "c2c2262b19448485"
+copies = 1
+note = "Read in full: the counts are the rule's own scope (\"the old build and the new one\", \"one round at a time\"), a directive rather than a tally of anything elsewhere; matches ratect#969's D1 and ratect#953's five-pass review."
+by = "Claude Code agent"
+approved_by = "Kevin Rogers"
+subjects = {}
 
 [[mark]]
 file = "AGENTS.md"
