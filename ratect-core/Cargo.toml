@@ -247,7 +247,7 @@ jsonschema = { version = "0.65", optional = true, default-features = false }
 # including a socket-activation tree (`service-binding`/`raunch`) for a use
 # case we don't have, while still leaving the per-algorithm signing to us —
 # and this module has to own socket creation anyway, to make it `0700`.
-ssh-key = { version = "0.6.7", default-features = false, features = ["std", "p256", "p384", "p521"] }
+ssh-key = { version = "0.7.0", default-features = false, features = ["std", "p256", "p384", "p521"] }
 rsa = { version = "0.10.0", default-features = false, features = ["pkcs1v15"] }
 ed25519-dalek = "3"
 # **`curve25519-dalek`**: a floor, not a use. `ed25519-dalek` 3 accepts
@@ -344,7 +344,7 @@ rand_chacha = "0.3"
 # **`ssh-key`**'s `rand_core` feature, for `PrivateKey::random` in those
 # tests. The normal dependency above had it only through its `ed25519`
 # feature, which is off; no build but a test build needs it.
-ssh-key = { version = "0.6.7", default-features = false, features = ["rand_core"] }
+ssh-key = { version = "0.7.0", default-features = false, features = ["rand_core"] }
 
 # **`nix`** feature `fs` (`ratect-core` dev-dependency only, on top of the
 # normal dependency's `user`): `fcntl(F_GETFD)`, which `git_include.rs`'s
