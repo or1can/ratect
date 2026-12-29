@@ -450,6 +450,71 @@ jobs:
             "$bin" run journey-test -f ratect.toml || exit 1
           assert_output "full-stack's shell task" "full-stack shell ok" \
             "$bin" run shell -f ratect.toml -- -c "echo full-stack shell ok" || exit 1
+          # The service group, used as someone working against the stack
+          # would: `services up`, which never ends on its own, then Ctrl+C.
+          # Its documented exit code for that is 128 + SIGINT's number.
+          up_log=$(mktemp)
+          "$bin" services up stack -f ratect.toml > "$up_log" 2>&1 &
+          up_pid=$!
+          # Ends `up` as Ctrl+C would and shows what it printed, so a check
+          # that fails below leaves no group up and says why.
+          stop_up() {
+            kill -INT "$up_pid" 2> /dev/null || true
+            up_status=0
+            wait "$up_pid" || up_status=$?
+            cat "$up_log"
+          }
+          serving() { curl -fsS localhost:8080/healthz > /dev/null 2>&1; }
+          for _ in $(seq 180); do
+            if serving || ! kill -0 "$up_pid" 2> /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          if ! serving; then
+            stop_up
+            echo "::error::full-stack's service group never served /healthz"
+            exit 1
+          fi
+          # What docs/worked-examples.md and the example's README say a
+          # reader sees while the group is up: the API answering, from the
+          # database and then, within its five-second cache, from Redis.
+          if ! assert_output "full-stack's services list" "^stack$" \
+              "$bin" services list -o quiet -f ratect.toml \
+            || ! assert_output "full-stack's first /hello" '"count_source":"database"' \
+              curl -fsS localhost:8080/hello \
+            || ! assert_output "full-stack's second /hello" '"count_source":"cache"' \
+              curl -fsS localhost:8080/hello; then
+            stop_up
+            exit 1
+          fi
+          stop_up
+          if [ "$up_status" != 130 ]; then
+            echo "::error::services up stack exited $up_status after SIGINT, not 130"
+            exit 1
+          fi
+          # And every container's own output, each under its name: what
+          # Redis, Postgres and the app print once they're ready.
+          for line in "cache | .*Ready to accept connections" \
+            "db    | .*database system is ready to accept connections" \
+            "app   | Listening on port 8080"; do
+            if ! grep -q "^$line" "$up_log"; then
+              echo "::error::services up stack didn't show '$line'"
+              exit 1
+            fi
+          done
+          assert_output "full-stack's services list after Ctrl+C" "No service group is up." \
+            "$bin" services list -f ratect.toml || exit 1
+          assert_output "full-stack's services down after Ctrl+C" "is not up" \
+            "$bin" services down stack -f ratect.toml || exit 1
+          label=eu.orican.ratect.project=ratect-full-stack
+          left=$(docker ps -aq --filter "label=$label"; docker network ls -q --filter "label=$label")
+          if [ -n "$left" ]; then
+            docker ps -a --filter "label=$label"
+            docker network ls --filter "label=$label"
+            echo "::error::full-stack's service group left containers or networks behind"
+            exit 1
+          fi
           echo "::endgroup::"
 
   dev-env:

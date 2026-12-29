@@ -84,3 +84,8 @@ curl localhost:8080/hello
 
 The first call reports `"count_source": "database"`; call it again within
 five seconds and it reports `"count_source": "cache"`.
+
+`ratect services up stack` brings the same stack up as a [service
+group](../../docs/ratect-config-reference.md#services-bringing-containers-up-together)
+instead, showing every container's output until Ctrl+C takes it down;
+`ratect services list` shows it from another terminal.
