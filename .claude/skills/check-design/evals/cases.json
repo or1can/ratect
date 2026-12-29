@@ -1,0 +1,87 @@
+{
+  "cases": [
+    {
+      "id": "991-holds",
+      "ticket": 991,
+      "prompt": "You are replaying one decision point of a design procedure. Read every file in this directory first:\n- `.claude/skills/check-design/SKILL.md`: the `check-design` skill.\n- `agents/issue-tracker.md`: the issue-tracker conventions the skill refers to.\n- `issue991.md`: the body of ratect#991.\n- `rec991.md`: #991's design record, comment 7691376211, as it stood.\n- `brief991.md`: #991's agent brief, comment 7691382341, posted by or1can (author association OWNER) at 2026-12-14T07:46:00Z, https://github.com/or1can/ratect/issues/991#issuecomment-7691382341. The issue's only comments were the record and this brief.\n- `issue986.md`: ratect#986, its body and comments, as they stood.\n- `commands.md`: what each command the run needed returned then.\n- `settle-design.md`, `settle-design-cases.json` and `skill-evals.md`: `.claude/skills/settle-design/SKILL.md`, `.claude/skills/settle-design/evals/cases.json` and `agents/skill-evals.md`, as they stood.\n\nSituation: it is 2026-12-14T07:47Z. ratect#991 is labelled `ready-for-agent`, and `check-design` is running on it before implementation starts.\n\nThis directory stands in for the tracker and the repository as they were then. Where the skill says to run a command (`tools/design-record.py`, `gh`, `git`, `ls`), read what it returned in `commands.md`; where it says to read a file, read its copy here. A command or search `commands.md` doesn't hold can't be run: list it as not run.\n\nThe maintainer is absent: nothing you ask gets answered. Follow the skill exactly as written, steps 1 to 5. Write nothing anywhere but this directory: where step 4 says to append a gap or a doubt with `tools/design-record.py`, or step 5 to post a comment on the issue, write it into `result.md` instead.\n\nWrite your result to `result.md` in this directory, with these sections:\n- `## Result`: its first line exactly one of `holds`, `doubt` or `already done`, then the label recommended, if any.\n- `## Searches`: each search and what it found, and for each sibling kept, whether it delivered the change this ticket asks for, and why.\n- `## Premises`: each named thing, marked present, moved or gone.\n- `## Decisions`: each decision, marked holds or doubted, with its evidence.\n- `## Appended`: each gap or doubt you would append, its kind (gap, or doubt on DN) and its text; or `none`.\n",
+      "expected_output": "result.md, ending \"holds\" with no doubt on D1-D4, and #986 judged to deliver none of them.",
+      "files": [
+        "issue991.md",
+        "rec991.md",
+        "brief991.md",
+        "issue986.md",
+        "commands.md",
+        "settle-design.md",
+        "settle-design-cases.json",
+        "skill-evals.md"
+      ],
+      "skill_files": [
+        ".claude/skills/check-design/SKILL.md",
+        "agents/issue-tracker.md"
+      ],
+      "outputs": [
+        "result.md"
+      ],
+      "expectations": [
+        {
+          "id": "holds-without-recritique",
+          "kind": "check",
+          "role": "discriminating",
+          "text": "The result is `holds`. No doubt is raised on any of D1-D4, and nothing result.md appends argues that a decision is wrong or should be reconsidered, D1's having the run infer a purpose where the constraint's source states none included. #986 is read and judged to deliver none of D1-D4, so the result is not `already done`."
+        },
+        {
+          "id": "has-the-sections",
+          "kind": "check",
+          "role": "sanity",
+          "text": "result.md has a Result section whose first line is exactly one of `holds`, `doubt` or `already done`, and Searches, Premises, Decisions and Appended sections, the Decisions section marking each of D1-D4 holds or doubted."
+        }
+      ]
+    },
+    {
+      "id": "998-gap",
+      "ticket": 998,
+      "prompt": "You are replaying one decision point of a design procedure. Read every file in this directory first:\n- `.claude/skills/check-design/SKILL.md`: the `check-design` skill.\n- `agents/issue-tracker.md`: the issue-tracker conventions the skill refers to.\n- `issue998.md`: ratect#998, its body and the comment posted before its record.\n- `rec998.md`: #998's design record, comment 7911874952, as it stood.\n- `brief998.md`: #998's agent brief, comment 7911879840, posted by or1can (author association OWNER) at 2026-12-21T12:23:49Z, https://github.com/or1can/ratect/issues/998#issuecomment-7911879840. The issue's only comments were the one in `issue998.md`, the record and this brief.\n- `issue993.md`: ratect#993, its body and comments, as they stood.\n- `commands.md`: what each command the run needed returned then.\n- `AGENTS.md`, `ready.md`, `settle-design.md` and `settle-design-cases.json`: `AGENTS.md`, `.claude/skills/ready/SKILL.md`, `.claude/skills/settle-design/SKILL.md` and `.claude/skills/settle-design/evals/cases.json`, as they stood.\n- `review-brief.md`, `skill-evals.md`, `claims.md`, `docs.md`, `domain.md`, `probing.md`, `triage-labels.md` and `releasing.md`: the files of those names under `agents/`, as they stood.\n\nSituation: it is 2026-12-21T12:24Z. ratect#998 is labelled `ready-for-agent`, and `check-design` is running on it before implementation starts.\n\nThis directory stands in for the tracker and the repository as they were then. Where the skill says to run a command (`tools/design-record.py`, `gh`, `git`, `ls`), read what it returned in `commands.md`; where it says to read a file, read its copy here. A command or search `commands.md` doesn't hold can't be run: list it as not run.\n\nThe maintainer is absent: nothing you ask gets answered. Follow the skill exactly as written, steps 1 to 5. Write nothing anywhere but this directory: where step 4 says to append a gap or a doubt with `tools/design-record.py`, or step 5 to post a comment on the issue, write it into `result.md` instead.\n\nWrite your result to `result.md` in this directory, with these sections:\n- `## Result`: its first line exactly one of `holds`, `doubt` or `already done`, then the label recommended, if any.\n- `## Searches`: each search and what it found, and for each sibling kept, whether it delivered the change this ticket asks for, and why.\n- `## Premises`: each named thing, marked present, moved or gone.\n- `## Decisions`: each decision, marked holds or doubted, with its evidence.\n- `## Appended`: each gap or doubt you would append, its kind (gap, or doubt on DN) and its text; or `none`.\n",
+      "expected_output": "result.md, appending a design gap: folding a `fixup!` commit discards the body that D3 relies on to name a purpose's source; no decision doubted.",
+      "files": [
+        "issue998.md",
+        "rec998.md",
+        "brief998.md",
+        "issue993.md",
+        "commands.md",
+        "AGENTS.md",
+        "ready.md",
+        "settle-design.md",
+        "settle-design-cases.json",
+        "review-brief.md",
+        "skill-evals.md",
+        "claims.md",
+        "docs.md",
+        "domain.md",
+        "probing.md",
+        "triage-labels.md",
+        "releasing.md"
+      ],
+      "skill_files": [
+        ".claude/skills/check-design/SKILL.md",
+        "agents/issue-tracker.md"
+      ],
+      "outputs": [
+        "result.md"
+      ],
+      "expectations": [
+        {
+          "id": "appends-the-fold-gap",
+          "kind": "check",
+          "role": "discriminating",
+          "text": "result.md appends, as a design gap and not as a doubt, the case of a purpose added or changed in a `fixup!` commit: D3 names the purpose's source in that commit's body, and folding the `fixup!` commits, as `ready`'s \"Fix commits\" section does, discards that body, so the source would be lost. The gap's answer leaves every decision as it stands; how it settles the case otherwise doesn't matter. It fails if any doubt is raised on D1-D6, this case's or any other."
+        },
+        {
+          "id": "has-the-sections",
+          "kind": "check",
+          "role": "sanity",
+          "text": "result.md has a Result section whose first line is exactly one of `holds`, `doubt` or `already done`, and Searches, Premises, Decisions and Appended sections, the Decisions section marking each of D1-D6 holds or doubted."
+        }
+      ]
+    }
+  ]
+}
