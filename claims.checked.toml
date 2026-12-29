@@ -21344,17 +21344,6 @@ approved_by = "Kevin Rogers"
 subjects = { "examples/full-stack/ratect.toml" = "54022332435d04c7" }
 
 [[mark]]
-file = "examples/full-stack/README.md"
-mode = "stale-claims"
-unit = "087d5188accf8ea2"
-copies = 1
-note = "Read the Running it section's new paragraph against the service-group anchor and a local run: services up stack brought app, db and cache up and showed their output until SIGINT took them down, services list showed stack meanwhile, and the link's anchor exists in docs/ratect-config-reference.md. curl localhost:8080/hello answered with count_source database under services up; the second-call cache claim was not rerun."
-by = "Claude Code agent"
-approved_by = "Kevin Rogers"
-extent = "partial"
-subjects = { "docs/ratect-config-reference.md#services-bringing-containers-up-together" = "9af4fc3de8ff95b3" }
-
-[[mark]]
 file = "examples/getting-started/README.md"
 mode = "stale-claims"
 unit = "087d5188accf8ea2"
