@@ -41,7 +41,7 @@ group headings there, so the order alone carries them.
 | --- | --- |
 | `ratect run <task> [-- ARGS...]` | Runs a task. Anything after `--` is appended to the task command's own arguments, or replaces the image's default `CMD` when the task has no command. |
 | `ratect tasks list` | Lists the tasks this project defines. |
-| `ratect services up <group>` | Brings a [service group](ratect-config-reference.md#services-bringing-containers-up-together) up, or attaches to it if it already is, shows every member's output, and takes it down once its exit condition is met — see [`services` options](#services-options). |
+| `ratect services up <group>` | Brings a [service group](ratect-config-reference.md#services-bringing-containers-up-together) up, or attaches to it if it already is, shows each of its containers' output, and takes it down once its exit condition is met — see [`services` options](#services-options). |
 | `ratect services down <group>` | Takes a service group down, whatever state its containers are in. |
 | `ratect services list` | Lists this project's service groups that have containers or a network on the daemon, in any state. |
 
@@ -169,7 +169,7 @@ Docker](connecting-to-docker.md), shared with `ratect-compat`.
 `services up <group>` brings up the [service
 group](ratect-config-reference.md#services-bringing-containers-up-together)'s
 containers — each member, and whatever it depends on, started as a task's
-dependency is — then shows every member's output on stderr, each line under its
+dependency is — then shows each of those containers' output on stderr, each line under its
 container's name as [`-o all`](output-styles.md) shows it, until the group's `exit_condition`
 is met. It then takes the group down: every container stopped and removed, each
 before what it depends on, then its network. It exits with the code the group's `exit_code_from` selects,

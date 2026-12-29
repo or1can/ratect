@@ -192,7 +192,7 @@ a cancel that fails is a warning, not a cleanup failure.
 ## Output
 
 **Result** — what an invocation was asked to produce: for a task run, the
-task container's own output, and for `services up` none, since its members'
+task container's own output, and for `services up` none, since its containers'
 output is progress; for any other verb, what that verb produces (a
 listing, a report, a conversion). Ratect's own progress and a dependency's
 output are not part of it.

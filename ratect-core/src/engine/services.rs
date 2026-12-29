@@ -14,7 +14,7 @@
 
 //! Foreground `ratect services up` — [`TaskEngine::bring_up_service`]: a
 //! service group's **service instance** brought up, or attached to or
-//! replaced where it already is, its members' output streamed, and the instance taken down
+//! replaced where it already is, its containers' output streamed, and the instance taken down
 //! once the group's exit condition is met or a termination signal arrives
 //! (decisions/0026). The process is the instance's client, not its owner:
 //! nothing here takes a lock or records anything, and the daemon's labels
