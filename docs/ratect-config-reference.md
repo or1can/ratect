@@ -1148,8 +1148,9 @@ A **service group** is a named set of the project's containers that
 [`ratect services up`](ratect-cli.md#services-options) brings up together, shows
 the output of, and takes down together — a stack to work against, such as an API
 and its database, rather than a task that runs to an end. It names containers
-already declared under `containers`, and adds nothing to them. An illustrative
-project — none of the [worked examples](worked-examples.md) declares a group:
+already declared under `containers`, and adds nothing to them.
+[`examples/full-stack`'s group](worked-examples.md#a-service-group) is a real one;
+this illustrative project shows the other fields:
 
 ```toml
 [containers.api]
