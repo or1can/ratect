@@ -129,6 +129,24 @@ would re-spell directly into `ratect.toml` with no behavior change (run
 [`extends`/list-entry shape](ratect-config-reference.md#one-shape-per-list-entry)
 for the syntax differences you'd see in the result.
 
+## A service group
+
+[`examples/full-stack`](https://github.com/or1can/ratect/tree/main/examples/full-stack)
+is a small multi-service app — a Node API, its Postgres database and its Redis
+cache — that [Dependency Readiness](dependency-readiness.md) is built around.
+Its [service group](ratect-config-reference.md#services-bringing-containers-up-together)
+names one member, `app`; `db` and `cache` are brought up and taken down with it as
+`app`'s own dependencies:
+
+```toml
+{{#include ../examples/full-stack/ratect.toml:service-group}}
+```
+
+`ratect services up stack` shows the three containers' output until Ctrl+C, which
+takes them down and [exits `130`](ratect-cli.md#services-options). While it runs,
+`curl localhost:8080/hello` from another terminal reaches the API, and `ratect
+services list` shows the group.
+
 ## Next steps
 
 Every example above declares a `cache` volume or two. [Using Ratect With

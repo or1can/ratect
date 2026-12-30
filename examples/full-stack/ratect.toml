@@ -1,5 +1,5 @@
 # ANCHOR: homepage-demo
-ratect_version = "0.13.0"
+ratect_version = "0.14.0"
 project_name = "ratect-full-stack"
 
 [containers.app]
@@ -114,3 +114,11 @@ description = "Start a shell in the app's environment"
 group = "Utilities"
 run = { container = "dev", command = "bash" }
 # ANCHOR_END: shell
+
+# ANCHOR: service-group
+# The stack to work against, rather than a task that runs to an end:
+# `ratect services up stack` brings `app` up, `db` and `cache` with it as its
+# own dependencies, and Ctrl+C takes all three down.
+[services.stack]
+containers = ["app"]
+# ANCHOR_END: service-group

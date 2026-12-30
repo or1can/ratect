@@ -192,7 +192,7 @@ enum Command {
 #[derive(Subcommand, Debug)]
 enum ServicesCommand {
     /// Bring a service group up — or attach to it, if it already is — and show
-    /// every member's output until the group's exit condition is met, then take
+    /// each of its containers' output until the group's exit condition is met, then take
     /// it down. A termination signal takes it down too, whichever `up`
     /// brought it up. Exits with the code the group's exit_code_from selects.
     Up(ServicesUpArgs),
@@ -1342,7 +1342,7 @@ impl RunArgs {
 }
 
 /// `ratect services up <group>` — the group's service instance brought up
-/// or attached to, its members' output streamed, and taken down by
+/// or attached to, its containers' output streamed, and taken down by
 /// [`TaskEngine::bring_up_service`] (decisions/0026). Always the `all`
 /// style: a group is several containers' output at once, which only `all`
 /// shows.
@@ -1359,7 +1359,7 @@ async fn services_up(
             .unwrap_or_default();
         return Err(ratect_core::exit_code::InvalidOptionValue::new(format!(
             "--output {name} can't show a service group's output: 'services up' shows every \
-             member's, which only --output all does."
+             container's, which only --output all does."
         ))
         .into());
     }
